@@ -59,3 +59,14 @@ test('Выборка сохраняет связь с речью, главой, 
   assert.equal(book.by, 'Lewis Carroll');
   assert.match(book.url, /#chap04$/);
 });
+
+test('У каждого фрагмента есть задание для собственного ответа', async () => {
+  const {workshop} = await import('../culture-workshop.js');
+  const {quotes} = await import('../library.js');
+  for (const q of [...quotes, ...passages]) {
+    const w = workshop(q);
+    assert.ok(w.prompt && (w.frame || w.model), q.id);
+    if (w.key) assert.equal(new Set([w.key, ...w.alternatives]).size, 3);
+  }
+  assert.ok(quotes.every(q => workshop(q).model && workshop(q).key));
+});

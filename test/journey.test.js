@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { games } from "../games.js";
 import {
   syllabus,
   journey,
@@ -67,9 +68,30 @@ test("Placement gives access without awarding mastery or duplicating trophies", 
   assert.ok(awardTrophies(p, 200).some((t) => t.id === "exam"));
   assert.equal(p.awards.platinum, undefined);
   examHistory(p, completedExam("b2-first"));
+  assert.ok(!awardTrophies(p, 250).some(t => t.id === "platinum"));
+  p.wonGames = games.map(g => g.id);
+  p.days = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [i, 1]));
+  p.cultureRead = Array.from({ length: 100 }, (_, i) => String(i));
+  p.cultureAnswers = Object.fromEntries(p.cultureRead.map(id => [id, "My own line."]));
+  p.reviews = Object.fromEntries(Array.from({ length: 1000 }, (_, i) => [i, {interval: 1}]));
+  p.spoken = 25;
+  p.passedMix = 5;
   assert.ok(awardTrophies(p, 300).some((t) => t.id === "platinum"));
   assert.equal(Object.keys(p.awards).length, trophies.length);
   assert.equal(p.awards.exam, 200);
   assert.deepEqual(awardTrophies(p, 400), []);
   assert.equal(contentLimit(6000, 100, p), 6000);
+});
+
+test("Returning learners keep their unlocked material and dated trophies after course expansion", async () => {
+  const { previousAccess } = await import("../route.js");
+  const p = fresh();
+  p.completed = syllabus.filter(l => l.level === "A1" && !l.assignment).map(l => l.id);
+  p.previousAccess = previousAccess(p);
+  assert.equal(p.previousAccess.fraction, 10 / 60);
+  assert.ok(journey(p).open.has("present-continuous"));
+  assert.equal(contentLimit(6100, 100, p), 1100);
+  p.awards.platinum = 123;
+  awardTrophies(p, 456);
+  assert.equal(p.awards.platinum, 123);
 });

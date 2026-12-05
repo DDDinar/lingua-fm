@@ -1,4 +1,4 @@
-import { awardTrophies } from "./route.js";
+import { awardTrophies, previousAccess } from "./route.js";
 const KEY = "lingua-fm:v1";
 function dayKey(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -24,6 +24,8 @@ function defaults(data) {
     readLessons: [...(data.completed || [])],
     passedTopics: [],
     cultureRead: [],
+    cultureAnswers: {},
+    lessonAnswers: {},
     wonGames: [],
     playedGames: [],
     deckRuns: 0,
@@ -33,7 +35,15 @@ function defaults(data) {
     ...data,
   };
 }
-let progress = defaults(loadProgress());
+const stored = loadProgress();
+let progress = defaults(stored);
+if (Object.keys(stored).length && !Object.hasOwn(stored, "previousAccess")) {
+  progress.previousAccess = previousAccess(progress);
+  awardTrophies(progress);
+  try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch { /* Keep in memory. */ }
+} else {
+  progress.previousAccess ??= null;
+}
 let volatileProgress = false;
 function update(fn) {
   if (!volatileProgress) progress = defaults({ ...progress, ...loadProgress() });

@@ -1,6 +1,7 @@
 import { quotes, cards } from "./library.js";
 import { esc, example, icon, shuffled, speakButton } from "./ui.js";
 import { mountList } from "./browser-list.js";
+import { workshop } from "./culture-workshop.js";
 const kinds = {
   film: "Кино",
   music: "Песни",
@@ -64,8 +65,28 @@ function mountCulture(root, items, kind) {
       `<a class="collection-row" href="#culture/${esc(q.id)}"><div><span class="eyeline">${esc(kinds[q.kind] || q.kind)} · ${words(q)} сл.</span><h3 lang="en">${esc(q.line)}</h3><span class="muted">${esc(q.title)} · ${esc(q.by)}</span></div>${icon("chevron", 17)}</a>`,
   });
 }
-function detail(q, read) {
-  return `<article class="panel reader culture-reader"><a class="source" href="#culture">К открытым фрагментам</a><p class="eyeline">${esc(kinds[q.kind] || q.kind)} · ${esc(q.year)} · ${words(q)} сл.</p><blockquote lang="en">${esc(q.line)}</blockquote>${q.ru ? `<p class="lead">${esc(q.ru)}</p>` : ""}<p class="muted">${esc(q.by)} · ${esc(q.title)}${q.section ? " · " + esc(q.section) : ""}</p><div class="actions">${speakButton(q.line, "Слушать")}<a class="btn light" href="#speech/quote/${esc(q.id)}">${icon("mic", 16)}Произнести</a></div>${q.context ? `<details class="context"><summary>Контекст</summary><p>${esc(q.context)}</p></details>` : ""}<section><h3>${q.example ? "Разбор фразы" : esc(q.focus || "Практика чтения")}</h3><p>${esc(q.note || "Прочитайте отрывок вслух и перескажите основную мысль своими словами.")}</p>${q.example ? example(q.example, q.exampleRu) : ""}</section>${vocabNotes(q)}<a class="source" rel="noreferrer" target="_blank" href="${esc(q.url)}">Оригинал · ${esc(q.title)}</a>${q.credit || q.license ? `<p class="attribution">${esc(q.credit)} ${q.licenseUrl ? `<a href="${esc(q.licenseUrl)}" rel="noreferrer" target="_blank">${esc(q.license)}</a>` : esc(q.license)}</p>` : ""}<div class="actions">${read ? '<a class="btn primary" data-finished href="#culture">Разбор пройден · к архиву</a>' : '<button class="btn primary" data-culture-start>Закрепить фразу</button>'}</div></article>`;
+function detail(q, read, saved) {
+  const objective = workshop(q);
+  const label = kinds[q.kind] || q.kind;
+  return `<article class="culture-detail">
+    <a class="source" href="#culture">К открытым фрагментам</a>
+    <div class="quote-sleeve"><div class="quote-copy"><span class="eyeline">${esc(label)} · ${esc(q.year)}</span>
+      <blockquote lang="en">${esc(q.line)}</blockquote>
+      ${q.ru ? `<p class="quote-translation">${esc(q.ru)}</p>` : ""}
+      <p class="quote-credit">${esc(q.title)} · ${esc(q.by)}${q.section ? " · " + esc(q.section) : ""}</p>
+      <div class="actions">${speakButton(q.line, "Слушать оригинал")}<a class="btn light" href="#speech/quote/${esc(q.id)}">${icon("mic", 16)}Произнести</a></div>
+    </div><div class="record-art" aria-hidden="true"><i></i></div></div>
+    <div class="reading-desk"><section class="panel reader"><h2>${q.example ? "Как работает фраза" : esc(q.focus || "Читаем оригинал")}</h2>
+      <p>${esc(q.note)}</p>${q.example ? example(q.example, q.exampleRu) : ""}
+      ${q.context ? `<details><summary>Контекст произведения</summary><p>${esc(q.context)}</p></details>` : ""}${vocabNotes(q)}
+      <details><summary>Источник</summary><a class="source" rel="noreferrer" target="_blank" href="${esc(q.url)}">${esc(q.title)}</a>
+      ${q.credit || q.license ? `<p class="attribution">${esc(q.credit)} ${q.licenseUrl ? `<a href="${esc(q.licenseUrl)}" rel="noreferrer" target="_blank">${esc(q.license)}</a>` : esc(q.license)}</p>` : ""}</details>
+    </section><section class="panel reader booth"><h2>Ваша реплика</h2><p>${esc(objective.prompt)}</p>
+      <button class="btn primary" data-culture-start>${read ? "Повторить практику" : "Начать практику"}</button>
+      ${saved ? `<h3>Мой ответ</h3><p lang="en">${esc(saved)}</p>` : ""}
+      ${read ? '<a class="source" data-finished href="#culture">К архиву</a>' : ""}
+    </section></div></article>`;
+
 }
 const dictionary = new Map(cards.map((c) => [c.en.toLowerCase(), c]));
 const englishWords = /[A-Za-z]+(?:[’'-][A-Za-z]+)*/g;
@@ -91,36 +112,66 @@ function exercise(q) {
     line: q.line.replace(englishWords, (w) => (w.toLowerCase() === target ? "_____" : w)),
   };
 }
-function mountQuote(root, q, read, onComplete) {
+function mountQuote(root, q, read, onComplete, saved = "") {
+  const guide = workshop(q);
+  const title = esc(q.title);
   let task;
   const show = () => {
     task = null;
-    root.innerHTML = detail(q, read);
+    root.innerHTML = detail(q, read, saved);
   };
+  function choose(step) {
+    task = step === "meaning"
+      ? { step, target: guide.key, options: shuffled([guide.key, ...guide.alternatives]), line: q.line }
+      : { step, ...exercise(q) };
+    const meaning = step === "meaning";
+    root.innerHTML = `<article class="panel reader culture-reader"><span class="eyeline">${title}</span><h2>${meaning ? "Поймите замысел" : "Восстановите оригинал"}</h2><blockquote lang="en">${esc(task.line)}</blockquote><p>${meaning ? esc(guide.question) : "Какое слово вы услышали?"}</p><div class="stack">${task.options.map((o, i) => `<button class="btn light" data-choice="${i}">${esc(o)}</button>`).join("")}</div><p data-response role="status"></p><div class="actions">${speakButton(q.line, "Послушать")}<button class="btn light" data-back>К тексту</button></div></article>`;
+    root.querySelector("[data-choice]").focus();
+  }
+  function write() {
+    task = null;
+    root.innerHTML = `<article class="panel reader culture-reader"><span class="eyeline">${title}</span><h2>Скажите по-своему</h2><blockquote lang="en">${esc(q.line)}</blockquote><form data-production><label for="own-line">${esc(guide.prompt)}</label><textarea id="own-line" name="line" lang="en" required maxlength="1600" rows="3">${esc(saved)}</textarea><details><summary>${guide.model ? "Сравнить с примером" : "Опора для ответа"}</summary><p lang="en">${esc(guide.model || guide.frame)}</p></details><p>Самопроверка: прочитайте ответ вслух. Передали ли вы смысл своими словами?</p><button class="btn primary">Сохранить ответ и завершить</button></form></article>`;
+    root.querySelector("textarea").focus();
+  }
   function click(e) {
-    if (e.target.closest("[data-culture-start]")) {
-      task = exercise(q);
-      root.innerHTML = `<div class="panel reader culture-reader"><span class="tag">${esc(q.title)}</span><h2>Восстановите фразу</h2><blockquote lang="en">${esc(task.line)}</blockquote><p>Какое слово было в оригинале?</p><div class="actions">${task.options.map((o, i) => `<button class="btn light" data-choice="${i}" lang="en">${esc(o)}</button>`).join("")}</div><p data-response role="status"></p><div class="actions">${speakButton(q.line, "Послушать подсказку")}<button class="btn light" data-back>К тексту</button></div></div>`;
-      root.querySelector("[data-choice]").focus();
+    if (e.target.closest("[data-culture-start]")) return choose(guide.key ? "meaning" : "recall");
+    if (e.target.closest("[data-back]")) return show();
+    if (e.target.closest("[data-next]")) return write();
+    const option = e.target.closest("[data-choice]");
+    if (!option || !task) return;
+    const response = root.querySelector("[data-response]");
+    if (task.options[Number(option.dataset.choice)] !== task.target) {
+      option.disabled = true;
+      response.textContent = task.step === "meaning" ? "Прочитайте фразу ещё раз. Какую мысль поддерживают её слова?" : "Послушайте оригинал и попробуйте ещё раз.";
       return;
     }
-    const option = e.target.closest("[data-choice]");
-    if (task && option) {
-      if (task.options[Number(option.dataset.choice)] === task.target) {
-        read = true;
-        show();
-        onComplete(q.id);
-        root.querySelector("[data-finished]")?.focus();
-      } else {
-        option.disabled = true;
-        root.querySelector("[data-response]").textContent =
-          "В оригинале другое слово. Можно прослушать фразу и попробовать снова.";
-      }
+    root.querySelectorAll("[data-choice]").forEach(b => b.disabled = true);
+    response.textContent = task.step === "meaning" ? guide.explanation : q.line;
+    response.insertAdjacentHTML("afterend", '<button class="btn primary" data-next>Составить свой ответ</button>');
+    root.querySelector("[data-next]").focus();
+  }
+  function submit(e) {
+    if (!e.target.matches("[data-production]")) return;
+    e.preventDefault();
+    const field = e.target.elements.line;
+    if (!/[a-z]/i.test(field.value)) {
+      field.setCustomValidity("Добавьте ответ на английском.");
+      field.reportValidity();
+      field.setCustomValidity("");
+      return;
     }
-    if (e.target.closest("[data-back]")) show();
+    saved = field.value.trim();
+    read = true;
+    onComplete(q.id, saved);
+    show();
+    root.querySelector("[data-finished]").focus();
   }
   show();
   root.addEventListener("click", click);
-  return () => root.removeEventListener("click", click);
+  root.addEventListener("submit", submit);
+  return () => {
+    root.removeEventListener("click", click);
+    root.removeEventListener("submit", submit);
+  };
 }
 export { kinds, collection, mountCulture, mountQuote };

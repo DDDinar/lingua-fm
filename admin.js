@@ -15,12 +15,12 @@ const link = (url, title) =>
 const categories = [
   {
     id: "lessons",
-    label: "Грамматика",
+    label: "Уроки",
     items: lessons,
     title: (x) => x.title,
     tag: (x) => x.level,
     description: (x) =>
-      `${esc(x.summary)}${x.sections.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.body)}</p>${s.examples.map((e) => `<p lang="en">${esc(e.en)} · ${esc(e.ru)}</p>`).join("")}`).join("")}${table(x.table.headers, x.table.rows)}${x.sources.map((s) => link(s.url, s.title)).join(" · ")}`,
+      `${esc(x.summary)}${x.sections.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.body)}</p>${s.examples.map((e) => `<p lang="en">${esc(e.en)} · ${esc(e.ru)}</p>`).join("")}`).join("")}${table(x.table.headers, x.table.rows)}${x.assignment ? `<h4>Практика</h4><p>${esc(x.assignment.prompt)}</p><ul>${x.assignment.criteria.map(c => `<li>${esc(c)}</li>`).join("")}</ul><p lang="en">${esc(x.assignment.model)}</p>` : ""}${x.sources.map((s) => link(s.url, s.title)).join(" · ")}`,
   },
   {
     id: "questions",

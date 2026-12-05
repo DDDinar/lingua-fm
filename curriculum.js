@@ -4,6 +4,7 @@ import b1 from './course/b1.js';
 import b2 from './course/b2.js';
 import c1 from './course/c1.js';
 import c2 from './course/c2.js';
+import communication from './course/communication.js';
 import {originalTables} from './course/original-tables.js';
 import {practiceFor} from './course/model.js';
 
@@ -313,7 +314,7 @@ const originalQuestions = Object.entries(itemBank).flatMap(([lesson, items]) =>
   }))
 );
 
-const newUnits = [...a1, ...a2, ...b1, ...b2, ...c1, ...c2];
+const newUnits = [...a1, ...a2, ...b1, ...b2, ...c1, ...c2, ...communication];
 export const lessons = [
   ...originalLessons.map(lesson => ({
     ...lesson, table: {headers: ['Конструкция', 'Когда использовать', 'Пример'], rows: originalTables[lesson.id]},

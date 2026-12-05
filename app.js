@@ -11,7 +11,7 @@ import { themes, unlockedCards, cardList, cardSearch, testList, gameList, examLi
 import { collection, mountCulture, mountQuote } from "./collection.js";
 const nav = [
   ["home", "Мой маршрут", "radio"],
-  ["lessons", "Грамматика", "book"],
+  ["lessons", "Уроки", "book"],
   ["games", "Игротека", "gamepad"],
   ["culture", "Культура", "film"],
   ["cards", "Карточки", "layers"],
@@ -24,12 +24,10 @@ const nav = [
 const names = Object.fromEntries(nav.map(([id, label]) => [id, label]));
 const date = new Intl.DateTimeFormat("ru", { day: "numeric", month: "long" }).format(new Date());
 const shell = document.querySelector("#shell");
-shell.innerHTML = `<aside class="sidebar" id="sidebar"><a class="brand" href="#home" aria-label="Lingua FM — главная"><img src="./assets/station.svg" alt="" width="42" height="42"><span>Lingua<span class="brand-fm">FM</span></span></a><button type="button" class="mobile-close circle-btn" aria-label="Закрыть меню">${icon("x")}</button><div class="nav-area"><div class="nav-caption">Навигация</div><nav aria-label="Разделы студии">${nav
-  .slice(0, 8)
-  .map(([id, title, ic]) => `<a href="#${id}" data-nav="${id}">${icon(ic)}${title}</a>`)
-  .join(
-    "",
-  )}</nav><div class="nav-line"></div><nav aria-label="Статистика"><a href="#trophies" data-nav="trophies">${icon("cup")}Трофеи</a><a href="#progress" data-nav="progress">${icon("chart")}Мой прогресс</a></nav></div><div id="side-goal"></div></aside><button class="scrim" tabindex="-1" aria-label="Закрыть меню"></button><div class="workspace"><header class="topbar"><div class="top-title"><button type="button" class="circle-btn mobile-open" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">${icon("menu")}</button><h1 id="page-title"></h1></div><div class="header-meta"><span class="date">${icon("calendar", 16)}${esc(date)}</span><a class="streak" id="header-streak" href="#progress"></a></div></header><main id="content" tabindex="-1"></main><footer><span>Lingua FM</span><span class="footer-links"><a href="#sources">Источники</a><a href="./admin.html">Каталог администратора</a></span></footer></div>`;
+const wordmark = `<span class="station-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Lingua<span class="brand-fm">FM</span></span>`;
+shell.innerHTML = `<header class="masthead"><div class="masthead-inner"><a class="brand" href="#home" aria-label="Lingua FM · главная">${wordmark}</a><span class="mast-divider"></span><span class="mast-caption">Учебная студия английского</span><div class="header-meta"><span class="date">${esc(date)}</span><a class="streak" id="header-streak" href="#progress"></a><button type="button" class="circle-btn mobile-open" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">${icon("menu")}</button></div></div></header>
+<aside class="sidebar" id="sidebar"><button type="button" class="mobile-close circle-btn" aria-label="Закрыть меню">${icon("x")}</button><nav aria-label="Разделы студии">${nav.map(([id, title, ic]) => `<a href="#${id}" data-nav="${id}">${icon(ic,16)}${title}</a>`).join("")}</nav></aside><button class="scrim" tabindex="-1" aria-label="Закрыть меню"></button>
+<div class="workspace"><header class="topbar"><h1 id="page-title"></h1><div id="side-goal"></div></header><main id="content" tabindex="-1"></main><footer><a class="brand" href="#home">${wordmark}</a><span class="footer-links"><a href="#sources">Источники</a><a href="./admin.html">Каталог администратора</a></span></footer></div>`;
 const root = document.querySelector("#content");
 let cleanup = () => {},
   page = "home",
@@ -71,7 +69,7 @@ document.addEventListener("keydown", (e) => {
 function meta() {
   const done = progress.days[dayKey()] || 0;
   document.querySelector("#side-goal").innerHTML =
-    `<a class="side-goal" href="#progress"><div class="split"><span class="goal-icon">${icon("target", 19)}</span><span class="mono">${done} / ${progress.goal}</span></div><strong>Цель на день</strong><progress value="${Math.min(done, progress.goal)}" max="${progress.goal}"></progress><small>${done >= progress.goal ? "Цель достигнута" : `Завершите ${progress.goal} ${plural(progress.goal, "занятие", "занятия", "занятий")}`}</small></a>`;
+    `<a class="daily-counter" href="#progress">${icon("target", 16)} Цель дня <b>${done} / ${progress.goal}</b></a>`;
   const n = streak();
   document.querySelector("#header-streak").innerHTML =
     `${icon("flame", 16)} ${n} ${plural(n, "день", "дня", "дней")}`;
@@ -226,21 +224,22 @@ async function render() {
         return;
       }
       if (page === "culture" && item)
-        cleanup = mountQuote(root, item, progress.cultureRead.includes(item.id), (id) => {
+        cleanup = mountQuote(root, item, progress.cultureRead.includes(item.id), (id, answer) => {
           update((p) => {
+            p.cultureAnswers[id] = answer;
             if (!p.cultureRead.includes(id)) {
               p.cultureRead.push(id);
               activity(p);
             }
           });
-          notice("Фраза закреплена.");
-        });
+          notice("Ваш ответ сохранён.");
+        }, progress.cultureAnswers[item.id]);
       else if (page === "culture")
         cleanup = mountCulture(
           activityRoot(
             intro(
               "Культурный эфир",
-              `Открыто ${pool.length.toLocaleString("ru")} из ${all.length.toLocaleString("ru")} фрагментов. Ищите по автору, произведению или словам цитаты.`,
+              `Открыто ${pool.length.toLocaleString("ru")} из ${all.length.toLocaleString("ru")} фрагментов. Прочитайте или послушайте оригинал, разберите его и сохраните собственную реплику на английском.`,
             ),
           ),
           pool,
@@ -315,6 +314,21 @@ function toastNext() {
 window.addEventListener("trophies-earned", (e) => {
   queue.push(...e.detail);
   if (!trophyTimer) toastNext();
+});
+document.addEventListener("submit", e => {
+  const form = e.target.closest("[data-assignment]");
+  if (!form) return;
+  e.preventDefault();
+  const field = form.elements.answer;
+  if (!/[a-z]/i.test(field.value)) {
+    field.setCustomValidity("Введите собственный ответ на английском.");
+    field.reportValidity();
+    field.setCustomValidity("");
+    return;
+  }
+  update(p => { p.lessonAnswers[form.dataset.assignment] = field.value.trim(); });
+  form.parentElement.querySelector("[data-checklist]").hidden = false;
+  notice("Ответ сохранён.");
 });
 document.addEventListener("click", (e) => {
   if (e.target.closest(".sidebar a")) menu(false);

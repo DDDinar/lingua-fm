@@ -57,6 +57,16 @@ const syllabus = levels.flatMap((level) => {
   return lessons.filter((l) => l.level === level).sort((a, b) => rank(a.id) - rank(b.id));
 });
 const sectionIndex = (level) => syllabus.findIndex((l) => l.level === level);
+// The previous release had ten lessons per level. Retain the lesson, library
+// percentage and games that a returning learner could open before expansion.
+function previousAccess(p) {
+  const prior = syllabus.filter(l => !l.assignment && !["individual-quantifiers", "question-tags"].includes(l.id));
+  let index = Math.max(0, prior.findIndex(l => l.level === p.entryLevel));
+  while (index < prior.length && p.completed.includes(prior[index].id)) index++;
+  const practice = p.gameRuns + p.spoken + p.deckRuns + p.readLessons.length + p.cultureRead.length + p.passedMix;
+  const step = Math.min(prior.length, index + Math.floor(practice / 3));
+  return { lessons: prior.slice(0, index + 1).map(l => l.id), fraction: step / prior.length, games: 2 + Math.floor(step / 2) };
+}
 function journey(p) {
   const first = Math.max(0, sectionIndex(p.entryLevel));
   const mastered = new Set(p.completed);
@@ -70,15 +80,16 @@ function journey(p) {
     next: syllabus[index],
     step,
     practice,
-    open: new Set([...syllabus.slice(0, index + 1).map((l) => l.id), ...mastered]),
+    open: new Set([...syllabus.slice(0, index + 1).map((l) => l.id), ...mastered, ...(p.previousAccess?.lessons || [])]),
   };
 }
 function contentLimit(total, initial, p) {
   const step = journey(p).step;
-  return Math.min(total, initial + Math.ceil((Math.max(0, total - initial) * step) / syllabus.length));
+  const fraction = Math.max(step / syllabus.length, p.previousAccess?.fraction || 0);
+  return Math.min(total, initial + Math.ceil(Math.max(0, total - initial) * fraction));
 }
 function gameLimit(p) {
-  return Math.min(games.length, 2 + Math.floor(journey(p).step / 2));
+  return Math.min(games.length, Math.max(p.previousAccess?.games || 0, 2 + Math.floor(journey(p).step / 2)));
 }
 function examHistory(p, result) {
   if (result.attemptId && p.examHistory.some((r) => r.attemptId === result.attemptId)) return false;
@@ -97,6 +108,38 @@ function examHistory(p, result) {
   p.examHistory.push(entry);
   return true;
 }
+// A milestone exposes the same counter on the shelf and in the award check.
+function milestone(id, tier, title, hint, target, count) {
+  return { id, tier, title, hint, target, count, test: p => count(p) >= target };
+}
+const gameTitles = {
+  pairs: "Парный эфир", builder: "Монтажёр", dictation: "На слух", letters: "Буква в букву",
+  odd: "Острый взгляд", editor: "Корректор", sort: "Архивариус", dialogue: "Собеседник",
+  stress: "Верный акцент", timeline: "Хранитель времени",
+};
+const activeDays = p => Object.keys(p.days || {}).length;
+const ownLines = p => Object.keys(p.cultureAnswers || {}).length;
+const memories = p => Object.values(p.reviews).filter(x => x.interval > 0).length;
+const milestones = [
+  ...games.map(g => milestone("win-" + g.id, "bronze", gameTitles[g.id], `Набрать 60% очков в игре «${g.title}».`, 1, p => Number(p.wonGames.includes(g.id)))),
+  ...levels.map((level, i) => {
+    const ids = syllabus.filter(l => l.level === level).map(l => l.id);
+    return milestone("level-" + level, i < 2 ? "bronze" : i < 4 ? "silver" : "gold",
+      "Выпуск " + level, `Сдать все тематические тесты ${level}.`, ids.length,
+      p => ids.filter(id => p.passedTopics.includes(id)).length);
+  }),
+  milestone("first-answer", "bronze", "Своя реплика", "Сохранить собственный ответ по культурному фрагменту.", 1, ownLines),
+  milestone("anthology", "silver", "Авторская подборка", "Сохранить ответы по 12 разным фрагментам.", 12, ownLines),
+  milestone("reader", "silver", "Читательский клуб", "Закрепить 25 разных культурных фрагментов.", 25, p => p.cultureRead.length),
+  milestone("culture-editor", "gold", "Культурный обозреватель", "Закрепить 100 разных фрагментов.", 100, p => p.cultureRead.length),
+  milestone("warmup", "bronze", "Разминка голоса", "Завершить 5 речевых практик.", 5, p => p.spoken),
+  milestone("announcer", "silver", "Диктор", "Завершить 25 речевых практик.", 25, p => p.spoken),
+  milestone("lexicon", "gold", "Тысяча слов", "Успешно повторить 1 000 разных карточек.", 1000, memories),
+  milestone("regular", "silver", "В эфире неделю", "Позаниматься в 7 разных дней.", 7, activeDays),
+  milestone("season", "gold", "Сезон в студии", "Позаниматься в 30 разных дней.", 30, activeDays),
+  milestone("mix", "silver", "Без репетиции", "Сдать 5 смешанных тестов.", 5, p => p.passedMix),
+  milestone("all-games", "gold", "Чемпион аркады", "Набрать 60% в каждой игре.", games.length, p => games.filter(g => p.wonGames.includes(g.id)).length),
+];
 const trophies = [
   {
     id: "debut",
@@ -161,6 +204,7 @@ const trophies = [
     hint: "Сдать тематический тест по каждому уроку A1–C2.",
     test: (p) => syllabus.every((l) => p.passedTopics.includes(l.id)),
   },
+  ...milestones,
   {
     id: "platinum",
     tier: "platinum",
@@ -190,6 +234,7 @@ export {
   gameLimit,
   trophies,
   metals,
+  previousAccess,
   awardTrophies,
   examHistory,
 };
