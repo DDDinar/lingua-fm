@@ -4,10 +4,14 @@ import { lessons, questions } from "../curriculum.js";
 import { quotes, cards } from "../library.js";
 import { games } from "../games.js";
 test("Every lesson has bilingual examples and four distinct, keyed exercises", () => {
-  assert.equal(lessons.length, 12);
+  assert.ok(lessons.length >= 60);
+  for (const level of ["A1", "A2", "B1", "B2", "C1", "C2"])
+    assert.ok(lessons.filter((l) => l.level === level).length >= 10);
   assert.equal(new Set(lessons.map((l) => l.id)).size, lessons.length);
-  assert.equal(new Set(questions.map((q) => q.id)).size, 48);
+  assert.equal(new Set(questions.map((q) => q.id)).size, lessons.length * 4);
   for (const l of lessons) {
+    assert.ok(l.table.headers.length >= 2 && l.table.rows.length >= 2);
+    assert.ok(l.table.rows.every((row) => row.length === l.table.headers.length && row.every(Boolean)));
     assert.ok(l.sections.every((s) => s.examples.length && s.examples.every((e) => e.en && e.ru)));
     assert.ok(l.sources.every((s) => new URL(s.url).protocol === "https:"));
     const bank = questions.filter((q) => q.lesson === l.id);
@@ -32,8 +36,10 @@ test("Due cards include new and expired items, but exclude future reviews", asyn
   globalThis.localStorage = { getItem: (k) => storage.get(k) || null, setItem: (k, v) => storage.set(k, v) };
   const { update, markLesson, progress, dayKey } = await import("../state.js");
   const { dueCards } = await import("../practice.js");
-  assert.equal(dueCards().length, 60);
-  assert.equal(new Set(cards.map((c) => c.id)).size, 60);
+  assert.equal(dueCards().length, 100);
+  assert.equal(new Set(cards.map((c) => c.id)).size, cards.length);
+  assert.equal(new Set(cards.map((c) => c.en.toLowerCase())).size, cards.length);
+  assert.ok(cards.length > 5000);
   const [later, expired] = cards;
   update((s) => {
     s.reviews[later.id] = { due: Date.now() + 86400000, interval: 1 };
@@ -46,5 +52,6 @@ test("Due cards include new and expired items, but exclude future reviews", asyn
   markLesson(lessons[0].id);
   const saved = JSON.parse(storage.get("lingua-fm:v1"));
   assert.equal(saved.days[dayKey()], 1);
-  assert.equal(saved.completed.length, 1);
+  assert.equal(saved.readLessons.length, 1);
+  assert.equal(saved.completed.length, 0);
 });

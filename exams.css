@@ -1,0 +1,438 @@
+.exam-shell {
+  --exam-ink: #20231f;
+  --exam-paper: #faf8f1;
+  --exam-accent: #fa6545;
+  color: var(--exam-ink);
+  background: var(--exam-paper);
+  border: 1.5px solid var(--exam-ink);
+  border-radius: 12px;
+  overflow: hidden;
+  scroll-margin-top: 1rem;
+}
+.exam-shell *,
+.exam-shell *::before,
+.exam-shell *::after {
+  box-sizing: border-box;
+}
+.exam-head,
+.exam-worktop,
+.exam-actions,
+.exam-itinerary li,
+.exam-key > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.exam-head {
+  padding: 0.6rem clamp(1rem, 3vw, 2rem);
+  background: var(--exam-ink);
+  color: var(--exam-paper);
+  font-weight: 650;
+}
+.exam-body {
+  padding: clamp(1.05rem, 3vw, 2.4rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.exam-body h3 {
+  margin: 0.3rem 0 0.7rem;
+  font-size: clamp(1.55rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.exam-body p {
+  margin: 0.65rem 0 1rem;
+}
+.exam-btn,
+.exam-shell select,
+.exam-input {
+  font: inherit;
+  color: var(--exam-ink);
+  border: 1.5px solid var(--exam-ink);
+  border-radius: 7px;
+  background: #fffdf8;
+}
+.exam-btn {
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.exam-btn:hover,
+.exam-btn:focus-visible {
+  background: #e5d9f0;
+}
+.exam-primary {
+  background: var(--exam-accent);
+}
+.exam-primary:hover {
+  background: #ff8061;
+}
+.exam-soft {
+  background: #d7e8d5;
+}
+.exam-exit {
+  background: transparent;
+  color: inherit;
+  border-color: #aaa99e;
+  min-height: 36px;
+  font-size: 0.9rem;
+}
+.exam-exit:hover,
+.exam-exit:focus-visible {
+  color: var(--exam-ink);
+}
+.exam-shell :focus-visible {
+  outline: 3px solid #59449e;
+  outline-offset: 3px;
+}
+.exam-note,
+.exam-lead,
+.exam-rubric span,
+.exam-photos figcaption {
+  color: #50544c;
+}
+.exam-note,
+.exam-key p,
+.exam-photos figcaption,
+.exam-rubric span {
+  font-size: 0.94rem;
+}
+.exam-shell a {
+  color: #374a68;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.exam-shell a:hover {
+  color: #883c26;
+}
+.exam-sources,
+.exam-facts,
+.exam-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin: 1.35rem 0 0;
+}
+.exam-sources {
+  font-size: 0.92rem;
+}
+.exam-actions {
+  justify-content: flex-start;
+  border-top: 1px solid #cbcabc;
+  padding-top: 1rem;
+}
+.exam-itinerary {
+  padding: 0;
+  list-style: none;
+  max-width: 38rem;
+  margin: 1rem 0;
+}
+.exam-itinerary li {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #d6d5cb;
+}
+.exam-facts {
+  margin: 1rem 0 1.4rem;
+  padding: 0;
+  list-style: none;
+}
+.exam-facts li {
+  background: #e9e6da;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+}
+.exam-check,
+.exam-option {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 0.45rem 0;
+}
+.exam-check input,
+.exam-option input {
+  accent-color: #643f7e;
+  flex: none;
+  width: 1.08rem;
+  height: 1.08rem;
+  transform: translateY(0.12rem);
+}
+.exam-label,
+.exam-rubric {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 650;
+}
+.exam-shell select,
+.exam-input {
+  display: block;
+  max-width: 100%;
+  padding: 0.55rem 0.75rem;
+  min-height: 44px;
+  width: 100%;
+  font-weight: 450;
+}
+.exam-shell select {
+  appearance: auto;
+  cursor: pointer;
+  padding-right: 0.3rem;
+  background-image: none;
+}
+.exam-worktop {
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid #d3d0c4;
+  padding-bottom: 0.9rem;
+  align-items: flex-end;
+}
+.exam-worktop .exam-label {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 17rem;
+}
+.exam-clock {
+  display: grid;
+  justify-items: end;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.exam-clock small {
+  font-weight: 500;
+  color: #50544c;
+}
+.exam-clock span {
+  font-size: 1.2rem;
+}
+.exam-passage,
+.exam-audio,
+.exam-tablewrap,
+.exam-rec {
+  border: 1px solid #cfcdc0;
+  border-radius: 8px;
+  padding: clamp(0.8rem, 2vw, 1.3rem);
+  margin: 1rem 0;
+  background: #f1eee4;
+}
+.exam-passage p,
+.exam-transcript p {
+  max-width: 80ch;
+}
+.exam-passage p:first-child,
+.exam-transcript p:first-child {
+  margin-top: 0;
+}
+.exam-passage p:last-child,
+.exam-transcript p:last-child {
+  margin-bottom: 0;
+}
+.exam-audio {
+  background: #edf1e8;
+}
+.exam-audio details {
+  margin-top: 0.65rem;
+}
+.exam-shell summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 0.25rem 0;
+}
+.exam-transcript {
+  margin-top: 0.7rem;
+}
+.exam-question {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 1.05rem 0;
+  border: 0;
+  border-bottom: 1px solid #d5d3c7;
+}
+.exam-question legend,
+.exam-question > span {
+  display: block;
+  font-weight: 650;
+  white-space: pre-line;
+  padding: 0;
+}
+.exam-question legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.4rem;
+}
+.exam-question legend + .exam-option {
+  clear: both;
+}
+.exam-num {
+  font-variant-numeric: tabular-nums;
+  color: #5c5246;
+  font-weight: 750;
+  margin-right: 0.35rem;
+}
+.exam-question > .exam-input {
+  margin-top: 0.55rem;
+  max-width: 36rem;
+}
+.exam-option {
+  max-width: fit-content;
+}
+.exam-label textarea {
+  resize: vertical;
+  min-height: 6rem;
+  line-height: 1.6;
+}
+.exam-tablewrap {
+  overflow: auto;
+}
+.exam-tablewrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.exam-tablewrap th,
+.exam-tablewrap td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid #c8c6b8;
+  text-align: left;
+}
+.exam-tablewrap caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+}
+.exam-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+.exam-photos figure {
+  margin: 0;
+}
+.exam-photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.exam-photos figcaption {
+  margin-top: 0.3rem;
+}
+.exam-shell audio {
+  display: block;
+  max-width: 100%;
+  margin: 0.65rem 0;
+}
+.exam-alert,
+.exam-scoreline {
+  padding: 0.7rem 0.9rem;
+  background: #efdfc3;
+  border-radius: 6px;
+}
+.exam-scoreline {
+  font-weight: 700;
+  background: #dce7d7;
+}
+.exam-breakdown {
+  margin: 0.65rem 0;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #cecbbe;
+  border-radius: 7px;
+  background: #fffdf8;
+  min-width: 0;
+}
+.exam-breakdown .exam-breakdown {
+  background: #f6f3eb;
+}
+.exam-key {
+  padding: 0.8rem 0;
+  border-top: 1px solid #dedacc;
+}
+.exam-key p {
+  margin: 0.25rem 0;
+}
+.exam-key strong {
+  white-space: pre-line;
+  flex: 1 1 12rem;
+}
+.exam-mark {
+  font-weight: 750;
+  padding: 0.15rem 0.5rem;
+  background: #ffe1bf;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.exam-correct {
+  background: #d4e5cf;
+}
+.exam-big {
+  font-weight: 750;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+.exam-big small {
+  font-size: 0.52em;
+  color: #62655b;
+}
+.exam-rubric {
+  margin: 0.8rem 0 1rem;
+}
+.exam-rubric > span {
+  font-weight: 450;
+}
+.exam-rubric select {
+  max-width: 23rem;
+}
+.exam-breakdown blockquote {
+  white-space: pre-wrap;
+  margin: 1rem 0;
+  border-left: 3px solid #8e789b;
+  padding: 0.5rem 0.85rem;
+}
+.exam-notice:empty {
+  display: none;
+}
+.exam-notice {
+  border-left: 3px solid #8e789b;
+  padding-left: 0.7rem;
+}
+@media (max-width: 480px) {
+  .exam-photos {
+    grid-template-columns: 1fr;
+  }
+  .exam-worktop {
+    align-items: center;
+  }
+  .exam-worktop .exam-label {
+    flex-basis: 100%;
+  }
+  .exam-clock {
+    display: flex;
+    gap: 0.4rem;
+    align-items: baseline;
+  }
+  .exam-key > div {
+    align-items: flex-start;
+  }
+  .exam-btn {
+    max-width: 100%;
+  }
+}
+.exam-bandfields {
+  border: 1px solid #d5d3c7;
+  border-radius: 6px;
+  padding: 0.9rem;
+  margin: 1rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+}
+.exam-bandfields legend {
+  padding: 0 0.35rem;
+  font-weight: 650;
+}

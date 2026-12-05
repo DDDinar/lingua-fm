@@ -1,3 +1,12 @@
+import a1 from './course/a1.js';
+import a2 from './course/a2.js';
+import b1 from './course/b1.js';
+import b2 from './course/b2.js';
+import c1 from './course/c1.js';
+import c2 from './course/c2.js';
+import {originalTables} from './course/original-tables.js';
+import {practiceFor} from './course/model.js';
+
 // Explanations, example sentences and practice items written for this course.
 const britishCouncil = (title, path) => ({
   title: 'British Council · ' + title,
@@ -18,7 +27,7 @@ function section(title, body, examples) {
   return { title, body, examples: examples.map(([en, ru]) => ({ en, ru })) };
 }
 
-export const lessons = [
+const originalLessons = [
   {
     id: 'articles', title: 'Артикли в разговоре', level: 'A1',
     summary: 'Как показать собеседнику, говорите ли вы о любом предмете или об одном конкретном.',
@@ -298,8 +307,18 @@ const itemBank = {
   ],
 };
 
-export const questions = Object.entries(itemBank).flatMap(([lesson, items]) =>
+const originalQuestions = Object.entries(itemBank).flatMap(([lesson, items]) =>
   items.map(([prompt, options, answer, explanation], index) => ({
     id: lesson + '-' + (index + 1), lesson, prompt, options, answer, explanation,
   }))
 );
+
+const newUnits = [...a1, ...a2, ...b1, ...b2, ...c1, ...c2];
+export const lessons = [
+  ...originalLessons.map(lesson => ({
+    ...lesson, table: {headers: ['Конструкция', 'Когда использовать', 'Пример'], rows: originalTables[lesson.id]},
+  })),
+  ...newUnits.map(unit => unit.lesson),
+].sort((a, b) => a.level.localeCompare(b.level));
+
+export const questions = [...originalQuestions, ...newUnits.flatMap(practiceFor)];

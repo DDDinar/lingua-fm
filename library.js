@@ -1,3 +1,5 @@
+import { entries } from './data/vocabulary-data.js';
+
 export const quotes = [
   {
     id: 'nemo', kind: 'film', title: 'Finding Nemo', by: 'Dory · Ellen DeGeneres', year: 2003,
@@ -92,7 +94,7 @@ function deck(theme, rows) {
   }));
 }
 
-export const cards = [
+const starterCards = [
   ...deck('Разговор', [
     ['by-the-way', 'by the way', 'кстати', 'baɪ ðə ˈweɪ', 'By the way, the café opens at nine.', 'Кстати, кафе открывается в девять.'],
     ['take-your-time', 'take your time', 'не торопись', 'teɪk jə ˈtaɪm', 'Take your time and read the whole menu.', 'Не торопись и прочитай всё меню.'],
@@ -165,4 +167,13 @@ export const cards = [
     ['worthwhile', 'worthwhile', 'стоящий затраченных усилий', 'ˌwɜːθˈwaɪl', 'Learning to read music was worthwhile.', 'Научиться читать ноты стоило усилий.'],
     ['get-used-to', 'get used to', 'привыкнуть к', 'ɡet ˈjuːst tuː', 'It takes time to get used to a new accent.', 'Нужно время, чтобы привыкнуть к новому акценту.'],
   ]),
+];
+
+const existing = new Set(starterCards.map(card => card.en.toLowerCase()));
+export const cards = [
+  ...starterCards,
+  ...entries.filter(([en]) => !existing.has(en)).map(([en, ru, gloss, theme]) => ({
+    id: 'wd-' + encodeURIComponent(en), en, ru, gloss, theme,
+    url: 'https://en.wiktionary.org/wiki/' + encodeURIComponent(en.replaceAll(' ', '_')) + '#English'
+  })),
 ];

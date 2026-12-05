@@ -1,4 +1,6 @@
 const paths = {
+  cup: '<path d="M7 3h10v5c0 4-2 7-5 7s-5-3-5-7V3zM7 5H3v2c0 3 2 5 5 5m9-7h4v2c0 3-2 5-5 5m-4 3v4m-4 2h8m-7-2h6"/>',
+  lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   book: '<path d="M3 4c3-1 6-1 9 2 3-3 6-3 9-2v15c-4-1-6-1-9 1-3-2-5-2-9-1zM12 6v14"/>',
   gamepad:

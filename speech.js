@@ -44,7 +44,9 @@ const recordings = new Map([
   ["think", new URL("./assets/audio/think.ogg", import.meta.url).href],
   ["listen", new URL("./assets/audio/listen.ogg", import.meta.url).href],
 ]);
-const recordingLimit = 15000;
+function recordingSeconds(phrase) {
+  return Math.max(15, Math.min(90, 5 + Math.ceil(phrase.trim().split(/\s+/).length * 1.15)));
+}
 let playing = null;
 let generation = 0;
 
@@ -263,8 +265,8 @@ export function mountSpeech(root, { onComplete, initialText, initialRu } = {}) {
   el.privacy.textContent = !secure
     ? "Микрофону требуется безопасная страница HTTPS или localhost."
     : Recognition
-      ? "Запись до 15 секунд хранится во вкладке. Для проверки слов браузер может передать голос своему сервису. Отключите проверку, чтобы записаться только локально."
-      : "Запись до 15 секунд хранится во вкладке. В этом браузере доступно самостоятельное сравнение с образцом.";
+      ? "Запись хранится во вкладке. Для проверки слов браузер может передать голос своему сервису. Отключите проверку, чтобы записаться только локально."
+      : "Запись хранится во вкладке. В этом браузере доступно самостоятельное сравнение с образцом.";
   if (!canRecord && Recognition && secure)
     el.privacy.textContent =
       "Доступна проверка слов без записи для повтора. Браузер может передать голос своему сервису.";
@@ -272,6 +274,7 @@ export function mountSpeech(root, { onComplete, initialText, initialRu } = {}) {
     el.privacy.textContent =
       "В этом браузере можно прослушать образец. Для записи откройте страницу в браузере с поддержкой микрофона.";
   const current = () => phrases[el.select.selectedIndex];
+  const privacyNote = el.privacy.textContent;
   const active = (s) => !disposed && session === s;
   function resetPlayback() {
     replay?.pause();
@@ -314,6 +317,8 @@ export function mountSpeech(root, { onComplete, initialText, initialRu } = {}) {
     stopAudio();
     resetPlayback();
     const [en, ru, hint] = current();
+    el.privacy.textContent =
+      secure && canRecord ? `На произнесение — до ${recordingSeconds(en)} с. ${privacyNote}` : privacyNote;
     el.voice.textContent = recordings.has(en.toLowerCase()) ? "Диктор · US" : "Синтез речи · EN";
     el.target.textContent = en;
     el.ru.textContent = ru;
@@ -421,7 +426,7 @@ export function mountSpeech(root, { onComplete, initialText, initialRu } = {}) {
     const recognition = new Recognition();
     s.recognition = recognition;
     recognition.lang = "en-GB";
-    recognition.continuous = false;
+    recognition.continuous = recordingSeconds(s.phrase) > 25;
     recognition.interimResults = false;
     recognition.onresult = (event) => {
       if (!active(s)) return;
@@ -499,7 +504,7 @@ export function mountSpeech(root, { onComplete, initialText, initialRu } = {}) {
       }
       s.started = true;
       el.status.textContent = "Запись идёт. Произнесите образец и нажмите «Остановить».";
-      s.limit = setTimeout(() => finish(s), recordingLimit);
+      s.limit = setTimeout(() => finish(s), recordingSeconds(s.phrase) * 1000);
       if (el.check.checked && Recognition) {
         try {
           startRecognition(s);

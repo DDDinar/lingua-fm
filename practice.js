@@ -2,25 +2,35 @@ import { lessons, questions } from "./curriculum.js";
 import { cards } from "./library.js";
 import { esc, example, icon, shuffled, speakButton } from "./ui.js";
 import { activity, progress, update } from "./state.js";
+import { contentLimit, journey, levels, syllabus } from "./route.js";
 function mountQuiz(root, mode) {
   let bank, title;
   const topic = lessons.find((x) => x.id === mode);
+  const target = mode.startsWith("entry:") ? mode.slice(6) : null;
+  const open = journey(progress).open;
+  if (topic && !open.has(topic.id)) throw new Error("Сначала откройте тему в маршруте.");
   if (topic) {
     bank = shuffled(questions.filter((q) => q.lesson === mode));
     title = topic.title;
+  } else if (target && levels.indexOf(target) > 0) {
+    const prerequisite = levels[levels.indexOf(target) - 1];
+    bank = shuffled(syllabus.filter((l) => l.level === prerequisite)).map(
+      (l) => shuffled(questions.filter((q) => q.lesson === l.id))[0],
+    );
+    title = "Вход на " + target;
   } else if (mode === "retry") {
     const misses = new Set(Object.keys(progress.errors));
-    const topics = new Set(questions.filter((q) => misses.has(q.id)).map((q) => q.lesson));
+    const topics = new Set(
+      questions.filter((q) => open.has(q.lesson) && misses.has(q.id)).map((q) => q.lesson),
+    );
     const related = shuffled(questions.filter((q) => topics.has(q.lesson) && !misses.has(q.id)));
     bank = shuffled([
-      ...shuffled(questions.filter((q) => misses.has(q.id))).slice(0, 4),
+      ...shuffled(questions.filter((q) => open.has(q.lesson) && misses.has(q.id))).slice(0, 4),
       ...related.slice(0, 4),
     ]);
     title = "Работа над ошибками";
   } else {
-    bank = shuffled(lessons)
-      .slice(0, 8)
-      .map((l) => shuffled(questions.filter((q) => q.lesson === l.id))[0]);
+    bank = shuffled(questions.filter((q) => open.has(q.lesson))).slice(0, 8);
     title = "Смешанная практика";
   }
   let index = 0,
@@ -40,12 +50,31 @@ function mountQuiz(root, mode) {
     root.innerHTML = `<div class="panel activity"><div class="split"><span class="tag">${esc(title)}</span><strong class="mono">${index + 1} / ${bank.length}</strong></div><progress value="${index}" max="${bank.length}"></progress><p class="muted">${esc(lessons.find((l) => l.id === q.lesson).title)}</p><h2 class="question">${esc(q.prompt)}</h2><div class="answers">${options.map((o, i) => `<button class="answer" data-option="${i}"><span class="key">${String.fromCharCode(65 + i)}</span>${esc(o.value)}</button>`).join("")}</div><div class="feedback-target" aria-live="polite"></div></div>`;
   }
   function finish() {
+    const passed = score / bank.length >= (target ? 0.8 : 0.75);
     update((p) => {
       activity(p);
       p.quizRuns++;
-      if (topic && score === bank.length && !p.completed.includes(topic.id)) p.completed.push(topic.id);
+      if (topic && passed && !p.completed.includes(topic.id)) p.completed.push(topic.id);
+      if (topic && passed && !p.passedTopics.includes(topic.id)) p.passedTopics.push(topic.id);
+      if (target && passed && levels.indexOf(target) > levels.indexOf(p.entryLevel)) p.entryLevel = target;
+      if (mode === "mix" && passed) p.passedMix++;
     });
     root.innerHTML = `<div class="panel result"><span class="big-icon">${icon("test", 30)}</span><h2>Практика завершена</h2><p class="score">${score} / ${bank.length}</p><p>${wrong.size ? "Повторите правила, в которых была ошибка." : "Все ответы верны. Можно переходить к следующей теме."}</p>${[...wrong].map((id) => `<a class="topic-link" href="#lessons/${id}">${icon("book")}${esc(lessons.find((l) => l.id === id).title)}</a>`).join("")}<div class="actions"><a class="btn primary" href="#tests">К тестам</a>${Object.keys(progress.errors).length ? '<button class="btn light" data-retry>Работа над ошибками</button>' : ""}</div></div>`;
+    if (target || topic) {
+      const report = document.createElement("p");
+      report.className = "feedback " + (passed ? "good" : "");
+      report.textContent = target
+        ? passed
+          ? "Открыт вход на уровень " + target + "."
+          : "Для входа нужно 80%. Повторите темы и попробуйте снова."
+        : passed
+          ? "Тема зачтена в маршруте."
+          : "Для зачёта темы нужно не менее 75%.";
+      root.querySelector(".actions").before(report);
+      root
+        .querySelector(".actions")
+        .insertAdjacentHTML("afterbegin", '<a href="#home" class="btn primary">В маршрут</a>');
+    }
   }
   function click(e) {
     const option = e.target.closest("[data-option]");
@@ -56,10 +85,11 @@ function mountQuiz(root, mode) {
         correct = choice === q.answer;
       score += Number(correct);
       if (!correct) wrong.add(q.lesson);
-      update((p) => {
-        if (correct) delete p.errors[q.id];
-        else p.errors[q.id] = true;
-      });
+      if (!target)
+        update((p) => {
+          if (correct) delete p.errors[q.id];
+          else p.errors[q.id] = true;
+        });
       root.querySelectorAll("[data-option]").forEach((btn, i) => {
         btn.disabled = true;
         if (options[i].i === q.answer) btn.classList.add("right");
@@ -89,10 +119,13 @@ function mountQuiz(root, mode) {
 }
 function dueCards(theme) {
   const deadline = Date.now();
+  const limit = contentLimit(cards.length, 100, progress);
   return cards
     .filter(
-      (c) =>
-        (!theme || c.theme === theme) && (!progress.reviews[c.id] || progress.reviews[c.id].due <= deadline),
+      (c, index) =>
+        (index < limit || progress.reviews[c.id]) &&
+        (!theme || c.theme === theme) &&
+        (!progress.reviews[c.id] || progress.reviews[c.id].due <= deadline),
     )
     .sort((a, b) => {
       const x = progress.reviews[a.id],
@@ -111,7 +144,7 @@ function mountDeck(root, theme) {
       root.innerHTML = `<div class="panel result"><span class="big-icon">${icon("layers", 34)}</span><h2>${size ? "Серия завершена" : "Всё повторено"}</h2><p>${size ? `Карточек в этой серии: ${done}. Следующее повторение назначено по вашим ответам.` : "Новые карточки появятся, когда подойдёт срок повторения."}</p><div class="actions"><a class="btn primary" href="#cards">К колодам</a>${dueCards(theme).length ? '<button class="btn light" data-more>Ещё одна серия</button>' : ""}</div></div>`;
       return;
     }
-    root.innerHTML = `<div class="panel activity"><div class="split"><span class="tag">${esc(c.theme)}</span><span class="mono">${done} / ${size}</span></div><progress value="${done}" max="${size}"></progress><div class="flash-face"><span class="paper-icon">${icon("layers", 27)}</span><h2 lang="en">${esc(c.en)}</h2><p class="ipa">${esc(c.ipa)}</p>${speakButton(c.en, "Послушать слово или фразу", true)}${flipped ? `<h3>${esc(c.ru)}</h3>${example(c.example, c.exampleRu)}` : '<p class="muted">Вспомните перевод и проверьте себя.</p>'}</div><div class="actions center">${flipped ? '<button class="btn light" data-rate="repeat">Ещё раз</button><button class="btn light" data-rate="hard">С трудом</button><button class="btn primary" data-rate="good">Помню</button>' : '<button class="btn primary" data-flip>Показать перевод</button>'}</div></div>`;
+    root.innerHTML = `<div class="panel activity"><div class="split"><span class="tag">${esc(c.theme)}</span><span class="mono">${done} / ${size}</span></div><progress value="${done}" max="${size}"></progress><div class="flash-face"><span class="paper-icon">${icon("layers", 27)}</span><h2 lang="en">${esc(c.en)}</h2>${c.ipa ? `<p class="ipa">${esc(c.ipa)}</p>` : `<p class="muted" lang="en">${esc(c.gloss)}</p>`}${speakButton(c.en, "Послушать слово или фразу", true)}${flipped ? `<h3>${esc(c.ru)}</h3>${c.example ? example(c.example, c.exampleRu) : `<a class="source" href="${esc(c.url)}" rel="noreferrer" target="_blank">Словарная статья</a>`}` : '<p class="muted">Вспомните перевод и проверьте себя.</p>'}</div><div class="actions center">${flipped ? '<button class="btn light" data-rate="repeat">Ещё раз</button><button class="btn light" data-rate="hard">С трудом</button><button class="btn primary" data-rate="good">Помню</button>' : '<button class="btn primary" data-flip>Показать перевод</button>'}</div></div>`;
   }
   function click(e) {
     if (e.target.closest("[data-more]")) {
@@ -142,7 +175,10 @@ function mountDeck(root, theme) {
           ? 1
           : Math.min(90, previous ? Math.round(previous * 2.2) : 3);
       p.reviews[c.id] = { interval, due: Date.now() + interval * 86400000 };
-      if (!queue.length) activity(p);
+      if (!queue.length) {
+        p.deckRuns++;
+        activity(p);
+      }
     });
     flipped = false;
     render();

@@ -1,3 +1,4 @@
+import { awardTrophies } from "./route.js";
 const KEY = "lingua-fm:v1";
 function dayKey(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -19,16 +20,30 @@ function defaults(data) {
     quizRuns: 0,
     gameRuns: 0,
     spoken: 0,
+    entryLevel: "A1",
+    readLessons: [...(data.completed || [])],
+    passedTopics: [],
+    cultureRead: [],
+    wonGames: [],
+    playedGames: [],
+    deckRuns: 0,
+    passedMix: 0,
+    examHistory: [],
+    awards: {},
     ...data,
   };
 }
 let progress = defaults(loadProgress());
+let volatileProgress = false;
 function update(fn) {
-  progress = defaults({ ...progress, ...loadProgress() });
+  if (!volatileProgress) progress = defaults({ ...progress, ...loadProgress() });
   fn(progress);
+  const earned = awardTrophies(progress);
   try {
     localStorage.setItem(KEY, JSON.stringify(progress));
+    volatileProgress = false;
   } catch {
+    volatileProgress = true;
     window.dispatchEvent(
       new CustomEvent("speech-notice", {
         detail: "Хранилище браузера недоступно. Прогресс сохранится до закрытия страницы.",
@@ -36,6 +51,7 @@ function update(fn) {
     );
   }
   window.dispatchEvent(new Event("progress-change"));
+  if (earned.length) window.dispatchEvent(new CustomEvent("trophies-earned", { detail: earned }));
 }
 function activity(data) {
   const day = dayKey();
@@ -53,8 +69,8 @@ function streak() {
 }
 function markLesson(id) {
   update((p) => {
-    if (!p.completed.includes(id)) {
-      p.completed.push(id);
+    if (!p.readLessons.includes(id)) {
+      p.readLessons.push(id);
       activity(p);
     }
   });
