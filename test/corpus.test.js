@@ -70,3 +70,18 @@ test('У каждого фрагмента есть задание для соб
   }
   assert.ok(quotes.every(q => workshop(q).model && workshop(q).key));
 });
+
+test("A cultural round uses three different unlocked extracts with unambiguous options", async () => {
+  const {buildRound} = await import('../culture-round.js');
+  const {collection} = await import('../collection.js');
+  const pool = (await collection()).slice(0,32);
+  for (let i=0;i<30;i++){
+    const tasks=buildRound(pool,[]);
+    assert.equal(new Set(tasks.map(t=>t.item.id)).size,3);
+    for(const t of tasks){
+      assert.ok(pool.includes(t.item));
+      assert.equal(new Set(t.options).size,3);
+      assert.ok(t.options.includes(t.target));
+    }
+  }
+});

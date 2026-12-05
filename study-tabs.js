@@ -1,13 +1,13 @@
 import { cards } from "./library.js";
 import { lessons } from "./curriculum.js";
 import { games } from "./games.js";
-import { journey, gameLimit, contentLimit } from "./route.js";
+import { journey, gameLimit, vocabularyLimit } from "./route.js";
 import { dueCards } from "./practice.js";
 import { esc, studyText, example, icon, speakButton } from "./ui.js";
 import { mountList } from "./browser-list.js";
 const themes = [...new Set(cards.map((c) => c.theme))];
 function unlockedCards(p) {
-  const limit = contentLimit(cards.length, 100, p);
+  const limit = vocabularyLimit(cards.length, p);
   return cards.filter((c, i) => i < limit || p.reviews[c.id]);
 }
 function cardList(p) {

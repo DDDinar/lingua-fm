@@ -36,10 +36,10 @@ test("Due cards include new and expired items, but exclude future reviews", asyn
   globalThis.localStorage = { getItem: (k) => storage.get(k) || null, setItem: (k, v) => storage.set(k, v) };
   const { update, markLesson, progress, dayKey } = await import("../state.js");
   const { dueCards } = await import("../practice.js");
-  assert.equal(dueCards().length, 100);
+  assert.equal(dueCards().length, 3000);
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length);
   assert.equal(new Set(cards.map((c) => c.en.toLowerCase())).size, cards.length);
-  assert.ok(cards.length > 5000);
+  assert.ok(cards.length > 40000);
   const [later, expired] = cards;
   update((s) => {
     s.reviews[later.id] = { due: Date.now() + 86400000, interval: 1 };

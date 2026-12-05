@@ -73,7 +73,7 @@ function journey(p) {
   let index = first;
   while (index < syllabus.length && mastered.has(syllabus[index].id)) index++;
   const practice =
-    p.gameRuns + p.spoken + p.deckRuns + p.readLessons.length + p.cultureRead.length + p.passedMix;
+    p.gameRuns + p.spoken + p.deckRuns + p.readLessons.length + p.cultureRead.length + (p.cultureSolved?.length || 0) + p.passedMix;
   const step = Math.min(syllabus.length, index + Math.floor(practice / 3));
   return {
     index,
@@ -92,6 +92,16 @@ function contentLimit(total, initial, p) {
   const step = journey(p).step;
   const fraction = Math.max(step / syllabus.length, p.previousAccess?.fraction || 0);
   return Math.min(total, initial + Math.ceil(Math.max(0, total - initial) * fraction));
+}
+// Keep a substantial starter library while continuing to unlock new words through study.
+function vocabularyLimit(total, p) {
+  return contentLimit(total, 3000, p);
+}
+
+function quizIdentity(mode, questions) {
+  // A topic or placement test has one identity even when its questions are shuffled.
+  if (mode !== "mix" && mode !== "retry") return mode;
+  return mode + ":" + questions.map(q => q.id).sort().join(",");
 }
 function gameLimit(p) {
   return Math.min(games.length, Math.max(p.previousAccess?.games || 0, 2 + Math.floor(journey(p).step / 2)));
@@ -237,6 +247,8 @@ export {
   followingLesson,
   journey,
   contentLimit,
+  vocabularyLimit,
+  quizIdentity,
   gameLimit,
   trophies,
   metals,

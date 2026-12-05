@@ -1,4 +1,4 @@
-import { levels, syllabus, followingLesson, journey, gameLimit, contentLimit, metals, trophies } from "./route.js";
+import { levels, syllabus, followingLesson, journey, gameLimit, vocabularyLimit, metals, trophies } from "./route.js";
 import { games } from "./games.js";
 import { cards } from "./library.js";
 import { esc, studyText, example, icon } from "./ui.js";
@@ -12,10 +12,10 @@ function home(p) {
     title = next?.title || "Курс пройден";
   const target = next ? "#lessons/" + next.id : "#exams";
   const practice = [
-    ["cards/study","Повторить слова", `Из ${numeric(contentLimit(cards.length, 100, p))} открытых карточек`, "layers"],
+    ["cards/study","Повторить слова", `Из ${numeric(vocabularyLimit(cards.length, p))} открытых карточек`, "layers"],
     ["speech","Поставить произношение","Послушать и записать свой голос","mic"],
     ["games","Сыграть раунд",`Открыто игр: ${gameLimit(p)} из ${games.length}`,"gamepad"],
-    ["culture","Разобрать цитату","Кино, песни, книги и выступления","film"],
+    ["culture","Сыграть в культурный эфир","Три задания по цитатам","film"],
   ];
   return `<div class="programme"><div class="turntable"><div class="platter" aria-hidden="true"></div>
       <a class="jacket" href="${target}" aria-label="${esc(next?.title || "К экзаменам")}"><img width="720" height="720" src="./assets/articulation.webp" alt="">

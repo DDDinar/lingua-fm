@@ -27,15 +27,16 @@ def translations(raw):
 def build(db, frequency):
     ranks = {w: i for i, w in enumerate(frequency.read_text().splitlines())}
     entry = {}
+    additional = {}
     sql = """SELECT lexentry, written_rep, sense, trans_list FROM translation
              WHERE is_good=1 AND score>=30 AND sense IS NOT NULL AND length(sense) BETWEEN 3 AND 150
              ORDER BY score DESC, importance DESC, written_rep, lexentry, sense, trans_list"""
     with sqlite3.connect(f"file:{db}?mode=ro", uri=True) as conn:
         for lex, word, sense, raw in conn.execute(sql):
-            if word in entry or not re.fullmatch(r"[a-z]+(?:[ -][a-z]+){0,3}", word):
+            if word in entry or word in additional or not re.fullmatch(r"[a-z]+(?:[ -][a-z]+){0,3}", word):
                 continue
             words = re.split(r"[- ]", word)
-            if any(w not in ranks for w in words) or SKIP.search(sense) or re.search(r"[{}<>\[\]]", sense):
+            if SKIP.search(sense) or re.search(r"[{}<>\[\]]", sense):
                 continue
             pos = lex.split("__")[1]
             if len(words) == 1 and (pos not in PARTS or len(word) < 3):
@@ -44,7 +45,10 @@ def build(db, frequency):
             if not ru:
                 continue
             theme = PARTS.get(pos, "Выражения") if len(words) == 1 else "Выражения"
-            entry[word] = (word, ru, sense, theme)
+            # Keep the existing frequency-ordered deck first. Additional headwords
+            # follow in WikDict confidence order, with the same sense checks.
+            target = entry if all(w in ranks for w in words) else additional
+            target[word] = (word, ru, sense, theme)
     # Present the everyday sense first for polysemous high-frequency entries.
     for row in [
         ("are", "есть, являетесь", "present form of be with you, we and they", "Глаголы"),
@@ -72,9 +76,11 @@ def build(db, frequency):
         n = start // 9
         if n < len(phrases):
             rows.append(phrases[n])
+    rows.extend(phrases[(len(singles) + 8) // 9:])
+    rows.extend(additional.values())
     result = "export const entries = [\n" + "".join("  " + json.dumps(row, ensure_ascii=False) + ",\n" for row in rows) + "];\n"
     (ROOT / "data/vocabulary-data.js").write_text(result)
-    print(f"{len(singles)} single words; {len(rows) - len(singles)} expressions")
+    print(f"{len(rows)} dictionary entries, including {sum(row[3] == 'Выражения' for row in rows)} expressions")
 
 
 if __name__ == "__main__":

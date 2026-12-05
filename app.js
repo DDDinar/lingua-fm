@@ -8,6 +8,7 @@ import { esc, icon, notice, plural } from "./ui.js";
 import { journey, levels, gameLimit, contentLimit, metals, examHistory } from "./route.js";
 import { home, gate, lessonsView, lessonView, entryView, trophyView } from "./journey-views.js";
 import { themes, unlockedCards, cardList, cardSearch, testList, gameList, examList } from "./study-tabs.js";
+import { cultureLobby, mountRound } from "./culture-round.js";
 import { collection, mountCulture, mountQuote } from "./collection.js";
 const nav = [
   ["home", "Мой маршрут", "radio"],
@@ -88,7 +89,8 @@ function progressView() {
   return `${intro("Ваш ритм", "Прогресс сохраняется в этом браузере после занятий.")}<div class="stat-grid">${[
     ["Уроков пройдено", progress.completed.length, "book"],
     ["Карточек в повторении", learned, "layers"],
-    ["Тестов завершено", progress.quizRuns, "test"],
+    ["Разных тестов сдано", progress.passedTests.length, "test"],
+    ["Цитат разгадано", progress.cultureSolved.length, "film"],
     ["Игр завершено", progress.gameRuns, "gamepad"],
     ["Речевых практик", progress.spoken, "mic"],
   ]
@@ -216,11 +218,33 @@ async function render() {
       root.innerHTML = '<p class="panel" role="status">Загрузка культурного архива…</p>';
       const all = await collection();
       if (token !== renderToken) return;
-      const limit = contentLimit(all.length, 32, progress);
-      const pool = all.filter((x, i) => i < limit || progress.cultureRead.includes(x.id));
+      const available = () => {
+        const limit = contentLimit(all.length, 32, progress);
+        const saved = new Set([...progress.cultureRead, ...progress.cultureSolved]);
+        return all.filter((x,i) => i < limit || saved.has(x.id));
+      };
+      const pool = available();
+      if (page === "culture" && !sub) {
+        root.innerHTML = cultureLobby(progress.cultureSolved, progress.cultureBest);
+        return;
+      }
+      if (page === "culture" && sub === "round") {
+        cleanup = mountRound(root, available, () => progress.cultureSolved, ids => {
+          let added = 0;
+          update(p => {
+            const fresh = ids.filter(id => !p.cultureSolved.includes(id));
+            added = fresh.length;
+            p.cultureSolved.push(...fresh);
+            p.cultureBest = Math.max(p.cultureBest, ids.length);
+            if (added) activity(p);
+          });
+          return added;
+        });
+        return;
+      }
       const requested = page === "speech" ? key : sub;
       const item = requested && pool.find((x) => x.id === requested);
-      if (requested && requested !== "filter" && !item) {
+      if (requested && !["filter","archive"].includes(requested) && !item) {
         root.innerHTML = gate(
           "Следующие фрагменты откроются после тестов и практики.",
           "#culture",
@@ -243,7 +267,7 @@ async function render() {
         cleanup = mountCulture(
           activityRoot(
             intro(
-              "Культурный эфир",
+              "Архив цитат",
               `Открыто ${pool.length.toLocaleString("ru")} из ${all.length.toLocaleString("ru")} фрагментов. Прочитайте или послушайте оригинал, разберите его и сохраните собственную реплику на английском.`,
             ),
           ),

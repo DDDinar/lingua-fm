@@ -2,7 +2,7 @@ import { lessons, questions } from "./curriculum.js";
 import { cards } from "./library.js";
 import { esc, studyText, example, icon, shuffled, speakButton } from "./ui.js";
 import { activity, progress, update } from "./state.js";
-import { contentLimit, followingLesson, journey, levels, syllabus } from "./route.js";
+import { vocabularyLimit, quizIdentity, followingLesson, journey, levels, syllabus } from "./route.js";
 function mountQuiz(root, mode, { inLesson = false } = {}) {
   let bank, title;
   const topic = lessons.find((x) => x.id === mode);
@@ -51,13 +51,18 @@ function mountQuiz(root, mode, { inLesson = false } = {}) {
   }
   function finish(lastFeedback = "") {
     const passed = score / bank.length >= (target ? 0.8 : 0.75);
+    let previouslyPassed = false;
     update((p) => {
-      activity(p);
-      p.quizRuns++;
+      const identity = quizIdentity(mode, bank);
+      previouslyPassed = p.passedTests.includes(identity);
+      if (passed && !previouslyPassed) {
+        p.passedTests.push(identity);
+        activity(p);
+        if (mode === "mix") p.passedMix++;
+      }
       if (topic && passed && !p.completed.includes(topic.id)) p.completed.push(topic.id);
       if (topic && passed && !p.passedTopics.includes(topic.id)) p.passedTopics.push(topic.id);
       if (target && passed && levels.indexOf(target) > levels.indexOf(p.entryLevel)) p.entryLevel = target;
-      if (mode === "mix" && passed) p.passedMix++;
     });
     const next = topic ? followingLesson(topic.id, progress) : journey(progress).next;
     let action = '<a class="btn primary" href="#tests">К тестам</a>';
@@ -71,7 +76,7 @@ function mountQuiz(root, mode, { inLesson = false } = {}) {
     }
     const report = topic ? (passed ? "Урок пройден" : "Для зачёта нужны 3 из 4") :
       target ? (passed ? "Открыт уровень " + target : "Для входа нужно 80%") : "Практика завершена";
-    root.innerHTML = `<div class="panel result"><h2>${esc(report)}</h2><p class="score">${score} / ${bank.length}</p><div class="actions">${action}</div>${lastFeedback}
+    root.innerHTML = `<div class="panel result"><h2>${esc(report)}</h2><p class="score">${score} / ${bank.length}</p>${passed && previouslyPassed ? "<p>Повторение завершено. Этот тест уже учтён в прогрессе.</p>" : ""}<div class="actions">${action}</div>${lastFeedback}
       ${[...wrong].filter(id => !(inLesson && topic?.id === id)).map(id => `<a class="topic-link" href="#lessons/${esc(id)}">${icon("book")}${studyText(lessons.find(l => l.id === id).title)}</a>`).join("")}
       ${Object.keys(progress.errors).length ? '<button class="btn light" data-retry>Работа над ошибками</button>' : ""}</div>`;
     const primary = root.querySelector(".actions > *");
@@ -134,7 +139,7 @@ function mountQuiz(root, mode, { inLesson = false } = {}) {
 }
 function dueCards(theme) {
   const deadline = Date.now();
-  const limit = contentLimit(cards.length, 100, progress);
+  const limit = vocabularyLimit(cards.length, progress);
   return cards
     .filter(
       (c, index) =>

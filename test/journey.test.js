@@ -95,3 +95,12 @@ test("Returning learners keep their unlocked material and dated trophies after c
   awardTrophies(p, 456);
   assert.equal(p.awards.platinum, 123);
 });
+
+test("A fixed test has one identity; a generated test depends on its question set", async () => {
+  const {quizIdentity} = await import("../route.js");
+  const bank = [{id:"be-1"},{id:"be-3"}];
+  assert.equal(quizIdentity("be",bank),quizIdentity("be",[]));
+  assert.equal(quizIdentity("entry:B2",bank),quizIdentity("entry:B2",[]));
+  assert.equal(quizIdentity("mix",bank),quizIdentity("mix",[...bank].reverse()));
+  assert.notEqual(quizIdentity("mix",bank),quizIdentity("mix",bank.slice(1)));
+});

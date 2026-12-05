@@ -69,7 +69,7 @@ function detail(q, read, saved) {
   const objective = workshop(q);
   const label = kinds[q.kind] || q.kind;
   return `<article class="culture-detail">
-    <a class="source" href="#culture">К открытым фрагментам</a>
+    <a class="source" href="#culture/archive">К открытым фрагментам</a>
     <div class="transcript"><aside class="transcript-credit"><p>${esc(label)} / ${esc(q.year)}</p><h2>${esc(q.title)}</h2><p>${esc(q.by)}</p>${q.section ? `<small>${esc(q.section)}</small>` : ""}</aside>
       <section class="transcript-body"><blockquote lang="en">${esc(q.line)}</blockquote>
       ${q.ru ? `<p class="quote-translation">${esc(q.ru)}</p>` : ""}<div class="actions">${speakButton(q.line, "Слушать оригинал")}<a class="btn light" href="#speech/quote/${esc(q.id)}">${icon("mic", 16)}Произнести</a></div></section></div>
@@ -81,7 +81,7 @@ function detail(q, read, saved) {
     </section><section class="panel reader booth"><h2>Ваша реплика</h2><p>${studyText(objective.prompt)}</p>
       <button class="btn primary" data-culture-start>${read ? "Повторить практику" : "Начать практику"}</button>
       ${saved ? `<h3>Мой ответ</h3><p lang="en">${esc(saved)}</p>` : ""}
-      ${read ? '<a class="source" data-finished href="#culture">К архиву</a>' : ""}
+      ${read ? '<a class="source" data-finished href="#culture/archive">К архиву</a>' : ""}
     </section></div></article>`;
 
 }
@@ -96,7 +96,7 @@ function vocabNotes(q) {
   if (!found.length) return "";
   return `<details class="context"><summary>Словарь отрывка · ${found.length}</summary><p>Одно из словарных значений каждого слова. Учитывайте контекст фразы.</p>${found.map((c) => `<div class="audio-line"><div><strong lang="en">${esc(c.en)}</strong><small>${esc(c.ru)}</small></div>${speakButton(c.en, "Послушать слово", true)}</div>`).join("")}</details>`;
 }
-function exercise(q) {
+export function exercise(q) {
   const words = [...new Set((q.line.match(englishWords) || []).map((w) => w.toLowerCase()))];
   const longer = words.filter((w) => w.length >= 4);
   const target = shuffled(longer.length ? longer : words)[0];
