@@ -1,0 +1,50 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { lessons, questions } from "../curriculum.js";
+import { quotes, cards } from "../library.js";
+import { games } from "../games.js";
+test("Every lesson has bilingual examples and four distinct, keyed exercises", () => {
+  assert.equal(lessons.length, 12);
+  assert.equal(new Set(lessons.map((l) => l.id)).size, lessons.length);
+  assert.equal(new Set(questions.map((q) => q.id)).size, 48);
+  for (const l of lessons) {
+    assert.ok(l.sections.every((s) => s.examples.length && s.examples.every((e) => e.en && e.ru)));
+    assert.ok(l.sources.every((s) => new URL(s.url).protocol === "https:"));
+    const bank = questions.filter((q) => q.lesson === l.id);
+    assert.equal(bank.length, 4);
+    for (const q of bank) {
+      assert.ok(q.options[q.answer] && q.explanation);
+      assert.equal(new Set(q.options).size, q.options.length);
+    }
+  }
+});
+test("Ten games and three sourced cultural collections are available", () => {
+  assert.equal(new Set(games.map((g) => g.id)).size, 10);
+  for (const kind of ["film", "music", "speech"]) {
+    const items = quotes.filter((q) => q.kind === kind);
+    assert.equal(items.length, 4);
+    assert.ok(items.every((q) => q.example && q.exampleRu && q.note && new URL(q.url).protocol === "https:"));
+  }
+});
+test("Due cards include new and expired items, but exclude future reviews", async () => {
+  globalThis.window = new EventTarget();
+  const storage = new Map();
+  globalThis.localStorage = { getItem: (k) => storage.get(k) || null, setItem: (k, v) => storage.set(k, v) };
+  const { update, markLesson, progress, dayKey } = await import("../state.js");
+  const { dueCards } = await import("../practice.js");
+  assert.equal(dueCards().length, 60);
+  assert.equal(new Set(cards.map((c) => c.id)).size, 60);
+  const [later, expired] = cards;
+  update((s) => {
+    s.reviews[later.id] = { due: Date.now() + 86400000, interval: 1 };
+    s.reviews[expired.id] = { due: Date.now() - 1, interval: 1 };
+  });
+  assert.equal(dueCards()[0].id, expired.id);
+  assert.ok(!dueCards().some((c) => c.id === later.id));
+  assert.ok(dueCards(later.theme).every((c) => c.theme === later.theme));
+  markLesson(lessons[0].id);
+  markLesson(lessons[0].id);
+  const saved = JSON.parse(storage.get("lingua-fm:v1"));
+  assert.equal(saved.days[dayKey()], 1);
+  assert.equal(saved.completed.length, 1);
+});
