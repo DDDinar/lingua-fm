@@ -76,7 +76,7 @@ a.source,.reader a:not(.btn),.admin-page a,.topic-link,.unlock-note svg {color:#
 .intro {max-width:var(--measure);padding:0 0 14px}.intro p,.tile p,.banner p,.footnote,.path-stop small,.collection-row .muted,footer,.list-controls label,.section-head a {color:var(--muted)}
 .panel,.banner,.stat,.path-stop,.collection-row,.flash-face,.game-shell,.exam-shell {border-color:var(--line);border-radius:4px}
 .path-list,.list-results {gap:0}.path-stop,.collection-row,.admin-entry {border-width:0 0 1px;border-radius:0;background:transparent}
-.path-stop.pending,.stop-symbol,.tag,.speech-panel > div:has(.speech-target),.flash-face,.banner.yellow,.tabs button,.list-results details,.level-picker b,.table-wrap th,.table-wrap td {background:var(--subtle);color:var(--ink)}
+.path-stop.pending,.stop-symbol,.tag,.flash-face,.banner.yellow,.tabs button,.list-results details,.level-picker b,.table-wrap th,.table-wrap td {background:var(--subtle);color:var(--ink)}
 .tile-grid,.two-grid {display:block}.tile-grid .tile,.two-grid .tile {display:grid;grid-template-columns:32px minmax(0, .8fr) minmax(0,1.3fr);gap:18px;align-items:center;min-height:70px;padding:12px 8px;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
 .tile-grid .tile:hover,.two-grid .tile:hover {background:var(--surface)}.tile h3,.tile p,.tile-icon {margin:0}.tile .tile-icon {height:29px;width:29px;background:none;color:var(--lavender)}
 .tabs .on {color:var(--ink);background:var(--subtle);border-color:var(--action)}

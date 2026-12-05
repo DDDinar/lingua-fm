@@ -1,8 +1,8 @@
 import { lessons, questions } from "./curriculum.js";
-import { cards } from "./library.js";
+import { unlockedCards } from "./card-decks.js";
 import { esc, studyText, example, icon, shuffled, speakButton } from "./ui.js";
 import { activity, progress, update } from "./state.js";
-import { vocabularyLimit, quizIdentity, followingLesson, journey, levels, syllabus } from "./route.js";
+import { quizIdentity, followingLesson, journey, levels, syllabus } from "./route.js";
 function mountQuiz(root, mode, { inLesson = false } = {}) {
   let bank, title;
   const topic = lessons.find((x) => x.id === mode);
@@ -139,14 +139,9 @@ function mountQuiz(root, mode, { inLesson = false } = {}) {
 }
 function dueCards(theme) {
   const deadline = Date.now();
-  const limit = vocabularyLimit(cards.length, progress);
-  return cards
-    .filter(
-      (c, index) =>
-        (index < limit || progress.reviews[c.id]) &&
-        (!theme || c.theme === theme) &&
-        (!progress.reviews[c.id] || progress.reviews[c.id].due <= deadline),
-    )
+  return unlockedCards(progress, theme?.items)
+    .filter(c => (typeof theme !== "string" || c.theme === theme) &&
+      (!progress.reviews[c.id] || progress.reviews[c.id].due <= deadline))
     .sort((a, b) => {
       const x = progress.reviews[a.id],
         y = progress.reviews[b.id];
@@ -164,7 +159,7 @@ function mountDeck(root, theme) {
       root.innerHTML = `<div class="panel result"><span class="big-icon">${icon("layers", 34)}</span><h2>${size ? "Серия завершена" : "Всё повторено"}</h2><p>${size ? `Карточек в этой серии: ${done}. Следующее повторение назначено по вашим ответам.` : "Новые карточки появятся, когда подойдёт срок повторения."}</p><div class="actions"><a class="btn primary" href="#cards">К колодам</a>${dueCards(theme).length ? '<button class="btn light" data-more>Ещё одна серия</button>' : ""}</div></div>`;
       return;
     }
-    root.innerHTML = `<div class="panel activity"><div class="split"><span class="tag">${esc(c.theme)}</span><span class="mono">${done} / ${size}</span></div><progress value="${done}" max="${size}"></progress><div class="flash-face"><span class="paper-icon">${icon("layers", 27)}</span><h2 lang="en">${esc(c.en)}</h2>${c.ipa ? `<p class="ipa">${esc(c.ipa)}</p>` : `<p class="muted" lang="en">${esc(c.gloss)}</p>`}${speakButton(c.en, "Послушать слово или фразу", true)}${flipped ? `<h3>${esc(c.ru)}</h3>${c.example ? example(c.example, c.exampleRu) : `<a class="source" href="${esc(c.url)}" rel="noreferrer" target="_blank">Словарная статья</a>`}` : '<p class="muted">Вспомните перевод и проверьте себя.</p>'}</div><div class="actions center">${flipped ? '<button class="btn light" data-rate="repeat">Ещё раз</button><button class="btn light" data-rate="hard">С трудом</button><button class="btn primary" data-rate="good">Помню</button>' : '<button class="btn primary" data-flip>Показать перевод</button>'}</div></div>`;
+    root.innerHTML = `<div class="panel activity"><div class="split"><span class="tag">${esc(c.theme)}</span><span class="mono">${done} / ${size}</span></div><progress value="${done}" max="${size}"></progress><div class="flash-face"><span class="paper-icon">${icon("layers", 27)}</span><h2 lang="en">${esc(c.en)}</h2>${c.ipa ? `<p class="ipa">${esc(c.ipa)}</p>` : c.gloss ? `<p class="muted" lang="en">${esc(c.gloss)}</p>` : ""}${speakButton(c.en, "Послушать слово или фразу", true)}${flipped ? `<h3>${esc(c.ru)}</h3>${c.example ? example(c.example, c.exampleRu) : c.url ? `<a class="source" href="${esc(c.url)}" rel="noreferrer" target="_blank">Словарная статья</a>` : ""}` : '<p class="muted">Вспомните перевод и проверьте себя.</p>'}</div><div class="actions center">${flipped ? '<button class="btn light" data-rate="repeat">Ещё раз</button><button class="btn light" data-rate="hard">С трудом</button><button class="btn primary" data-rate="good">Помню</button>' : '<button class="btn primary" data-flip>Показать перевод</button>'}</div></div>`;
   }
   function click(e) {
     if (e.target.closest("[data-more]")) {

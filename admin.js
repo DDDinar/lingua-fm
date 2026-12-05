@@ -71,7 +71,7 @@ const categories = [
   {
     id: "trophies",
     label: "Трофеи",
-    items: trophies,
+    items: trophies.filter(t => !t.retired),
     title: (x) => x.title,
     tag: (x) => metals[x.tier],
     description: (x) => `<p>${esc(x.hint)}</p>`,

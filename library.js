@@ -1,3 +1,4 @@
+import { conversationPhrases } from "./data/conversation-phrases.js";
 import { entries } from './data/vocabulary-data.js';
 
 export const quotes = [
@@ -172,6 +173,7 @@ const starterCards = [
 const existing = new Set(starterCards.map(card => card.en.toLowerCase()));
 export const cards = [
   ...starterCards,
+  ...conversationPhrases,
   ...entries.filter(([en]) => !existing.has(en)).map(([en, ru, gloss, theme]) => ({
     id: 'wd-' + encodeURIComponent(en), en, ru, gloss, theme,
     url: 'https://en.wiktionary.org/wiki/' + encodeURIComponent(en.replaceAll(' ', '_')) + '#English'

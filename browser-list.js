@@ -44,7 +44,7 @@ function mountList(
     draw();
   }
   function click(e) {
-    const btn = e.target.closest("[data-page]");
+    const btn = e.target.closest("button[data-page]");
     if (btn) {
       current += Number(btn.dataset.page);
       draw();

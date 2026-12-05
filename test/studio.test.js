@@ -36,7 +36,7 @@ test("Due cards include new and expired items, but exclude future reviews", asyn
   globalThis.localStorage = { getItem: (k) => storage.get(k) || null, setItem: (k, v) => storage.set(k, v) };
   const { update, markLesson, progress, dayKey } = await import("../state.js");
   const { dueCards } = await import("../practice.js");
-  assert.equal(dueCards().length, 3000);
+  assert.equal(dueCards().length, 3120);
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length);
   assert.equal(new Set(cards.map((c) => c.en.toLowerCase())).size, cards.length);
   assert.ok(cards.length > 40000);
@@ -63,4 +63,22 @@ test("Every lesson explains its choices, and English examples preserve safe lite
   assert.match(studyText("Сравните I called her и She called me."), /lang="en">I called her<\/span> и/);
   assert.ok(!studyText("A1").includes("span"));
   assert.match(studyText("<img> & /"), /&lt;.*&gt; &amp;/);
+});
+
+test("Study decks partition the entire library and keep reviewed cards available", async () => {
+  const { topicDecks, wordDecks, resolveDeck, unlockedCards, studyCounts } = await import("../card-decks.js");
+  const { progress } = await import("../state.js");
+  assert.deepEqual(topicDecks.map(d => d.items.length), [30, 30, 30, 30, 30, 30]);
+  assert.ok(wordDecks.every(d => [29, 30].includes(d.items.length)));
+  const ids = [...topicDecks, ...wordDecks].flatMap(d => d.items.map(c => c.id));
+  assert.equal(ids.length, cards.length);
+  assert.equal(new Set(ids).size, cards.length);
+  assert.equal(resolveDeck("1").title, "В дороге");
+  const last = wordDecks.at(-1), card = last.items.at(-1);
+  const learner = { ...progress, reviews: {} };
+  assert.deepEqual(unlockedCards(learner, last.items), []);
+  learner.reviews[card.id] = { due: 10, interval: 3 };
+  assert.deepEqual(unlockedCards(learner, resolveDeck(last.key).items), [card]);
+  assert.deepEqual(studyCounts([card, cards[0]], learner.reviews, 9), { fresh: 1, due: 0 });
+  assert.deepEqual(studyCounts([card, cards[0]], learner.reviews, 10), { fresh: 1, due: 1 });
 });

@@ -1,13 +1,13 @@
 import { lessons } from "./curriculum.js";
-import { cards } from "./library.js";
+import { resolveDeck, unlockedCards } from "./card-decks.js";
 import { games, mountGame } from "./games.js";
-import { mountSpeech, speak, stopAudio } from "./speech.js";
+import { speak, stopAudio } from "./speech.js";
 import { mountDeck, mountQuiz } from "./practice.js";
 import { dayKey, progress, activity, update, streak } from "./state.js";
 import { esc, icon, notice, plural } from "./ui.js";
 import { journey, levels, gameLimit, contentLimit, metals, examHistory } from "./route.js";
 import { home, gate, lessonsView, lessonView, entryView, trophyView } from "./journey-views.js";
-import { themes, unlockedCards, cardList, cardSearch, testList, gameList, examList } from "./study-tabs.js";
+import { wordSetList, cardList, cardSearch, testList, gameList, examList } from "./study-tabs.js";
 import { cultureLobby, mountRound } from "./culture-round.js";
 import { collection, mountCulture, mountQuote } from "./collection.js";
 const nav = [
@@ -17,7 +17,6 @@ const nav = [
   ["culture", "Культура", "film"],
   ["cards", "Карточки", "layers"],
   ["tests", "Тесты", "test"],
-  ["speech", "Произношение", "mic"],
   ["exams", "Экзамены", "learn"],
   ["trophies", "Трофеи", "cup"],
   ["progress", "Мой прогресс", "chart"],
@@ -92,7 +91,6 @@ function progressView() {
     ["Разных тестов сдано", progress.passedTests.length, "test"],
     ["Цитат разгадано", progress.cultureSolved.length, "film"],
     ["Игр завершено", progress.gameRuns, "gamepad"],
-    ["Речевых практик", progress.spoken, "mic"],
   ]
     .map(
       ([label, n, ic]) =>
@@ -131,6 +129,11 @@ async function render() {
     parts = location.hash.slice(1).split("/").map(decodeURIComponent);
   } catch {
     parts = [];
+  }
+  if (parts[0] === "speech") {
+    parts = parts[1] === "quote" && parts[2] ? ["culture", parts[2]]
+      : parts[1] === "card" ? ["cards", "find"] : ["home"];
+    history.replaceState(history.state, "", "#" + parts.map(encodeURIComponent).join("/"));
   }
   page = parts[0] || "home";
   const sub = parts[1],
@@ -193,11 +196,12 @@ async function render() {
   }
   if (page === "cards") {
     if (sub === "study") {
-      const theme = key == null ? null : themes[key];
-      const permitted = !key || unlockedCards(progress).some((c) => c.theme === theme);
-      if (!permitted)
-        root.innerHTML = gate("Эта колода откроется по мере прохождения маршрута.", "#cards", "К колодам");
-      else cleanup = mountDeck(activityRoot(crumbs("cards", theme || "Общая колода")), theme);
+      const deck = key ? resolveDeck(key) : null;
+      if (key && (!deck || !unlockedCards(progress, deck.items).length))
+        root.innerHTML = gate("Эта колода пока недоступна.", "#cards", "К колодам");
+      else cleanup = mountDeck(activityRoot(crumbs("cards", deck?.title || "Общая колода")), deck);
+    } else if (sub === "sets") {
+      cleanup = wordSetList(activityRoot(crumbs("cards", "Словарные подборки")), progress);
     } else if (sub === "find") {
       cleanup = cardSearch(activityRoot(crumbs("cards", "Поиск слов")), progress);
     } else root.innerHTML = cardList(progress);
@@ -213,8 +217,7 @@ async function render() {
   if (page === "progress") root.innerHTML = progressView();
   if (page === "sources") root.innerHTML = sources();
   try {
-    let phrase = null;
-    if (page === "culture" || (page === "speech" && sub === "quote")) {
+    if (page === "culture") {
       root.innerHTML = '<p class="panel" role="status">Загрузка культурного архива…</p>';
       const all = await collection();
       if (token !== renderToken) return;
@@ -224,11 +227,11 @@ async function render() {
         return all.filter((x,i) => i < limit || saved.has(x.id));
       };
       const pool = available();
-      if (page === "culture" && !sub) {
+      if (!sub) {
         root.innerHTML = cultureLobby(progress.cultureSolved, progress.cultureBest);
         return;
       }
-      if (page === "culture" && sub === "round") {
+      if (sub === "round") {
         cleanup = mountRound(root, available, () => progress.cultureSolved, ids => {
           let added = 0;
           update(p => {
@@ -242,7 +245,7 @@ async function render() {
         });
         return;
       }
-      const requested = page === "speech" ? key : sub;
+      const requested = sub;
       const item = requested && pool.find((x) => x.id === requested);
       if (requested && !["filter","archive"].includes(requested) && !item) {
         root.innerHTML = gate(
@@ -252,7 +255,7 @@ async function render() {
         );
         return;
       }
-      if (page === "culture" && item)
+      if (item)
         cleanup = mountQuote(root, item, progress.cultureRead.includes(item.id), (id, answer) => {
           update((p) => {
             p.cultureAnswers[id] = answer;
@@ -263,7 +266,7 @@ async function render() {
           });
           notice("Ваш ответ сохранён.");
         }, progress.cultureAnswers[item.id]);
-      else if (page === "culture")
+      else
         cleanup = mountCulture(
           activityRoot(
             intro(
@@ -274,31 +277,6 @@ async function render() {
           pool,
           sub === "filter" ? key : null,
         );
-      else phrase = item;
-    }
-    if (page === "speech") {
-      if (sub === "card") {
-        const card = unlockedCards(progress).find((c) => c.id === key);
-        if (!card) {
-          root.innerHTML = gate("Сначала откройте эту карточку в маршруте.", "#cards", "К карточкам");
-          return;
-        }
-        phrase = { line: card.en, ru: card.ru };
-      }
-      cleanup = mountSpeech(
-        activityRoot(
-          intro("Проверка произношения", "Послушайте образец, запишите свою речь и сравните звучание."),
-        ),
-        {
-          initialText: phrase?.line,
-          initialRu: phrase?.ru,
-          onComplete: () =>
-            update((p) => {
-              p.spoken++;
-              activity(p);
-            }),
-        },
-      );
     }
     if (page === "exams") {
       root.innerHTML = '<p class="panel" role="status">Загрузка экзаменов…</p>';

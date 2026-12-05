@@ -72,7 +72,7 @@ function detail(q, read, saved) {
     <a class="source" href="#culture/archive">К открытым фрагментам</a>
     <div class="transcript"><aside class="transcript-credit"><p>${esc(label)} / ${esc(q.year)}</p><h2>${esc(q.title)}</h2><p>${esc(q.by)}</p>${q.section ? `<small>${esc(q.section)}</small>` : ""}</aside>
       <section class="transcript-body"><blockquote lang="en">${esc(q.line)}</blockquote>
-      ${q.ru ? `<p class="quote-translation">${esc(q.ru)}</p>` : ""}<div class="actions">${speakButton(q.line, "Слушать оригинал")}<a class="btn light" href="#speech/quote/${esc(q.id)}">${icon("mic", 16)}Произнести</a></div></section></div>
+      ${q.ru ? `<p class="quote-translation">${esc(q.ru)}</p>` : ""}<div class="actions">${speakButton(q.line, "Слушать оригинал")}</div></section></div>
     <div class="reading-desk"><section class="panel reader"><h2>${q.example ? "Как работает фраза" : studyText(q.focus || "Читаем оригинал")}</h2>
       <p>${studyText(q.note)}</p>${q.example ? example(q.example, q.exampleRu) : ""}
       ${q.context ? `<details><summary>Контекст произведения</summary><p>${studyText(q.context)}</p></details>` : ""}${vocabNotes(q)}

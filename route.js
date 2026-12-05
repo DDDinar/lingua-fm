@@ -1,4 +1,5 @@
 import { lessons } from "./curriculum.js";
+import { conversationPhrases } from "./data/conversation-phrases.js";
 import { games } from "./games.js";
 const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
 const teachingOrder = {
@@ -95,7 +96,7 @@ function contentLimit(total, initial, p) {
 }
 // Keep a substantial starter library while continuing to unlock new words through study.
 function vocabularyLimit(total, p) {
-  return contentLimit(total, 3000, p);
+  return contentLimit(total, 3000 + conversationPhrases.length, p);
 }
 
 function quizIdentity(mode, questions) {
@@ -147,8 +148,8 @@ const milestones = [
   milestone("anthology", "silver", "Авторская подборка", "Сохранить ответы по 12 разным фрагментам.", 12, ownLines),
   milestone("reader", "silver", "Читательский клуб", "Закрепить 25 разных культурных фрагментов.", 25, p => p.cultureRead.length),
   milestone("culture-editor", "gold", "Культурный обозреватель", "Закрепить 100 разных фрагментов.", 100, p => p.cultureRead.length),
-  milestone("warmup", "bronze", "Разминка голоса", "Завершить 5 речевых практик.", 5, p => p.spoken),
-  milestone("announcer", "silver", "Диктор", "Завершить 25 речевых практик.", 25, p => p.spoken),
+  { retired: true, ...milestone("warmup", "bronze", "Разминка голоса", "Завершить 5 речевых практик.", 5, p => p.spoken) },
+  { retired: true, ...milestone("announcer", "silver", "Диктор", "Завершить 25 речевых практик.", 25, p => p.spoken) },
   milestone("lexicon", "gold", "Тысяча слов", "Успешно повторить 1 000 разных карточек.", 1000, memories),
   milestone("regular", "silver", "В эфире неделю", "Позаниматься в 7 разных дней.", 7, activeDays),
   milestone("season", "gold", "Сезон в студии", "Позаниматься в 30 разных дней.", 30, activeDays),
@@ -172,6 +173,7 @@ const trophies = [
   },
   {
     id: "mic",
+    retired: true,
     tier: "bronze",
     title: "Микрофон включён",
     hint: "Завершить первую речевую практику.",
@@ -232,7 +234,7 @@ function awardTrophies(p, now = Date.now()) {
   const fresh = [];
   for (const t of trophies) {
     if (p.awards[t.id]) continue;
-    const earned = t.test ? t.test(p) : trophies.filter((x) => x.test).every((x) => p.awards[x.id]);
+    const earned = t.test ? t.test(p) : trophies.filter((x) => x.test && !x.retired).every((x) => p.awards[x.id]);
     if (earned) {
       p.awards[t.id] = now;
       fresh.push(t);

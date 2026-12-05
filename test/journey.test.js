@@ -104,3 +104,9 @@ test("A fixed test has one identity; a generated test depends on its question se
   assert.equal(quizIdentity("mix",bank),quizIdentity("mix",[...bank].reverse()));
   assert.notEqual(quizIdentity("mix",bank),quizIdentity("mix",bank.slice(1)));
 });
+
+test("Platinum is attainable without retired pronunciation trophies", () => {
+  const p = fresh();
+  for (const t of trophies.filter(t => t.test && !t.retired)) p.awards[t.id] = 123;
+  assert.deepEqual(awardTrophies(p, 456).map(t => t.id), ["platinum"]);
+});

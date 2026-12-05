@@ -13,7 +13,6 @@ function home(p) {
   const target = next ? "#lessons/" + next.id : "#exams";
   const practice = [
     ["cards/study","Повторить слова", `Из ${numeric(vocabularyLimit(cards.length, p))} открытых карточек`, "layers"],
-    ["speech","Поставить произношение","Послушать и записать свой голос","mic"],
     ["games","Сыграть раунд",`Открыто игр: ${gameLimit(p)} из ${games.length}`,"gamepad"],
     ["culture","Сыграть в культурный эфир","Три задания по цитатам","film"],
   ];
@@ -68,12 +67,13 @@ function assignmentView(l, p) {
   return `<section class="assignment"><h3>Ваша очередь</h3><form data-assignment="${esc(l.id)}"><label for="lesson-answer">${studyText(a.prompt)}</label><textarea id="lesson-answer" name="answer" required maxlength="2500" rows="4" lang="en">${esc(saved)}</textarea><button class="btn primary">Сохранить и сверить</button></form><div data-checklist ${saved ? "" : "hidden"} role="status"><h3>Проверьте свой ответ</h3><ul>${a.criteria.map(c => `<li>${studyText(c)}</li>`).join("")}</ul><p lang="en">${esc(a.model)}</p></div></section>`;
 }
 function trophyView(p) {
-  return `<div class="awards-register"><header class="awards-count"><h2>В коллекции</h2><p>${Object.keys(p.awards).length}<span> / ${trophies.length}</span></p></header><div>${Object.entries(
+  const visible = trophies.filter(t => !t.retired || p.awards[t.id]);
+  return `<div class="awards-register"><header class="awards-count"><h2>В коллекции</h2><p>${visible.filter(t => p.awards[t.id]).length}<span> / ${visible.length}</span></p></header><div>${Object.entries(
     metals,
   )
     .map(
       ([tier, label]) =>
-        `<details class="trophy-group" ${tier === "bronze" ? "open" : ""}><summary>${label} <small>${trophies.filter(t => t.tier === tier && p.awards[t.id]).length} / ${trophies.filter(t => t.tier === tier).length}</small></summary><div class="trophy-grid">${trophies
+        `<details class="trophy-group" ${tier === "bronze" ? "open" : ""}><summary>${label} <small>${visible.filter(t => t.tier === tier && p.awards[t.id]).length} / ${visible.filter(t => t.tier === tier).length}</small></summary><div class="trophy-grid">${visible
           .filter((t) => t.tier === tier)
           .map(
             (t) =>

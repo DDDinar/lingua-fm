@@ -1,25 +1,34 @@
 import { cards } from "./library.js";
 import { lessons } from "./curriculum.js";
 import { games } from "./games.js";
-import { journey, gameLimit, vocabularyLimit } from "./route.js";
-import { dueCards } from "./practice.js";
+import { journey, gameLimit } from "./route.js";
+import { unlockedCards, topicDecks, wordDecks, studyCounts } from "./card-decks.js";
 import { esc, studyText, example, icon, speakButton } from "./ui.js";
 import { mountList } from "./browser-list.js";
-const themes = [...new Set(cards.map((c) => c.theme))];
-function unlockedCards(p) {
-  const limit = vocabularyLimit(cards.length, p);
-  return cards.filter((c, i) => i < limit || p.reviews[c.id]);
+function countsText(cards, p) {
+  const { fresh, due } = studyCounts(cards, p.reviews);
+  return `Новых: ${fresh} · К повторению: ${due}`;
 }
 function cardList(p) {
-  const pool = unlockedCards(p),
-    due = dueCards().length;
-  return `<section class="intro"><h2>Слова на повторе</h2><p>Открыто ${pool.length.toLocaleString("ru")} из ${cards.length.toLocaleString("ru")} карточек. Сначала возвращаются слова, у которых подошёл срок повторения.</p></section><div class="banner yellow"><div><h3>Серия на сегодня</h3><p>Доступно к изучению и повторению: ${due}. До 10 карточек за серию.</p></div><a class="btn primary" href="#cards/study">Начать серию</a></div><div class="section-head lesson-heading"><h2>Открытые колоды</h2><a href="#cards/find">${icon("search", 16)}Найти слово</a></div><div class="tile-grid">${themes
-    .map((theme, i) => {
-      const count = pool.filter((x) => x.theme === theme).length;
-      if (!count) return "";
-      return `<a class="tile" href="#cards/study/${i}"><span class="tile-icon yellow">${icon("layers")}</span><h3>${esc(theme)}</h3><p>Открыто: ${count} · На повтор: ${dueCards(theme).length}</p></a>`;
-    })
-    .join("")}</div>`;
+  const pool = unlockedCards(p);
+  return `<section class="intro"><h2>Карточки</h2><p>Открыто ${pool.length.toLocaleString("ru")} из ${cards.length.toLocaleString("ru")} карточек. В одной серии до 10 слов и фраз.</p></section>
+  <div class="banner yellow"><div><h3>Серия на сегодня</h3><p>${countsText(pool, p)}. Сначала идут слова, которые пора повторить.</p></div><a class="btn primary" href="#cards/study">Начать серию</a></div>
+  <div class="section-head lesson-heading"><h2>По ситуациям</h2><a href="#cards/find">${icon("search",16)}Найти слово</a></div>
+  <div class="tile-grid">${topicDecks.map(deck => `<a class="tile" href="#cards/study/${deck.key}"><h3>${esc(deck.title)}</h3><p>${deck.items.length} карточек</p><small>${countsText(deck.items,p)}</small></a>`).join("")}</div>
+  <div class="section-head lesson-heading"><h2>Словарные подборки</h2></div><p>Выберите часть речи и короткую подборку внутри неё.</p><a class="btn light" href="#cards/sets">Выбрать подборку</a>`;
+}
+function wordSetList(root, p) {
+  const open = new Set(unlockedCards(p).map(card => card.id));
+  const items = wordDecks.flatMap(deck => {
+    const available = deck.items.filter(card => open.has(card.id));
+    if (!available.length) return [];
+    return [{ ...deck, available, search: deck.title + " " + available.map(c => c.en + " " + c.ru).join(" ") }];
+  });
+  return mountList(root, {
+    items, placeholder: "Слово или название подборки",
+    filters: [{ label: "Группа", value: d => d.group, options: [...new Set(items.map(d => d.group))].map(g => [g,g]) }],
+    renderRow: d => `<a class="path-stop" href="#cards/study/${d.key}"><div><strong>${esc(d.title)}</strong><small lang="en">${esc(d.available.slice(0, 3).map(c => c.en).join(" · "))}</small><small>Открыто ${d.available.length} из ${d.items.length} · ${countsText(d.available, p)}</small></div>${icon("chevron", 16)}</a>`,
+  });
 }
 function cardSearch(root, p) {
   const items = unlockedCards(p);
@@ -28,13 +37,13 @@ function cardSearch(root, p) {
     placeholder: "Слово или перевод",
     filters: [
       {
-        label: "Колода",
+        label: "Тема или часть речи",
         value: (c) => c.theme,
         options: [...new Set(items.map((x) => x.theme))].map((x) => [x, x]),
       },
     ],
     renderRow: (c) =>
-      `<details class="admin-entry"><summary><span lang="en">${esc(c.en)}</span><small>${esc(c.theme)}</small></summary><div><h3>${esc(c.ru)}</h3><p>${esc(c.ipa || c.gloss || "")}</p>${c.example ? example(c.example, c.exampleRu) : ""}<div class="actions">${speakButton(c.en)}<a class="btn light" href="#speech/card/${encodeURIComponent(c.id)}">Произнести</a></div></div></details>`,
+      `<details class="admin-entry"><summary><span lang="en">${esc(c.en)}</span><small>${esc(c.theme)}</small></summary><div><h3>${esc(c.ru)}</h3><p>${esc(c.ipa || c.gloss || "")}</p>${c.example ? example(c.example, c.exampleRu) : ""}<div class="actions">${speakButton(c.en)}</div></div></details>`,
   });
 }
 function testList(p) {
@@ -60,4 +69,4 @@ function examList(exams, p) {
       : '<p class="panel">После первой завершённой попытки здесь появятся дата и балл.</p>'
   }`;
 }
-export { themes, unlockedCards, cardList, cardSearch, testList, gameList, examList };
+export { wordSetList, cardList, cardSearch, testList, gameList, examList };

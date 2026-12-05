@@ -824,14 +824,12 @@ footer > span {
 .tile h3,
 .question,
 .format-copy,
-.audio-line strong,
-.speech-target {
+.audio-line strong {
   overflow-wrap: anywhere;
 }
 .reader,
 .activity,
 .result,
-.speech-panel,
 #activity > .game-shell {
   max-width: 900px;
   margin-inline: auto;
@@ -865,8 +863,7 @@ footer > span {
 .reader ul {
   padding-inline-start: 24px;
 }
-.reader a:not(.btn),
-.speech-panel small a {
+.reader a:not(.btn) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1036,8 +1033,7 @@ select.field {
   padding: clamp(19px, 4vw, 47px);
   margin-bottom: 20px;
 }
-.flash-face h2,
-.speech-target {
+.flash-face h2 {
   font-size: clamp(32px, 3.6vw, 54px);
   line-height: 1.12;
   letter-spacing: -1.7px;
@@ -1101,78 +1097,6 @@ select.field {
   gap: 13px;
   align-items: center;
   font-weight: 600;
-}
-.speech-panel {
-  gap: 22px;
-}
-.speech-panel > label {
-  font-weight: 600;
-}
-.speech-panel select {
-  width: 100%;
-  font-weight: 500;
-}
-.speech-panel > [data-speech],
-.speech-panel > .stack {
-  border-top: 1px solid var(--line);
-  padding-top: 17px;
-}
-.speech-panel > div:has(.speech-target) {
-  background: #e8e4f4;
-  border-radius: 10px;
-  padding: 20px;
-}
-.speech-panel [data-speech="hint"] {
-  margin-top: 9px;
-}
-.speech-panel small {
-  line-height: 1.5;
-  font-size: 13px;
-}
-.speech-check {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  width: fit-content;
-}
-.speech-check input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--ink);
-}
-.own-phrase {
-  margin-top: -12px;
-}
-.own-phrase summary {
-  width: fit-content;
-  cursor: pointer;
-  font-size: 14px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.own-phrase form {
-  margin-top: 12px;
-}
-.own-phrase input {
-  width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 10px 12px;
-  background: var(--surface);
-}
-.speech-status:empty,
-.speech-panel [aria-live]:empty {
-  display: none;
-}
-.speech-status {
-  border-left: 3px solid var(--orange);
-  padding-left: 12px;
-}
-.speech-words mark {
-  background: #ffcfb4;
-  padding: 2px 3px;
-  border-radius: 3px;
 }
 #notice {
   position: fixed;
