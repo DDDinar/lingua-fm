@@ -7,6 +7,10 @@
   --muted: #c3c4c6;
   --line: #50525a;
   --action: #ffce67;
+  --english-ink: #b8dfe8;
+  --correct-ink: #acf29b;
+  --correct-fill: #233e20;
+  --correct-border: #79b261;
   --orange: var(--action);
   --yellow: #ffce67;
   --lavender: #e7afbc;
@@ -102,7 +106,7 @@ a.source,.reader a:not(.btn),.admin-page a,.topic-link,.unlock-note svg {color:#
 .trophy-grid {display:block;margin:0}.trophy {display:flex;margin:0 0 3px;align-items:center;padding:11px 16px;color:#28282a;background:#d2c9b9;border:0;border-radius:0;border-left:6px solid #a68e72}
 .trophy.silver {border-color:#8194ab}.trophy.gold {border-color:#ac741d}.trophy.platinum {border-color:#8078cf}.trophy.earned {background:#f4df9f}.trophy small{color:#515154}
 .trophy .medal {width:33px;height:36px}.trophy p{margin:2px 0}
-.answer.right,.feedback.good {background:#284438;border-color:#789c7e}.answer.wrong,.feedback {background:#4a342f;border-color:#b98069}
+.answer.wrong,.feedback {background:#4a342f;border-color:#b98069}
 .game-hud,.exam-head {background:#343a43;color:var(--ink)}.game-text {color:var(--ink)}
 #notice {background:var(--ink);color:var(--paper)}.skip {color:#171a1d}
 footer {gap:20px;border-color:var(--line)}footer .logotype {font-size:25px}
@@ -119,10 +123,15 @@ footer {gap:20px;border-color:var(--line)}footer .logotype {font-size:25px}
 
 /* English study material keeps a second visual cue when colour is unavailable. */
 .english-phrase,.audio-line [lang="en"] {
-  color: #b8dfe8;
+  color: var(--english-ink);
   font-style: italic;
 }
-.pathway-reader .english-phrase,.pathway-reader .audio-line [lang="en"] {color:#18565b}
+.pathway-reader {
+  --english-ink: #18565b;
+  --correct-ink: #245c19;
+  --correct-fill: #e0f2d5;
+  --correct-border: #648e4d;
+}
 .btn .english-phrase,.tag .english-phrase {color:inherit}
 .pathway-reader .btn.primary .english-phrase {color:inherit}
 .pathway-reader .folio-heading .btn {margin-top:20px;display:inline-block;text-align:left}
@@ -131,9 +140,15 @@ footer {gap:20px;border-color:var(--line)}footer .logotype {font-size:25px}
 .lesson-check .topic-check {scroll-margin-top:12px}
 .lesson-check .panel {padding:clamp(12px,2vw,24px);margin-top:14px;min-width:0}
 .lesson-check .question {font-size:clamp(19px,2.1vw,28px)}
-.lesson-check .answer {text-align:left;color:var(--ink)}
+.lesson-check .answer {text-align:left}
 .lesson-check .answer:hover:enabled {background:#d5e0dc}
-.lesson-check .answer.right,.lesson-check .feedback.good {background:#d8e9dc;color:#193e24}
+.answer.right,.feedback.good {
+  color: var(--correct-ink);
+  background: var(--correct-fill);
+  border-color: var(--correct-border);
+}
+.answer.right,.feedback.good,.answer-key {--english-ink: var(--correct-ink)}
+.answer-key {color: var(--correct-ink)}
 .lesson-check .answer.wrong,.lesson-check .feedback:not(.good) {background:#f2ded4;color:#552a1d}
 .lesson-check .result .score {margin:4px 0 12px}
 .lesson-check .result .actions {margin:12px 0}

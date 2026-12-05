@@ -106,7 +106,7 @@ function mountQuiz(root, mode, { inLesson = false } = {}) {
         if (options[i].i === q.answer) btn.classList.add("right");
         else if (btn === option) btn.classList.add("wrong");
       });
-      const feedback = `<div class="feedback ${correct ? "good" : ""}"><strong>${correct ? "Верно" : "Правильный ответ — " + studyText(q.options[q.answer])}</strong><p>${studyText(q.explanation)}</p></div>`;
+      const feedback = `<div class="feedback ${correct ? "good" : ""}"><strong>${correct ? "Верно" : `Правильный ответ — <span class="answer-key">${studyText(q.options[q.answer])}</span>`}</strong><p>${studyText(q.explanation)}</p></div>`;
       if (topic && index + 1 === bank.length) {
         finish(feedback);
         return;
