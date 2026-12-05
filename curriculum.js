@@ -1,3 +1,4 @@
+import { reasons } from './course/reasons.js';
 import a1 from './course/a1.js';
 import a2 from './course/a2.js';
 import b1 from './course/b1.js';
@@ -320,6 +321,6 @@ export const lessons = [
     ...lesson, table: {headers: ['Конструкция', 'Когда использовать', 'Пример'], rows: originalTables[lesson.id]},
   })),
   ...newUnits.map(unit => unit.lesson),
-].sort((a, b) => a.level.localeCompare(b.level));
+].map(lesson => ({...lesson, reason: reasons[lesson.id]})).sort((a, b) => a.level.localeCompare(b.level));
 
 export const questions = [...originalQuestions, ...newUnits.flatMap(practiceFor)];

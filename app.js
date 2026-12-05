@@ -3,7 +3,7 @@ import { cards } from "./library.js";
 import { games, mountGame } from "./games.js";
 import { mountSpeech, speak, stopAudio } from "./speech.js";
 import { mountDeck, mountQuiz } from "./practice.js";
-import { dayKey, progress, activity, update, markLesson, streak } from "./state.js";
+import { dayKey, progress, activity, update, streak } from "./state.js";
 import { esc, icon, notice, plural } from "./ui.js";
 import { journey, levels, gameLimit, contentLimit, metals, examHistory } from "./route.js";
 import { home, gate, lessonsView, lessonView, entryView, trophyView } from "./journey-views.js";
@@ -156,11 +156,12 @@ async function render() {
   if (page === "trophies") root.innerHTML = trophyView(progress);
   if (page === "lessons") {
     const l = lessons.find((x) => x.id === sub);
-    root.innerHTML = l
-      ? route.open.has(l.id)
-        ? lessonView(l, progress)
-        : closed()
-      : lessonsView(progress, sub === "filter" ? key : null);
+    if (l && route.open.has(l.id)) {
+      root.innerHTML = lessonView(l, progress);
+      cleanup = mountQuiz(root.querySelector("[data-lesson-quiz]"), l.id, { inLesson: true });
+    } else {
+      root.innerHTML = l ? closed() : lessonsView(progress, sub === "filter" ? key : null);
+    }
   }
   if (page === "games") {
     const idx = games.findIndex((x) => x.id === sub);
@@ -336,15 +337,15 @@ document.addEventListener("submit", e => {
 });
 document.addEventListener("click", (e) => {
   if (e.target.closest(".sidebar a")) menu(false);
+  if (e.target.closest("[data-jump-check]")) {
+    const check = root.querySelector(".topic-check");
+    check.open = true;
+    check.scrollIntoView({block: "start"});
+    (check.querySelector("[data-option]:not(:disabled), .result .actions > *, [data-next]") || check.querySelector("summary")).focus({preventScroll: true});
+  }
   const say = e.target.closest("[data-say]");
   if (say) speak(say.dataset.say);
-  const read = e.target.closest("[data-read]");
-  if (read) {
-    markLesson(read.dataset.read);
-    read.disabled = true;
-    read.textContent = "Прочитано";
-    notice("Чтение отмечено. Пройдите тест, чтобы открыть следующую тему.");
-  }
+
 });
 document.addEventListener("change", (e) => {
   if (e.target.id === "goal")

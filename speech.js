@@ -1,3 +1,4 @@
+import { studyText } from "./ui.js";
 const samples = [
   [
     "think",
@@ -322,7 +323,7 @@ export function mountSpeech(root, { onComplete, initialText, initialRu } = {}) {
     el.voice.textContent = recordings.has(en.toLowerCase()) ? "Диктор · US" : "Синтез речи · EN";
     el.target.textContent = en;
     el.ru.textContent = ru;
-    el.hint.textContent = hint;
+    el.hint.innerHTML = studyText(hint);
     el.status.textContent = "";
     el.timing.textContent = "";
     el.words.replaceChildren();

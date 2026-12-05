@@ -1,3 +1,4 @@
+import { studyText } from "./ui.js";
 export const games = [
   { id: 'pairs', title: 'Найди пару', subtitle: 'Соедините английские выражения с переводом.', icon: 'layers' },
   { id: 'builder', title: 'Монтаж фразы', subtitle: 'Соберите реплику из перемешанных слов.', icon: 'puzzle' },
@@ -207,8 +208,8 @@ export function mountGame(root, id, { speak, onFinish, onExit } = {}) {
   }
 
   function prompt(title, body = '', english = false) {
-    return '<h3 class="game-question" data-game-focus="round" tabindex="-1"' + (english ? ' lang="en"' : '') + '>' + esc(title) + '</h3>' +
-      (body ? '<p class="game-instructions">' + esc(body) + '</p>' : '');
+    return '<h3 class="game-question" data-game-focus="round" tabindex="-1"' + (english ? ' lang="en"' : '') + '>' + (english ? esc(title) : studyText(title)) + '</h3>' +
+      (body ? '<p class="game-instructions">' + studyText(body) + '</p>' : '');
   }
 
   function sequenceBoard(item) {
@@ -278,7 +279,7 @@ export function mountGame(root, id, { speak, onFinish, onExit } = {}) {
     const label = id === 'pairs' ? 'Пары собраны' : result.ok ? 'Верно!' : 'Разбор ответа';
     return '<section class="game-feedback ' + (result.ok ? 'game-good' : 'game-review') + '"><h3>' + label +
       '</h3>' + (state.submitted ? '<p class="game-submitted">Ваш ответ: <span lang="en">' + esc(state.submitted) + '</span></p>' : '') +
-      '<p class="game-solution">' + esc(result.solution) + '</p><p>' + esc(result.note) + '</p></section>' +
+      '<p class="game-solution">' + studyText(result.solution) + '</p><p>' + studyText(result.note) + '</p></section>' +
       button('next', pos + 1 === rounds.length ? 'Посмотреть результат' : 'Следующий раунд', '', 'game-primary');
   }
 

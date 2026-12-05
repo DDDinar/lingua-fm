@@ -1,7 +1,7 @@
-import { levels, syllabus, journey, gameLimit, contentLimit, metals, trophies } from "./route.js";
+import { levels, syllabus, followingLesson, journey, gameLimit, contentLimit, metals, trophies } from "./route.js";
 import { games } from "./games.js";
 import { cards } from "./library.js";
-import { esc, example, icon } from "./ui.js";
+import { esc, studyText, example, icon } from "./ui.js";
 const numeric = (n) => n.toLocaleString("ru");
 function levelRail(level) {
   return `<nav class="level-rail" aria-label="Ступени курса">${levels.map((x, i) => `<a href="#lessons/filter/${x}" class="${level === x ? "current" : ""}"><span>${x}</span><small>${["Старт", "Основа", "Практика", "Свобода", "Точность", "Мастерство"][i]}</small></a>`).join("")}</nav>`;
@@ -21,7 +21,7 @@ function home(p) {
       <a class="jacket" href="${target}" aria-label="${esc(next?.title || "К экзаменам")}"><img width="720" height="720" src="./assets/articulation.webp" alt="">
       <span class="jacket-type" aria-hidden="true">English<br><b>${level}</b></span></a></div>
     <section class="cue"><p class="cue-meta"><span>${level}</span>Урок ${Math.min(index+1,syllabus.length)} из ${syllabus.length}</p>
-    <h2>${esc(title)}</h2><p class="cue-description">${esc(next?.summary || "Повторите сложные темы или пройдите тренировочный экзамен.")}</p>
+    <h2>${studyText(title)}</h2><p class="cue-description">${studyText(next?.summary || "Повторите сложные темы или пройдите тренировочный экзамен.")}</p>
     <div class="cue-actions"><a class="btn primary" href="${target}">${icon("play",17)} ${next ? "Начать урок" : "К экзаменам"}</a><a href="#entry">Выбрать уровень</a></div></section></div>
     <div class="programme-lower"><section><h2>Практика</h2><div class="track-list">${practice.map(([id,title,sub,ic]) => `<a href="#${id}"><span class="track-icon">${icon(ic,19)}</span><span><b>${title}</b><small>${sub}</small></span>${icon("chevron",17)}</a>`).join("")}</div></section>
     <section class="course-index"><h2>Ступени курса</h2>${levelRail(level)}<a class="course-result" href="#progress">Пройдено уроков <b>${p.completed.length} / ${syllabus.length}</b></a></section></div>`;
@@ -36,7 +36,7 @@ function lessonsView(p, selected) {
     active = unit.filter((l) => route.open.has(l.id));
   const later = unit.find((l) => !route.open.has(l.id)),
     done = unit.filter((l) => p.completed.includes(l.id)).length;
-  return `${levelRail(level)}<div class="section-head lesson-heading"><h2>Уроки ${level}</h2><span class="mono">${done} / ${unit.length}</span></div><div class="path-list">${active.map((l) => `<a class="path-stop" href="#lessons/${l.id}"><span class="stop-symbol">${icon(p.completed.includes(l.id) ? "check" : "book", 22)}</span><span><strong>${esc(l.title)}</strong><small>${esc(l.summary)}</small></span>${icon("chevron", 17)}</a>`).join("")}${later ? `<div class="path-stop pending"><span class="stop-symbol">${icon("lock", 19)}</span><span><strong>${esc(later.title)}</strong><small>${active.length ? "Следующая тема откроется после теста предыдущего урока." : `Ступень открывается по маршруту или через входной тест ${level}.`}</small></span></div>` : ""}</div>${!active.length ? `<div class="actions"><a class="btn primary" href="#entry/${level}">Входной тест ${level}</a><a class="btn light" href="#home">Продолжить маршрут</a></div>` : ""}`;
+  return `${levelRail(level)}<div class="section-head lesson-heading"><h2>Уроки ${level}</h2><span class="mono">${done} / ${unit.length}</span></div><div class="path-list">${active.map((l) => `<a class="path-stop" href="#lessons/${l.id}"><span class="stop-symbol">${icon(p.completed.includes(l.id) ? "check" : "book", 22)}</span><span><strong>${studyText(l.title)}</strong><small>${studyText(l.summary)}</small></span>${icon("chevron", 17)}</a>`).join("")}${later ? `<div class="path-stop pending"><span class="stop-symbol">${icon("lock", 19)}</span><span><strong>${esc(later.title)}</strong><small>${active.length ? "Следующая тема откроется после теста предыдущего урока." : `Ступень открывается по маршруту или через входной тест ${level}.`}</small></span></div>` : ""}</div>${!active.length ? `<div class="actions"><a class="btn primary" href="#entry/${level}">Входной тест ${level}</a><a class="btn light" href="#home">Продолжить маршрут</a></div>` : ""}`;
 }
 function entryView(selected) {
   if (levels.indexOf(selected) > 0) {
@@ -47,18 +47,25 @@ function entryView(selected) {
   return `<section class="intro"><h2>Откуда начать?</h2><p>Для старта с A1 достаточно открыть первый урок. Для более высокой ступени подтвердите знание предыдущей в коротком тесте.</p></section><div class="level-picker">${levels.map((l, i) => `<a href="${i ? "#entry/" + l : "#lessons/filter/A1"}"><b>${l}</b><span>${i ? "Проверить готовность" : "Начать с основ"}</span>${icon("chevron", 15)}</a>`).join("")}</div>`;
 }
 function lessonView(l, p) {
-  const t = l.table,
-    read = p.readLessons.includes(l.id) || p.completed.includes(l.id);
-  return `<article class="reader pathway-reader"><header class="folio-heading"><a class="source" href="#lessons/filter/${l.level}">Уроки ${l.level}</a><h2>${esc(l.title)}</h2><p class="lead">${esc(l.summary)}</p><p class="folio-level">${l.level}</p></header><div class="folio-pages">
-  ${l.sections.map((s, i) => `<details class="lesson-part" name="lesson-part" ${i === 0 ? "open" : ""}><summary><span>${i + 1}</span>${esc(s.title)}</summary><div><p>${esc(s.body)}</p>${s.examples.map((e) => example(e.en, e.ru)).join("")}</div></details>`).join("")}
-  <section><h3>Таблица по теме</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Грамматическая таблица"><table><thead><tr>${t.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
+  const t = l.table;
+  const next = followingLesson(l.id, p);
+  const passed = p.passedTopics.includes(l.id);
+  const continuation = next
+    ? `<a class="btn primary" href="#lessons/${esc(next.id)}">Следующий урок · ${studyText(next.title)}</a>`
+    : passed && !journey(p).next ? '<a class="btn primary" href="#progress">Итоги маршрута</a>' : "";
+  return `<article class="reader pathway-reader"><header class="folio-heading"><a class="source" href="#lessons/filter/${l.level}">Уроки ${l.level}</a><h2>${studyText(l.title)}</h2><p class="lead">${studyText(l.summary)}</p><p class="folio-level">${l.level}</p>${continuation || '<button type="button" class="btn light" data-jump-check>Перейти к проверке</button>'}</header><div class="folio-pages"><section class="lesson-reason"><h3>Почему так говорят</h3><p>${studyText(l.reason)}</p></section>
+  ${l.sections.map((s, i) => `<details class="lesson-part" name="lesson-part" ${i === 0 ? "open" : ""}><summary><span>${i + 1}</span>${studyText(s.title)}</summary><div><p>${studyText(s.body)}</p>${s.examples.map((e) => example(e.en, e.ru)).join("")}</div></details>`).join("")}
+  <section><h3>Таблица по теме</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Грамматическая таблица"><table><thead><tr>${t.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((row) => `<tr>${row.map((c) => `<td>${studyText(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
   ${l.assignment ? assignmentView(l, p) : ""}
-  <details><summary>Источники по теме</summary><ul>${l.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noreferrer" target="_blank">${esc(s.title)}</a></li>`).join("")}</ul></details><div class="actions"><a class="btn primary" href="#tests/${l.id}">${icon("test", 16)}Тест по теме</a><button class="btn light" data-read="${l.id}" ${read ? "disabled" : ""}>${read ? "Прочитано" : "Отметить прочитанным"}</button></div><p class="unlock-note">Чтобы открыть следующий урок, ответьте верно минимум на 3 вопроса из 4.</p></div></article>`;
+  <details><summary>Источники по теме</summary><ul>${l.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noreferrer" target="_blank">${studyText(s.title)}</a></li>`).join("")}</ul></details>
+  <section class="lesson-check">${continuation ? `<div class="actions">${continuation}</div>` : ""}
+    <details class="topic-check" ${continuation ? "" : "open"}><summary>${passed ? "Повторить проверку" : "Проверка по теме"}</summary>
+    <p class="unlock-note">Для зачёта нужны три верных ответа из четырёх.</p><div data-lesson-quiz></div></details></section></div></article>`;
 }
 function assignmentView(l, p) {
   const saved = p.lessonAnswers?.[l.id] || "";
   const a = l.assignment;
-  return `<section class="assignment"><h3>Ваша очередь</h3><form data-assignment="${esc(l.id)}"><label for="lesson-answer">${esc(a.prompt)}</label><textarea id="lesson-answer" name="answer" required maxlength="2500" rows="4" lang="en">${esc(saved)}</textarea><button class="btn primary">Сохранить и сверить</button></form><div data-checklist ${saved ? "" : "hidden"} role="status"><h3>Проверьте свой ответ</h3><ul>${a.criteria.map(c => `<li>${esc(c)}</li>`).join("")}</ul><p lang="en">${esc(a.model)}</p></div></section>`;
+  return `<section class="assignment"><h3>Ваша очередь</h3><form data-assignment="${esc(l.id)}"><label for="lesson-answer">${studyText(a.prompt)}</label><textarea id="lesson-answer" name="answer" required maxlength="2500" rows="4" lang="en">${esc(saved)}</textarea><button class="btn primary">Сохранить и сверить</button></form><div data-checklist ${saved ? "" : "hidden"} role="status"><h3>Проверьте свой ответ</h3><ul>${a.criteria.map(c => `<li>${studyText(c)}</li>`).join("")}</ul><p lang="en">${esc(a.model)}</p></div></section>`;
 }
 function trophyView(p) {
   return `<div class="awards-register"><header class="awards-count"><h2>В коллекции</h2><p>${Object.keys(p.awards).length}<span> / ${trophies.length}</span></p></header><div>${Object.entries(

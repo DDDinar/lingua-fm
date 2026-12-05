@@ -55,3 +55,12 @@ test("Due cards include new and expired items, but exclude future reviews", asyn
   assert.equal(saved.readLessons.length, 1);
   assert.equal(saved.completed.length, 0);
 });
+
+test("Every lesson explains its choices, and English examples preserve safe literal text", async () => {
+  const { studyText } = await import("../ui.js");
+  assert.ok(lessons.every(l => l.reason && l.reason.length > 100), "Each lesson needs its own explanation");
+  assert.equal(new Set(lessons.map(l => l.reason)).size, lessons.length);
+  assert.match(studyText("Сравните I called her и She called me."), /lang="en">I called her<\/span> и/);
+  assert.ok(!studyText("A1").includes("span"));
+  assert.match(studyText("<img> & /"), /&lt;.*&gt; &amp;/);
+});

@@ -1,9 +1,9 @@
 import { lessons, questions } from "./curriculum.js";
 import { cards } from "./library.js";
-import { esc, example, icon, shuffled, speakButton } from "./ui.js";
+import { esc, studyText, example, icon, shuffled, speakButton } from "./ui.js";
 import { activity, progress, update } from "./state.js";
-import { contentLimit, journey, levels, syllabus } from "./route.js";
-function mountQuiz(root, mode) {
+import { contentLimit, followingLesson, journey, levels, syllabus } from "./route.js";
+function mountQuiz(root, mode, { inLesson = false } = {}) {
   let bank, title;
   const topic = lessons.find((x) => x.id === mode);
   const target = mode.startsWith("entry:") ? mode.slice(6) : null;
@@ -47,9 +47,9 @@ function mountQuiz(root, mode) {
     const q = bank[index];
     options = shuffled(q.options.map((value, i) => ({ value, i })));
     answered = false;
-    root.innerHTML = `<div class="panel activity"><div class="split"><span class="tag">${esc(title)}</span><strong class="mono">${index + 1} / ${bank.length}</strong></div><progress value="${index}" max="${bank.length}"></progress><p class="muted">${esc(lessons.find((l) => l.id === q.lesson).title)}</p><h2 class="question">${esc(q.prompt)}</h2><div class="answers">${options.map((o, i) => `<button class="answer" data-option="${i}"><span class="key">${String.fromCharCode(65 + i)}</span>${esc(o.value)}</button>`).join("")}</div><div class="feedback-target" aria-live="polite"></div></div>`;
+    root.innerHTML = `<div class="panel activity"><div class="split"><span class="tag">${studyText(title)}</span><strong class="mono">${index + 1} / ${bank.length}</strong></div><progress value="${index}" max="${bank.length}"></progress><p class="muted">${studyText(lessons.find((l) => l.id === q.lesson).title)}</p><h2 class="question">${studyText(q.prompt)}</h2><div class="answers">${options.map((o, i) => `<button class="answer" data-option="${i}"><span class="key">${String.fromCharCode(65 + i)}</span><span>${studyText(o.value)}</span></button>`).join("")}</div><div class="feedback-target" aria-live="polite"></div></div>`;
   }
-  function finish() {
+  function finish(lastFeedback = "") {
     const passed = score / bank.length >= (target ? 0.8 : 0.75);
     update((p) => {
       activity(p);
@@ -59,24 +59,34 @@ function mountQuiz(root, mode) {
       if (target && passed && levels.indexOf(target) > levels.indexOf(p.entryLevel)) p.entryLevel = target;
       if (mode === "mix" && passed) p.passedMix++;
     });
-    root.innerHTML = `<div class="panel result"><span class="big-icon">${icon("test", 30)}</span><h2>Практика завершена</h2><p class="score">${score} / ${bank.length}</p><p>${wrong.size ? "Повторите правила, в которых была ошибка." : "Все ответы верны. Можно переходить к следующей теме."}</p>${[...wrong].map((id) => `<a class="topic-link" href="#lessons/${id}">${icon("book")}${esc(lessons.find((l) => l.id === id).title)}</a>`).join("")}<div class="actions"><a class="btn primary" href="#tests">К тестам</a>${Object.keys(progress.errors).length ? '<button class="btn light" data-retry>Работа над ошибками</button>' : ""}</div></div>`;
-    if (target || topic) {
-      const report = document.createElement("p");
-      report.className = "feedback " + (passed ? "good" : "");
-      report.textContent = target
-        ? passed
-          ? "Открыт вход на уровень " + target + "."
-          : "Для входа нужно 80%. Повторите темы и попробуйте снова."
-        : passed
-          ? "Тема зачтена в маршруте."
-          : "Для зачёта темы нужно не менее 75%.";
-      root.querySelector(".actions").before(report);
-      root
-        .querySelector(".actions")
-        .insertAdjacentHTML("afterbegin", '<a href="#home" class="btn primary">В маршрут</a>');
+    const next = topic ? followingLesson(topic.id, progress) : journey(progress).next;
+    let action = '<a class="btn primary" href="#tests">К тестам</a>';
+    if (topic || target) {
+      if (!passed) action = '<button class="btn primary" data-again>Попробовать ещё раз</button>';
+      else if (next) action = `<a class="btn primary" href="#lessons/${esc(next.id)}">Следующий урок · ${studyText(next.title)}</a>`;
+      else {
+        const resume = journey(progress).next;
+        action = resume ? `<a class="btn primary" href="#lessons/${esc(resume.id)}">Продолжить курс</a>` : '<a class="btn primary" href="#progress">Итоги маршрута</a>';
+      }
     }
+    const report = topic ? (passed ? "Урок пройден" : "Для зачёта нужны 3 из 4") :
+      target ? (passed ? "Открыт уровень " + target : "Для входа нужно 80%") : "Практика завершена";
+    root.innerHTML = `<div class="panel result"><h2>${esc(report)}</h2><p class="score">${score} / ${bank.length}</p><div class="actions">${action}</div>${lastFeedback}
+      ${[...wrong].filter(id => !(inLesson && topic?.id === id)).map(id => `<a class="topic-link" href="#lessons/${esc(id)}">${icon("book")}${studyText(lessons.find(l => l.id === id).title)}</a>`).join("")}
+      ${Object.keys(progress.errors).length ? '<button class="btn light" data-retry>Работа над ошибками</button>' : ""}</div>`;
+    const primary = root.querySelector(".actions > *");
+    if (inLesson && passed) root.closest(".pathway-reader").querySelector("[data-jump-check]")?.replaceWith(primary.cloneNode(true));
+    primary.focus();
   }
   function click(e) {
+    if (e.target.closest("[data-again]")) {
+      index = score = 0;
+      wrong.clear();
+      bank = shuffled(bank);
+      draw();
+      root.querySelector("[data-option]").focus();
+      return;
+    }
     const option = e.target.closest("[data-option]");
     if (option && !answered) {
       answered = true;
@@ -87,6 +97,7 @@ function mountQuiz(root, mode) {
       if (!correct) wrong.add(q.lesson);
       if (!target)
         update((p) => {
+          if (inLesson && !p.readLessons.includes(topic.id)) p.readLessons.push(topic.id);
           if (correct) delete p.errors[q.id];
           else p.errors[q.id] = true;
         });
@@ -95,8 +106,12 @@ function mountQuiz(root, mode) {
         if (options[i].i === q.answer) btn.classList.add("right");
         else if (btn === option) btn.classList.add("wrong");
       });
-      root.querySelector(".feedback-target").innerHTML =
-        `<div class="feedback ${correct ? "good" : ""}"><strong>${correct ? "Верно" : "Правильный ответ — " + esc(q.options[q.answer])}</strong><p>${esc(q.explanation)}</p></div><button class="btn primary" data-next>${index + 1 === bank.length ? "Посмотреть результат" : "Следующий вопрос"}</button>`;
+      const feedback = `<div class="feedback ${correct ? "good" : ""}"><strong>${correct ? "Верно" : "Правильный ответ — " + studyText(q.options[q.answer])}</strong><p>${studyText(q.explanation)}</p></div>`;
+      if (topic && index + 1 === bank.length) {
+        finish(feedback);
+        return;
+      }
+      root.querySelector(".feedback-target").innerHTML = feedback + `<button class="btn primary" data-next>${index + 1 === bank.length ? "Посмотреть результат" : "Следующий вопрос"}</button>`;
       root.querySelector("[data-next]").focus({ preventScroll: true });
     } else if (e.target.closest("[data-next]") && answered) {
       index++;

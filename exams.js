@@ -1,3 +1,4 @@
+import { studyText } from "./ui.js";
 import { ielts } from "./exam-data/ielts.js";
 import { b2 } from "./exam-data/b2.js";
 import { rawBand, estimateWriting, estimateSpeaking, estimateOverall } from "./exam-data/bands.js";
@@ -411,7 +412,7 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
   function intro() {
     return (
       "<h3>Как устроена тренировка</h3><p>" +
-      escape(exam.detail) +
+      studyText(exam.detail) +
       '</p><ol class="exam-itinerary">' +
       exam.sections
         .map(
@@ -439,7 +440,7 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
       '<h3 lang="en">' +
       escape(s.title) +
       "</h3><p>" +
-      escape(s.detail) +
+      studyText(s.detail) +
       '</p><ul class="exam-facts"><li>' +
       s.groups.length +
       " частей</li><li>" +

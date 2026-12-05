@@ -83,6 +83,11 @@ function journey(p) {
     open: new Set([...syllabus.slice(0, index + 1).map((l) => l.id), ...mastered, ...(p.previousAccess?.lessons || [])]),
   };
 }
+function followingLesson(id, p) {
+  const index = syllabus.findIndex(l => l.id === id);
+  const next = index >= 0 ? syllabus[index + 1] : undefined;
+  return next && journey(p).open.has(next.id) ? next : undefined;
+}
 function contentLimit(total, initial, p) {
   const step = journey(p).step;
   const fraction = Math.max(step / syllabus.length, p.previousAccess?.fraction || 0);
@@ -229,6 +234,7 @@ export {
   levels,
   syllabus,
   sectionIndex,
+  followingLesson,
   journey,
   contentLimit,
   gameLimit,

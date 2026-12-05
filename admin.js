@@ -5,9 +5,9 @@ import { exams } from "./exams.js";
 import { collection, kinds } from "./collection.js";
 import { trophies, metals } from "./route.js";
 import { mountList } from "./browser-list.js";
-import { esc } from "./ui.js";
+import { esc, studyText } from "./ui.js";
 const table = (headers, rows) =>
-  `<div class="table-wrap"><table><thead><tr>${headers.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  `<div class="table-wrap"><table><thead><tr>${headers.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((c) => `<td>${studyText(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const link = (url, title) =>
   url
     ? `<a class="source" href="${esc(url)}" target="_blank" rel="noreferrer">${esc(title || "Источник")}</a>`
@@ -20,7 +20,7 @@ const categories = [
     title: (x) => x.title,
     tag: (x) => x.level,
     description: (x) =>
-      `${esc(x.summary)}${x.sections.map((s) => `<h4>${esc(s.title)}</h4><p>${esc(s.body)}</p>${s.examples.map((e) => `<p lang="en">${esc(e.en)} · ${esc(e.ru)}</p>`).join("")}`).join("")}${table(x.table.headers, x.table.rows)}${x.assignment ? `<h4>Практика</h4><p>${esc(x.assignment.prompt)}</p><ul>${x.assignment.criteria.map(c => `<li>${esc(c)}</li>`).join("")}</ul><p lang="en">${esc(x.assignment.model)}</p>` : ""}${x.sources.map((s) => link(s.url, s.title)).join(" · ")}`,
+      `${studyText(x.summary)}<h4>Почему так говорят</h4><p>${studyText(x.reason)}</p>${x.sections.map((s) => `<h4>${studyText(s.title)}</h4><p>${studyText(s.body)}</p>${s.examples.map((e) => `<p><span class="english-phrase" lang="en">${esc(e.en)}</span> · ${esc(e.ru)}</p>`).join("")}`).join("")}${table(x.table.headers, x.table.rows)}${x.assignment ? `<h4>Практика</h4><p>${studyText(x.assignment.prompt)}</p><ul>${x.assignment.criteria.map(c => `<li>${studyText(c)}</li>`).join("")}</ul><p lang="en">${esc(x.assignment.model)}</p>` : ""}${x.sources.map((s) => link(s.url, s.title)).join(" · ")}`,
   },
   {
     id: "questions",
@@ -29,7 +29,7 @@ const categories = [
     title: (x) => x.prompt,
     tag: (x) => lessons.find((l) => l.id === x.lesson)?.level,
     description: (x) =>
-      `<p>${x.options.map((o, i) => esc(o) + (i === x.answer ? " ✓" : "")).join(" / ")}</p><p>${esc(x.explanation)}</p>`,
+      `<p>${x.options.map((o, i) => studyText(o) + (i === x.answer ? " ✓" : "")).join(" / ")}</p><p>${studyText(x.explanation)}</p>`,
   },
   {
     id: "cards",
@@ -49,7 +49,7 @@ const categories = [
     tag: (x) => kinds[x.kind] || x.kind,
     search: (x) => [x.title, x.by, x.ru].join(" "),
     description: (x) =>
-      `<p>${esc(x.title)} · ${esc(x.by)} · ${esc(x.year)}</p>${x.ru ? `<p>${esc(x.ru)}</p>` : ""}<p>${esc(x.note || x.context || "")}</p>${link(x.url)} <span>${esc(x.credit)} ${link(x.licenseUrl, x.license)}</span>`,
+      `<p>${studyText(x.title)} · ${esc(x.by)} · ${esc(x.year)}</p>${x.ru ? `<p>${esc(x.ru)}</p>` : ""}<p>${studyText(x.note || x.context || "")}</p>${link(x.url)} <span>${esc(x.credit)} ${link(x.licenseUrl, x.license)}</span>`,
   },
   {
     id: "games",
@@ -66,7 +66,7 @@ const categories = [
     title: (x) => x.title,
     tag: () => "",
     description: (x) =>
-      `<p>${esc(x.summary)}</p>${x.sections.map((section) => `<details class="admin-entry"><summary>${esc(section.title)} · ${section.minutes} мин</summary><div><p>${esc(section.detail)}</p>${section.groups.map((group) => `<h4>${esc(group.title)}</h4><p>${esc(group.lead || "")}</p><p>${esc(group.passage || "")}</p>${(group.qs || []).map((q) => `<p><b>${esc(q.q)}</b> · ${esc(q.keys.join(" / "))}</p>`).join("")}`).join("")}</div></details>`).join("")}${link("./index.html#exams/" + x.id, "Открыть экзамен")}`,
+      `<p>${studyText(x.summary)}</p>${x.sections.map((section) => `<details class="admin-entry"><summary>${esc(section.title)} · ${section.minutes} мин</summary><div><p>${esc(section.detail)}</p>${section.groups.map((group) => `<h4>${esc(group.title)}</h4><p>${esc(group.lead || "")}</p><p>${esc(group.passage || "")}</p>${(group.qs || []).map((q) => `<p><b>${esc(q.q)}</b> · ${esc(q.keys.join(" / "))}</p>`).join("")}`).join("")}</div></details>`).join("")}${link("./index.html#exams/" + x.id, "Открыть экзамен")}`,
   },
   {
     id: "trophies",
@@ -103,7 +103,7 @@ function render() {
       ? [{ label: "Категория", options: tags.map((x) => [x, x]), value: (x) => x.tag }]
       : [],
     renderRow: (x) =>
-      `<details class="admin-entry"><summary><span>${esc(x.title)}</span><small>${esc(x.tag)}</small></summary><div>${cat.description(x.source)}</div></details>`,
+      `<details class="admin-entry"><summary><span>${studyText(x.title)}</span><small>${esc(x.tag)}</small></summary><div>${cat.description(x.source)}</div></details>`,
   });
 }
 window.addEventListener("hashchange", render);

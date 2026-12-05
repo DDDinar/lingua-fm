@@ -45,6 +45,19 @@ const esc = (value) =>
     /[&<>"']/g,
     (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
   );
+// Mark Latin-script examples before escaping each segment, so markup in source
+// text remains literal and language spans never enter attributes or audio text.
+function studyText(value) {
+  const text = String(value ?? "");
+  const runs = /\b[A-Za-z]+(?:[’'-][A-Za-z]+)*(?:[ ,/]+[A-Za-z]+(?:[’'-][A-Za-z]+)*)*\b/g;
+  let html = "", cursor = 0;
+  for (const match of text.matchAll(runs)) {
+    html += esc(text.slice(cursor, match.index));
+    html += `<span class="english-phrase" lang="en">${esc(match[0])}</span>`;
+    cursor = match.index + match[0].length;
+  }
+  return html + esc(text.slice(cursor));
+}
 function speakButton(text, label = "Послушать", compact = false) {
   return `<button type="button" class="${compact ? "circle-btn" : "btn light"}" data-say="${esc(text)}" aria-label="${esc(label)}" title="${esc(label)}">${icon("speaker", 18)}${compact ? "" : esc(label)}</button>`;
 }
@@ -73,4 +86,4 @@ function notice(message) {
   clearTimeout(notice.timer);
   notice.timer = setTimeout(() => box.classList.remove("visible"), 4500);
 }
-export { icon, esc, speakButton, example, shuffled, plural, notice };
+export { icon, esc, studyText, speakButton, example, shuffled, plural, notice };
