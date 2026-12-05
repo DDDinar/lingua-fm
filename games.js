@@ -1,4 +1,5 @@
-import { studyText } from "./ui.js";
+import { roundsFor } from "./game-bank.js";
+import { studyText, shuffled } from "./ui.js";
 export const games = [
   { id: 'pairs', title: 'Найди пару', subtitle: 'Соедините английские выражения с переводом.', icon: 'layers' },
   { id: 'builder', title: 'Монтаж фразы', subtitle: 'Соберите реплику из перемешанных слов.', icon: 'puzzle' },
@@ -12,111 +13,10 @@ export const games = [
   { id: 'timeline', title: 'Хронология', subtitle: 'Восстановите порядок событий в рассказе.', icon: 'list-ordered' }
 ];
 
-const pairSets = [
-  [['take a break', 'сделать перерыв'], ['keep in touch', 'поддерживать связь'], ['make a choice', 'сделать выбор'], ['miss a train', 'опоздать на поезд']],
-  [['borrow a book', 'взять книгу на время'], ['lend a hand', 'протянуть руку помощи'], ['pay attention', 'обратить внимание'], ['catch a cold', 'простудиться']],
-  [['change trains', 'пересесть на другой поезд'], ['pack a bag', 'собрать сумку'], ['book a seat', 'забронировать место'], ['show a ticket', 'показать билет']]
-];
-
-const sentences = [
-  ['Где ты оставил ключи?', 'Where did you leave your keys?', 'В вопросе с did подлежащее стоит перед смысловым глаголом в начальной форме.'],
-  ['Моя сестра работает дома.', 'My sister works from home.', 'Сочетание work from home означает «работать из дома». В третьем лице добавляется -s.'],
-  ['Мы ждём автобус.', 'We are waiting for the bus.', 'После wait перед объектом нужен предлог for.'],
-  ['Сколько стоит этот билет?', 'How much does this ticket cost?', 'В вопросе с does глагол cost остаётся в начальной форме.'],
-  ['Я ни разу не видел кита.', 'I have never seen a whale.', 'Never ставится между have и третьей формой смыслового глагола.'],
-  ['Чей это зонтик?', 'Whose umbrella is this?', 'Whose и существительное образуют одну вопросительную группу.']
-];
-
-const messages = [
-  ['The shop opens at nine.', 'Магазин открывается в девять.', 'Для часов используем at. Число можно написать словом или цифрой.'],
-  ['Please take a seat.', 'Пожалуйста, присаживайтесь.', 'Устойчивое выражение take a seat употребляется с артиклем a.'],
-  ['We need more time.', 'Нам нужно больше времени.', 'Time в значении продолжительности употребляется без артикля.'],
-  ['Could you call me back?', 'Не могли бы вы мне перезвонить?', 'Call me back — «перезвонить мне». Местоимение стоит перед back.'],
-  ['Your bag is on the chair.', 'Ваша сумка на стуле.', 'Используйте on, когда предмет лежит на поверхности.'],
-  ['The next stop is here.', 'Следующая остановка здесь.', 'Next перед существительным описывает его. В этой фразе нужен the.']
-];
-
-const letterWords = [
-  ['receipt', 'Вы получаете это после оплаты покупки.', 'чек', 'В receipt буква p не произносится.'],
-  ['island', 'Этот участок суши со всех сторон окружён водой.', 'остров', 'В island буква s не произносится.'],
-  ['queue', 'Люди образуют её, когда ждут своей очереди.', 'очередь', 'Queue звучит как название буквы Q.'],
-  ['enough', 'Это слово означает, что чего-либо хватает.', 'достаточно', 'Последние буквы gh в enough передают звук /f/.'],
-  ['honest', 'Так говорят о человеке, который говорит правду.', 'честный', 'Первая h в honest не произносится.'],
-  ['bridge', 'По нему переходят реку.', 'мост', 'Сочетание dge в конце bridge обозначает звук /dʒ/.']
-];
-
-const oddSets = [
-  ['Транспорт. Какое слово обозначает место?', ['platform', 'tram', 'ferry', 'coach'], 'Platform — платформа. Остальные три слова обозначают транспорт.'],
-  ['Кухня. Какое слово обозначает действие?', ['boil', 'kettle', 'pan', 'ladle'], 'Boil — кипятить. Kettle, pan и ladle называют кухонные предметы.'],
-  ['Календарь. Какое слово обозначает сезон?', ['winter', 'Tuesday', 'Friday', 'Monday'], 'Winter — зима. Остальные три слова называют дни недели.'],
-  ['В магазине. Что нельзя надеть?', ['receipt', 'scarf', 'glove', 'coat'], 'Receipt — чек. Остальные предметы можно носить.'],
-  ['Описание человека. Какое слово говорит о внешности?', ['tall', 'patient', 'polite', 'honest'], 'Tall означает «высокий». Остальные слова описывают качества человека.']
-];
-
-const edits = [
-  ['She go to work by train.', 1, 'She goes to work by train.', 'В Present Simple при she глаголу нужен суффикс -s или -es.'],
-  ['I have two childs.', 3, 'I have two children.', 'У child особая форма множественного числа — children.'],
-  ['Yesterday we buy some bread.', 2, 'Yesterday we bought some bread.', 'Yesterday задаёт завершённое прошлое. Прошедшая форма buy — bought.'],
-  ['My brother can swims well.', 3, 'My brother can swim well.', 'После can используйте начальную форму глагола.'],
-  ['They are interested on art.', 3, 'They are interested in art.', 'Прилагательное interested употребляется с предлогом in.'],
-  ['This coat costs too many money.', 4, 'This coat costs too much money.', 'Money — неисчисляемое существительное. Количество обозначаем словом much.']
-];
-
-const nouns = [
-  ['a suitcase for the trip', 'suitcase', true, 'Можно сказать one suitcase, two suitcases.'],
-  ['some luggage for the trip', 'luggage', false, 'Luggage — собирательное название багажа. Для одного места багажа подойдёт a piece of luggage.'],
-  ['some advice from a friend', 'advice', false, 'Чтобы сосчитать советы, скажите two pieces of advice.'],
-  ['a suggestion from a friend', 'suggestion', true, 'У suggestion есть множественное число — suggestions.'],
-  ['some equipment for the studio', 'equipment', false, 'Оборудование в целом — equipment. Отдельная единица — a piece of equipment.'],
-  ['an umbrella for the rain', 'umbrella', true, 'Один зонт — an umbrella, два — two umbrellas.'],
-  ['some furniture for the flat', 'furniture', false, 'Слово furniture обозначает мебель в целом. Один предмет — a piece of furniture.'],
-  ['a shelf for my books', 'shelf', true, 'Множественное число shelf — shelves.']
-];
-
-const dialogues = [
-  ['В кафе', 'Вы хотите заказать воду без газа.', 'Would you like still or sparkling water?', ['Still, please.', 'The bill, please.', 'Keep the change.'], 'Still water — вода без газа, sparkling water — газированная.'],
-  ['На вокзале', 'Вы вернётесь на этом же поезде завтра и хотите билет туда и обратно.', 'Single or return?', ['A return, please.', 'Single, please.', 'Just the platform number.'], 'В британском английском a return ticket означает билет туда и обратно.'],
-  ['В магазине', 'Рубашка велика. Попросите размер поменьше.', 'How does the shirt fit?', ['Do you have a smaller size?', 'Can I pay by card?', 'I will take two of these.'], 'Для сравнения размеров добавьте -er к small.'],
-  ['В гостинице', 'У вас уже есть бронь на имя Ли.', 'Good evening. How can I help?', ['I have a reservation under Lee.', 'I would like to cancel my flight.', 'Can I book a table for two?'], 'A reservation under Lee — бронь, оформленная на имя Ли.'],
-  ['На улице', 'Вы не расслышали последние слова. Попросите повторить.', 'Turn left after the second crossing.', ['Could you say that again?', 'Could you lend me one?', 'Could I have the bill?'], 'Could you say that again? — вежливая просьба повторить.']
-];
-
-const stresses = [
-  ['hotel', ['ho', 'tel'], 1, '/həʊˈtel/', 'отель'],
-  ['family', ['fam', 'i', 'ly'], 0, '/ˈfæməli/', 'семья'],
-  ['computer', ['com', 'pu', 'ter'], 1, '/kəmˈpjuːtə/', 'компьютер'],
-  ['banana', ['ba', 'na', 'na'], 1, '/bəˈnɑːnə/', 'банан'],
-  ['holiday', ['hol', 'i', 'day'], 0, '/ˈhɒlədeɪ/', 'каникулы, отпуск'],
-  ['understand', ['un', 'der', 'stand'], 2, '/ˌʌndəˈstænd/', 'понимать']
-];
-
-const timelines = [
-  ['Before I opened the door, I found my keys. Then I stepped inside.', ['found my keys', 'opened the door', 'stepped inside'], 'Before связывает два события. Ключи нашлись до того, как открылась дверь.'],
-  ['We ate lunch after the meeting ended. Later, we called a taxi.', ['the meeting ended', 'we ate lunch', 'we called a taxi'], 'After указывает, что встреча закончилась раньше обеда. Later вводит следующее событие.'],
-  ['By the time Jo arrived, the film had started. We went home after the credits.', ['the film started', 'Jo arrived', 'we went home'], 'Past Perfect в had started указывает на событие, случившееся до прихода Джо.'],
-  ['I washed the apples after I bought them. Only then did I bake the pie.', ['bought the apples', 'washed the apples', 'baked the pie'], 'Сначала яблоки купили, потом помыли. Only then вводит последний шаг.'],
-  ['Before we sent the parcel, we packed the books. The parcel arrived on Friday.', ['packed the books', 'sent the parcel', 'the parcel arrived'], 'Before показывает, что книги упаковали до отправления.']
-];
-
-function shuffled(items) {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
-
 function scrambledIndices(length) {
   const order = shuffled(Array.from({ length }, (_, i) => i));
   if (length > 1 && order.every((value, i) => value === i)) order.push(order.shift());
   return order;
-}
-
-function roundsFor(id) {
-  const banks = { pairs: pairSets, builder: sentences, dictation: messages, letters: letterWords,
-    odd: oddSets, editor: edits, sort: nouns, dialogue: dialogues, stress: stresses, timeline: timelines };
-  return shuffled(banks[id]).slice(0, id === 'sort' ? 8 : 4);
 }
 
 function esc(value) {
@@ -124,7 +24,7 @@ function esc(value) {
 }
 
 function normalize(text) {
-  return text.toLowerCase().replace(/\b9\b/g, 'nine').replace(/[.,!?:"“”]/g, '').trim().replace(/\s+/g, ' ');
+  return text.toLowerCase().replace(/\b9\b/g, 'nine').replace(/['’‘.,!?:;"“”]/g, '').trim().replace(/\s+/g, ' ');
 }
 
 function button(action, label, value = '', css = '', extra = '') {
@@ -154,7 +54,7 @@ export function mountGame(root, id, { speak, onFinish, onExit } = {}) {
       state.right = shuffled(item.map((_, i) => i));
     }
     if (id === 'builder' || id === 'timeline') {
-      state.tokens = id === 'timeline' ? item[1] : item[1].replace(/[.?!]$/, '').split(' ');
+      state.tokens = id === 'timeline' ? item[1] : item[1].replace(/[.?!,]/g, '').split(' ');
       state.order = scrambledIndices(state.tokens.length);
     }
     if (id === 'letters') {
@@ -195,7 +95,7 @@ export function mountGame(root, id, { speak, onFinish, onExit } = {}) {
   function listen(text) {
     if (typeof speak === 'function') {
       try {
-        Promise.resolve(speak(text)).catch(() => {});
+        Promise.resolve(speak(text, id === 'stress' && !rounds[pos][3] ? { locale: 'en-US' } : undefined)).catch(() => {});
         return;
       } catch { /* Continue with the browser voice if available. */ }
     }
@@ -257,11 +157,11 @@ export function mountGame(root, id, { speak, onFinish, onExit } = {}) {
     if (id === 'editor') return prompt('Какое слово нужно заменить?', 'Выберите одно слово. После ответа появится исправленная фраза.') +
       '<div class="game-tiles">' + item[0].split(' ').map((word, i) => button('answer', word, i, 'game-tile', 'lang="en"')).join('') + '</div>';
     if (id === 'stress') return prompt(item[0], 'Значение — ' + item[4] + '. В каком слоге главное ударение?', true) +
-      '<div class="game-tiles">' + item[1].map((syllable, i) => button('answer', syllable, i, 'game-syllable', 'lang="en" aria-label="Слог ' + (i + 1) + ': ' + esc(syllable) + '"')).join('') + '</div>' +
+      '<div class="game-tiles">' + item[1].map((syllable, i) => button('answer', syllable, i, 'game-syllable', (item[3] ? 'lang="en"' : 'lang="ru"') + ' aria-label="Слог ' + (i + 1) + (item[3] ? ', ' + esc(syllable) : '') + '"')).join('') + '</div>' +
       button('listen', 'Послушать слово', '', 'game-audio');
     if (id === 'sort') return prompt(item[1], 'Как обозначить количество этого предмета или вещества в обычном значении?', true) +
       '<div class="game-options">' + button('answer', 'Исчисляемое', 1) + button('answer', 'Неисчисляемое', 0) + '</div>';
-    const heading = id === 'odd' ? prompt(item[0]) : '<p class="game-context">' + esc(item[0]) + '</p>' + prompt(item[2], item[1], true);
+    const heading = id === 'odd' ? prompt(item[0]) : '<p class="game-context">' + esc(item[0]) + '</p>' + prompt(item[2], item[1], item[5] !== 'ru');
     return heading + '<div class="game-options">' + state.order.map(i => button('answer', state.options[i], i, '', 'lang="en"')).join('') + '</div>';
   }
 
@@ -341,7 +241,8 @@ export function mountGame(root, id, { speak, onFinish, onExit } = {}) {
 
   function answer(n) {
     const item = rounds[pos];
-    if (id === 'stress') return setResult(n === item[2], item[0] + ' ' + item[3], 'Главное ударение падает на слог ' + (item[2] + 1) + '. В транскрипции перед ним стоит знак ˈ.');
+    if (id === 'stress') return setResult(n === item[2], [item[0], item[3]].filter(Boolean).join(' '),
+      'Главное ударение падает на слог ' + (item[2] + 1) + (item[3] ? '. В транскрипции перед ним стоит знак ˈ.' : ' (американский вариант).'));
     if (id === 'editor') return setResult(n === item[1], item[2], item[3]);
     if (id === 'sort') return setResult(Boolean(n) === item[2], item[0], item[3]);
     return setResult(n === 0, state.options[0], id === 'odd' ? item[2] : item[4]);
