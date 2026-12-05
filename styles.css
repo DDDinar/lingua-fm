@@ -1457,22 +1457,22 @@ select.field {
   }
   .hero-copy p {
     font-size: 13px;
-    max-width: 195px;
+    max-width: min(94%, 176px);
     line-height: 1.45;
   }
   .hero-art {
-    top: 18%;
-    right: -2%;
-    width: 45%;
-    height: 70%;
+    top: 34%;
+    right: 0;
+    width: 43%;
+    height: 55%;
   }
   .hero-art img {
-    width: 124%;
+    width: 105%;
     max-width: none;
     right: 0;
-    bottom: 19%;
+    bottom: 10%;
     height: 75%;
-    transform: rotate(-9deg);
+    transform: rotate(-5deg);
   }
   .hero-art .p1 {
     top: 1%;
@@ -1481,7 +1481,7 @@ select.field {
   .sticker {
     width: 46px;
     height: 46px;
-    bottom: 24%;
+    bottom: 9%;
     font-size: 13px;
   }
   .hero-actions {
