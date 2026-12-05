@@ -10,24 +10,21 @@ function home(p) {
   const { next, index } = journey(p),
     level = next?.level || "C2",
     title = next?.title || "Курс пройден";
-  return `<section class="studio-cover"><div class="cover-session"><span class="session-label"><i></i> ${next ? "Следующий урок" : "Маршрут завершён"}</span><h2>${esc(title)}</h2><p>${esc(next?.summary || "Повторите сложные темы или проверьте себя на экзамене.")}</p><div class="actions"><a class="btn primary" href="${next ? "#lessons/" + next.id : "#exams"}">${icon("play", 16)}${next ? "Открыть урок" : "К экзаменам"}</a><a class="cover-alt" href="#entry">Выбрать уровень</a></div></div><div class="cover-strip"><strong>${level}</strong><span>Урок ${Math.min(index + 1, syllabus.length)} из ${syllabus.length}</span><progress aria-label="Пройдено уроков" value="${p.completed.length}" max="${syllabus.length}"></progress></div></section>
-  <section class="home-section"><div class="section-head"><div class="heading-mark"></div><h2>Маршрут A1–C2</h2><a href="#lessons">Мои уроки ${icon("book", 15)}</a></div>${levelRail(level)}<p class="unlock-note">${icon("pin", 16)}Следующая тема откроется после результата 75% в тесте урока. Каждые три практики дополнительно открывают слова и фрагменты.</p></section>
-  <section class="home-section"><div class="section-head"><div class="heading-mark"></div><h2>Практика между уроками</h2></div><div class="format-grid">${[
-    ["games", "lime", "gamepad", "Игротека", `Доступно игр: ${gameLimit(p)} из ${games.length}`],
-    [
-      "cards",
-      "yellow",
-      "flashcards",
-      "Слова на повторе",
-      `Открыто карточек: ${numeric(contentLimit(cards.length, 100, p))}`,
-    ],
-    ["culture", "lilac", "books", "Культурный эфир", "Реплики, песни и фрагменты выступлений"],
-  ]
-    .map(
-      ([id, color, art, label, copy]) =>
-        `<a class="format" href="#${id}"><div class="format-art ${color}"><img alt="" src="./assets/${art}.webp"></div><div class="format-copy"><h3>${label}${icon("chevron", 16)}</h3><p>${copy}</p></div></a>`,
-    )
-    .join("")}</div></section>`;
+  const target = next ? "#lessons/" + next.id : "#exams";
+  const practice = [
+    ["cards/study","Повторить слова", `Из ${numeric(contentLimit(cards.length, 100, p))} открытых карточек`, "layers"],
+    ["speech","Поставить произношение","Послушать и записать свой голос","mic"],
+    ["games","Сыграть раунд",`Открыто игр: ${gameLimit(p)} из ${games.length}`,"gamepad"],
+    ["culture","Разобрать цитату","Кино, песни, книги и выступления","film"],
+  ];
+  return `<div class="programme"><div class="turntable"><div class="platter" aria-hidden="true"></div>
+      <a class="jacket" href="${target}" aria-label="${esc(next?.title || "К экзаменам")}"><img width="720" height="720" src="./assets/articulation.webp" alt="">
+      <span class="jacket-type" aria-hidden="true">English<br><b>${level}</b></span></a></div>
+    <section class="cue"><p class="cue-meta"><span>${level}</span>Урок ${Math.min(index+1,syllabus.length)} из ${syllabus.length}</p>
+    <h2>${esc(title)}</h2><p class="cue-description">${esc(next?.summary || "Повторите сложные темы или пройдите тренировочный экзамен.")}</p>
+    <div class="cue-actions"><a class="btn primary" href="${target}">${icon("play",17)} ${next ? "Начать урок" : "К экзаменам"}</a><a href="#entry">Выбрать уровень</a></div></section></div>
+    <div class="programme-lower"><section><h2>Практика</h2><div class="track-list">${practice.map(([id,title,sub,ic]) => `<a href="#${id}"><span class="track-icon">${icon(ic,19)}</span><span><b>${title}</b><small>${sub}</small></span>${icon("chevron",17)}</a>`).join("")}</div></section>
+    <section class="course-index"><h2>Ступени курса</h2>${levelRail(level)}<a class="course-result" href="#progress">Пройдено уроков <b>${p.completed.length} / ${syllabus.length}</b></a></section></div>`;
 }
 function gate(message, href = "#home", label = "В маршрут") {
   return `<div class="panel locked-panel"><span class="big-icon">${icon("lock", 30)}</span><h2>Этот материал ещё закрыт</h2><p>${esc(message)}</p><a class="btn primary" href="${href}">${esc(label)}</a></div>`;
@@ -52,11 +49,11 @@ function entryView(selected) {
 function lessonView(l, p) {
   const t = l.table,
     read = p.readLessons.includes(l.id) || p.completed.includes(l.id);
-  return `<article class="panel reader pathway-reader"><a class="source" href="#lessons/filter/${l.level}">Уроки ${l.level}</a><h2>${esc(l.title)}</h2><p class="lead">${esc(l.summary)}</p>
+  return `<article class="reader pathway-reader"><header class="folio-heading"><a class="source" href="#lessons/filter/${l.level}">Уроки ${l.level}</a><h2>${esc(l.title)}</h2><p class="lead">${esc(l.summary)}</p><p class="folio-level">${l.level}</p></header><div class="folio-pages">
   ${l.sections.map((s, i) => `<details class="lesson-part" name="lesson-part" ${i === 0 ? "open" : ""}><summary><span>${i + 1}</span>${esc(s.title)}</summary><div><p>${esc(s.body)}</p>${s.examples.map((e) => example(e.en, e.ru)).join("")}</div></details>`).join("")}
   <section><h3>Таблица по теме</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Грамматическая таблица"><table><thead><tr>${t.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
   ${l.assignment ? assignmentView(l, p) : ""}
-  <details><summary>Источники по теме</summary><ul>${l.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noreferrer" target="_blank">${esc(s.title)}</a></li>`).join("")}</ul></details><div class="actions"><a class="btn primary" href="#tests/${l.id}">${icon("test", 16)}Тест по теме</a><button class="btn light" data-read="${l.id}" ${read ? "disabled" : ""}>${read ? "Прочитано" : "Отметить прочитанным"}</button></div><p class="unlock-note">Чтобы открыть следующий урок, ответьте верно минимум на 3 вопроса из 4.</p></article>`;
+  <details><summary>Источники по теме</summary><ul>${l.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noreferrer" target="_blank">${esc(s.title)}</a></li>`).join("")}</ul></details><div class="actions"><a class="btn primary" href="#tests/${l.id}">${icon("test", 16)}Тест по теме</a><button class="btn light" data-read="${l.id}" ${read ? "disabled" : ""}>${read ? "Прочитано" : "Отметить прочитанным"}</button></div><p class="unlock-note">Чтобы открыть следующий урок, ответьте верно минимум на 3 вопроса из 4.</p></div></article>`;
 }
 function assignmentView(l, p) {
   const saved = p.lessonAnswers?.[l.id] || "";
@@ -64,7 +61,7 @@ function assignmentView(l, p) {
   return `<section class="assignment"><h3>Ваша очередь</h3><form data-assignment="${esc(l.id)}"><label for="lesson-answer">${esc(a.prompt)}</label><textarea id="lesson-answer" name="answer" required maxlength="2500" rows="4" lang="en">${esc(saved)}</textarea><button class="btn primary">Сохранить и сверить</button></form><div data-checklist ${saved ? "" : "hidden"} role="status"><h3>Проверьте свой ответ</h3><ul>${a.criteria.map(c => `<li>${esc(c)}</li>`).join("")}</ul><p lang="en">${esc(a.model)}</p></div></section>`;
 }
 function trophyView(p) {
-  return `<div class="intro"><h2>Полка трофеев</h2><p>Открыто ${Object.keys(p.awards).length} из ${trophies.length}. Выберите ранг, чтобы посмотреть условия.</p></div>${Object.entries(
+  return `<div class="awards-register"><header class="awards-count"><h2>В коллекции</h2><p>${Object.keys(p.awards).length}<span> / ${trophies.length}</span></p></header><div>${Object.entries(
     metals,
   )
     .map(
@@ -77,6 +74,6 @@ function trophyView(p) {
           )
           .join("")}</div></details>`,
     )
-    .join("")}`;
+    .join("")}</div></div>`;
 }
 export { home, gate, lessonsView, entryView, lessonView, trophyView };

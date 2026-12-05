@@ -70,12 +70,9 @@ function detail(q, read, saved) {
   const label = kinds[q.kind] || q.kind;
   return `<article class="culture-detail">
     <a class="source" href="#culture">К открытым фрагментам</a>
-    <div class="quote-sleeve"><div class="quote-copy"><span class="eyeline">${esc(label)} · ${esc(q.year)}</span>
-      <blockquote lang="en">${esc(q.line)}</blockquote>
-      ${q.ru ? `<p class="quote-translation">${esc(q.ru)}</p>` : ""}
-      <p class="quote-credit">${esc(q.title)} · ${esc(q.by)}${q.section ? " · " + esc(q.section) : ""}</p>
-      <div class="actions">${speakButton(q.line, "Слушать оригинал")}<a class="btn light" href="#speech/quote/${esc(q.id)}">${icon("mic", 16)}Произнести</a></div>
-    </div><div class="record-art" aria-hidden="true"><i></i></div></div>
+    <div class="transcript"><aside class="transcript-credit"><p>${esc(label)} / ${esc(q.year)}</p><h2>${esc(q.title)}</h2><p>${esc(q.by)}</p>${q.section ? `<small>${esc(q.section)}</small>` : ""}</aside>
+      <section class="transcript-body"><blockquote lang="en">${esc(q.line)}</blockquote>
+      ${q.ru ? `<p class="quote-translation">${esc(q.ru)}</p>` : ""}<div class="actions">${speakButton(q.line, "Слушать оригинал")}<a class="btn light" href="#speech/quote/${esc(q.id)}">${icon("mic", 16)}Произнести</a></div></section></div>
     <div class="reading-desk"><section class="panel reader"><h2>${q.example ? "Как работает фраза" : esc(q.focus || "Читаем оригинал")}</h2>
       <p>${esc(q.note)}</p>${q.example ? example(q.example, q.exampleRu) : ""}
       ${q.context ? `<details><summary>Контекст произведения</summary><p>${esc(q.context)}</p></details>` : ""}${vocabNotes(q)}

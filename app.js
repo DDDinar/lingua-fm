@@ -22,11 +22,13 @@ const nav = [
   ["progress", "Мой прогресс", "chart"],
 ];
 const names = Object.fromEntries(nav.map(([id, label]) => [id, label]));
-const date = new Intl.DateTimeFormat("ru", { day: "numeric", month: "long" }).format(new Date());
 const shell = document.querySelector("#shell");
-const wordmark = `<span class="station-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Lingua<span class="brand-fm">FM</span></span>`;
-shell.innerHTML = `<header class="masthead"><div class="masthead-inner"><a class="brand" href="#home" aria-label="Lingua FM · главная">${wordmark}</a><span class="mast-divider"></span><span class="mast-caption">Учебная студия английского</span><div class="header-meta"><span class="date">${esc(date)}</span><a class="streak" id="header-streak" href="#progress"></a><button type="button" class="circle-btn mobile-open" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">${icon("menu")}</button></div></div></header>
-<aside class="sidebar" id="sidebar"><button type="button" class="mobile-close circle-btn" aria-label="Закрыть меню">${icon("x")}</button><nav aria-label="Разделы студии">${nav.map(([id, title, ic]) => `<a href="#${id}" data-nav="${id}">${icon(ic,16)}${title}</a>`).join("")}</nav></aside><button class="scrim" tabindex="-1" aria-label="Закрыть меню"></button>
+const wordmark = `<span class="logotype">Lingua<span>FM</span></span>`;
+const navLink = ([id, title]) => `<a href="#${id}" data-nav="${id}">${esc(title)}</a>`;
+shell.innerHTML = `<header class="masthead"><div class="masthead-inner"><a class="brand" href="#home" aria-label="Lingua FM · главная">${wordmark}</a>
+<nav class="primary-nav" aria-label="Основные разделы">${[nav[0],nav[1],nav[3]].map(navLink).join("")}</nav>
+<div class="header-meta"><a class="streak" id="header-streak" href="#progress"></a><button type="button" class="index-button mobile-open" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">${icon("menu",18)} Разделы</button></div></div></header>
+<aside class="sidebar" id="sidebar" aria-label="Меню студии" hidden><div class="menu-heading"><strong>Разделы</strong><button type="button" class="mobile-close circle-btn" aria-label="Закрыть меню">${icon("x")}</button></div><nav aria-label="Все разделы">${nav.map(navLink).join("")}</nav></aside><button class="scrim" tabindex="-1" aria-label="Закрыть меню"></button>
 <div class="workspace"><header class="topbar"><h1 id="page-title"></h1><div id="side-goal"></div></header><main id="content" tabindex="-1"></main><footer><a class="brand" href="#home">${wordmark}</a><span class="footer-links"><a href="#sources">Источники</a><a href="./admin.html">Каталог администратора</a></span></footer></div>`;
 const root = document.querySelector("#content");
 let cleanup = () => {},
@@ -34,6 +36,7 @@ let cleanup = () => {},
   lastFocus = null;
 function menu(open) {
   if (open) lastFocus = document.activeElement;
+  document.querySelector("#sidebar").hidden = !open;
   document.body.classList.toggle("menu-open", open);
   const opener = document.querySelector(".mobile-open");
   opener.setAttribute("aria-expanded", String(open));
@@ -108,7 +111,7 @@ function progressView() {
   )}</div><label class="field goal-field">Цель на день<select id="goal">${[1, 3, 5, 10].map((n) => `<option value="${n}" ${progress.goal === n ? "selected" : ""}>${n} ${plural(n, "занятие", "занятия", "занятий")}</option>`).join("")}</select></label></div>`;
 }
 function sources() {
-  return `<article class="panel reader"><h2>Материалы студии</h2><p>Правила объясняются на русском, а примеры и упражнения написаны для Lingua FM. В каждом уроке есть ссылки для дальнейшего чтения.</p><h3>Грамматика и тесты</h3><ul><li><a href="https://assets.cambridge.org/97811084/57651/toc/9781108457651_toc.pdf">Raymond Murphy, English Grammar in Use</a></li><li><a href="https://learnenglish.britishcouncil.org/free-resources/grammar">British Council LearnEnglish</a></li><li><a href="https://dictionary.cambridge.org/grammar/british-grammar/common-mistakes-in-english">Cambridge Grammar и Cambridge Learner Corpus</a></li><li><a href="https://www.cambridgeenglish.org/research/academic/quality/">Cambridge English, принципы оценки</a></li></ul><p>В тренировках проверяется одно различие за вопрос. Варианты ответа и порядок тем перемешиваются. Результат показывает, какие правила стоит повторить.</p><h3>Словарь и архив</h3><p>Дополнительные двуязычные карточки используют выбранные значения Wiktionary и WikDict. <a href="./data/VOCABULARY.md">Происхождение данных и лицензия CC BY-SA 4.0</a>. <a href="./data/CORPUS.md">Источники и лицензии культурного архива</a>. У фрагментов указаны автор, произведение и источник.</p><h3>Образцы произношения</h3><p>Записи <a href="https://commons.wikimedia.org/wiki/File:En-us-think.ogg">think</a> и <a href="https://commons.wikimedia.org/wiki/File:En-us-listen.ogg">listen</a> — Dvortygirl, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Остальные примеры озвучивает браузер.</p><h3>Дизайн</h3><p>При разработке использованы <a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">Frontend Design от Anthropic</a> и <a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines">Web Design Guidelines от Vercel</a>. Обложки созданы для Lingua FM.</p></article>`;
+  return `<article class="panel reader"><h2>Материалы студии</h2><p>Правила объясняются на русском, а примеры и упражнения написаны для Lingua FM. В каждом уроке есть ссылки для дальнейшего чтения.</p><h3>Грамматика и тесты</h3><ul><li><a href="https://assets.cambridge.org/97811084/57651/toc/9781108457651_toc.pdf">Raymond Murphy, English Grammar in Use</a></li><li><a href="https://learnenglish.britishcouncil.org/free-resources/grammar">British Council LearnEnglish</a></li><li><a href="https://dictionary.cambridge.org/grammar/british-grammar/common-mistakes-in-english">Cambridge Grammar и Cambridge Learner Corpus</a></li><li><a href="https://www.cambridgeenglish.org/research/academic/quality/">Cambridge English, принципы оценки</a></li></ul><p>В тренировках проверяется одно различие за вопрос. Варианты ответа и порядок тем перемешиваются. Результат показывает, какие правила стоит повторить.</p><h3>Словарь и архив</h3><p>Дополнительные двуязычные карточки используют выбранные значения Wiktionary и WikDict. <a href="./data/VOCABULARY.md">Происхождение данных и лицензия CC BY-SA 4.0</a>. <a href="./data/CORPUS.md">Источники и лицензии культурного архива</a>. У фрагментов указаны автор, произведение и источник.</p><h3>Образцы произношения</h3><p>Записи <a href="https://commons.wikimedia.org/wiki/File:En-us-think.ogg">think</a> и <a href="https://commons.wikimedia.org/wiki/File:En-us-listen.ogg">listen</a> — Dvortygirl, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Остальные примеры озвучивает браузер.</p><h3>Дизайн</h3><p>При разработке использованы <a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">Frontend Design от Anthropic</a>, <a href="https://github.com/pbakaus/impeccable">Impeccable Пола Бакауса</a> и <a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines">Web Design Guidelines от Vercel</a>. Обложки созданы для Lingua FM.</p></article>`;
 }
 let renderToken = 0;
 function activityRoot(title = "") {
@@ -132,6 +135,7 @@ async function render() {
     key = parts[2];
   const titles = { ...names, entry: "Выбор уровня", sources: "Материалы и источники" };
   if (!Object.hasOwn(titles, page)) page = "home";
+  document.body.dataset.page = page;
   document.title = `${titles[page]} · Lingua FM`;
   document.querySelector("#page-title").textContent = titles[page];
   document.querySelectorAll("[data-nav]").forEach((a) => {
