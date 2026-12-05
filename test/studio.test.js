@@ -36,7 +36,7 @@ test("Due cards include new and expired items, but exclude future reviews", asyn
   globalThis.localStorage = { getItem: (k) => storage.get(k) || null, setItem: (k, v) => storage.set(k, v) };
   const { update, markLesson, progress, dayKey } = await import("../state.js");
   const { dueCards } = await import("../practice.js");
-  assert.equal(dueCards().length, 3120);
+  assert.equal(dueCards().length, 3540);
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length);
   assert.equal(new Set(cards.map((c) => c.en.toLowerCase())).size, cards.length);
   assert.ok(cards.length > 40000);
@@ -68,8 +68,10 @@ test("Every lesson explains its choices, and English examples preserve safe lite
 test("Study decks partition the entire library and keep reviewed cards available", async () => {
   const { topicDecks, wordDecks, resolveDeck, unlockedCards, studyCounts } = await import("../card-decks.js");
   const { progress } = await import("../state.js");
-  assert.deepEqual(topicDecks.map(d => d.items.length), [30, 30, 30, 30, 30, 30]);
-  assert.ok(wordDecks.every(d => [29, 30].includes(d.items.length)));
+  assert.deepEqual(topicDecks.map(d => d.items.length), [100, 100, 100, 100, 100, 100]);
+  assert.ok(wordDecks.every(d => d.items.length >= 93 && d.items.length <= 100));
+  assert.equal(resolveDeck("words-1"), wordDecks[0]);
+  assert.equal(resolveDeck("words-1474"), wordDecks.at(-1));
   const ids = [...topicDecks, ...wordDecks].flatMap(d => d.items.map(c => c.id));
   assert.equal(ids.length, cards.length);
   assert.equal(new Set(ids).size, cards.length);

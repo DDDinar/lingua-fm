@@ -83,6 +83,26 @@ a.source,.reader a:not(.btn),.admin-page a,.topic-link,.unlock-note svg {color:#
 .reader {max-width:860px;margin-inline:auto;padding:clamp(18px,3vw,42px)}
 .reader p {line-height:1.65}.reader label {display:block}.reader textarea {display:block;width:100%;margin:12px 0;border:1px solid var(--line);border-radius:4px;padding:12px;font:inherit;resize:vertical}
 .reader form details {margin-bottom:14px}.reader .stack .btn {justify-content:flex-start;text-align:left}.reader details,.table-wrap,.table-wrap td,.table-wrap th {border-color:var(--line)}
+.topic-deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9ch, .45fr) minmax(22ch, .7fr);
+  align-items: center;
+  gap: 8px 20px;
+  min-height: 64px;
+  padding: 12px 8px;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.topic-deck:hover { background: var(--surface); }
+.topic-deck h3 { margin: 0; font-size: 1.15rem; }
+.topic-deck p, .topic-deck small { margin: 0; color: var(--muted); font-size: .9rem; }
+@media (max-width: 700px) {
+  .topic-deck { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+  .topic-deck small { grid-column: 1 / -1; }
+}
+@media (max-width: 400px) {
+  .topic-deck { grid-template-columns: minmax(0, 1fr); }
+}
 .pathway-reader {max-width:none;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.45fr);padding:0;color:#242627;background:#f0ede1;--ink:#242627;--muted:#494c48;--line:#c4c0af;--surface:#f0ede1;--subtle:#e5e2d6;color-scheme:light}
 .folio-heading,.folio-pages {padding:clamp(24px,3.8vw,60px);min-width:0}.folio-heading {background:#dedfcf;border-right:1px solid #c4c0af}
 .folio-heading h2 {font:600 clamp(32px,3.6vw,56px)/1.13 var(--display);margin:28px 0 16px}.folio-heading .lead {font:19px/1.55 Georgia,serif}

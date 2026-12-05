@@ -11,10 +11,10 @@ function countsText(cards, p) {
 }
 function cardList(p) {
   const pool = unlockedCards(p);
-  return `<section class="intro"><h2>Карточки</h2><p>Открыто ${pool.length.toLocaleString("ru")} из ${cards.length.toLocaleString("ru")} карточек. В одной серии до 10 слов и фраз.</p></section>
+  return `<div class="intro"><p>Открыто ${pool.length.toLocaleString("ru")} из ${cards.length.toLocaleString("ru")} карточек. В одной серии до 10 слов и фраз.</p></div>
   <div class="banner yellow"><div><h3>Серия на сегодня</h3><p>${countsText(pool, p)}. Сначала идут слова, которые пора повторить.</p></div><a class="btn primary" href="#cards/study">Начать серию</a></div>
   <div class="section-head lesson-heading"><h2>По ситуациям</h2><a href="#cards/find">${icon("search",16)}Найти слово</a></div>
-  <div class="tile-grid">${topicDecks.map(deck => `<a class="tile" href="#cards/study/${deck.key}"><h3>${esc(deck.title)}</h3><p>${deck.items.length} карточек</p><small>${countsText(deck.items,p)}</small></a>`).join("")}</div>
+  <div class="topic-deck-list">${topicDecks.map(deck => `<a class="topic-deck" href="#cards/study/${deck.key}"><h3>${esc(deck.title)}</h3><p>${deck.items.length} карточек</p><small>${countsText(deck.items,p)}</small></a>`).join("")}</div>
   <div class="section-head lesson-heading"><h2>Словарные подборки</h2></div><p>Выберите часть речи и короткую подборку внутри неё.</p><a class="btn light" href="#cards/sets">Выбрать подборку</a>`;
 }
 function wordSetList(root, p) {

@@ -18,21 +18,32 @@ export const topicDecks = Array.from(situations, ([title, items], i) => ({
   key: "topic-" + (i + 1), title, items,
 }));
 export const wordDecks = [];
+const byKey = new Map(topicDecks.map(deck => [deck.key, deck]));
+function packStarts(count, capacity) {
+  const packs = Math.ceil(count / capacity);
+  const size = Math.floor(count / packs);
+  return Array.from({ length: packs }, (_, i) => i * size + Math.min(i, count % packs));
+}
+let previousNumber = 0;
 for (const [group, items] of wordGroups) {
-  // Spread the remainder so the last pack is a full study session too.
-  const packs = Math.ceil(items.length / 30);
-  const baseSize = Math.floor(items.length / packs);
-  let start = 0;
-  for (let i = 0; i < packs; i++) {
-    const end = start + baseSize + Number(i < items.length % packs);
-    wordDecks.push({
-      key: "words-" + (wordDecks.length + 1), title: group + " · " + (i + 1),
+  const starts = packStarts(items.length, 100);
+  const previousStarts = packStarts(items.length, 30);
+  let legacy = 0;
+  for (const [i, start] of starts.entries()) {
+    const end = starts[i + 1] ?? items.length;
+    const deck = {
+      key: "pack-" + (wordDecks.length + 1), title: group + " · " + (i + 1),
       group, items: items.slice(start, end),
-    });
-    start = end;
+    };
+    wordDecks.push(deck);
+    byKey.set(deck.key, deck);
+    // Old bookmarks open the larger pack containing their original first card.
+    while (legacy < previousStarts.length && previousStarts[legacy] < end) {
+      byKey.set("words-" + (++previousNumber), deck);
+      legacy++;
+    }
   }
 }
-const byKey = new Map([...topicDecks, ...wordDecks].map(deck => [deck.key, deck]));
 export function resolveDeck(key) {
   if (byKey.has(key)) return byKey.get(key);
   // Old bookmarks used the index of the card's original topic or part of speech.
