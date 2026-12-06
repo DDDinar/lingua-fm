@@ -1,4 +1,4 @@
-import { lessons } from "./curriculum.js";
+import { lessons, expansionIds } from "./curriculum.js";
 import { conversationPhrases } from "./data/conversation-phrases.js";
 import { games } from "./games.js";
 const levels = ["A1", "A2", "B1", "B2", "C1", "C2"];
@@ -58,33 +58,52 @@ const syllabus = levels.flatMap((level) => {
   return lessons.filter((l) => l.level === level).sort((a, b) => rank(a.id) - rank(b.id));
 });
 const sectionIndex = (level) => syllabus.findIndex((l) => l.level === level);
-// The previous release had ten lessons per level. Retain the lesson, library
-// percentage and games that a returning learner could open before expansion.
-function previousAccess(p) {
-  const prior = syllabus.filter(l => !l.assignment && !["individual-quantifiers", "question-tags"].includes(l.id));
-  let index = Math.max(0, prior.findIndex(l => l.level === p.entryLevel));
+// Save access against the edition the learner actually used. Published progress
+// may predate either the original 60 lessons or the later 80-lesson route.
+function previousAccess(p, edition = 60) {
+  const prior = syllabus.filter(l => !expansionIds.has(l.id) &&
+    (edition === 80 || (!l.assignment && !["individual-quantifiers", "question-tags"].includes(l.id))));
+  const first = Math.max(0, prior.findIndex(l => l.level === p.entryLevel));
+  let index = first;
   while (index < prior.length && p.completed.includes(prior[index].id)) index++;
-  const practice = p.gameRuns + p.spoken + p.deckRuns + p.readLessons.length + p.cultureRead.length + p.passedMix;
+  const practice = p.gameRuns + p.spoken + p.deckRuns + p.readLessons.length + p.cultureRead.length + p.passedMix
+    + (edition === 80 ? (p.cultureSolved?.length || 0) : 0);
   const step = Math.min(prior.length, index + Math.floor(practice / 3));
-  return { lessons: prior.slice(0, index + 1).map(l => l.id), fraction: step / prior.length, games: 2 + Math.floor(step / 2) };
+  const saved = p.previousAccess;
+  const nextIndex = index < prior.length ? syllabus.findIndex(l => l.id === prior[index].id) : syllabus.length;
+  const deferred = syllabus.slice(sectionIndex(p.entryLevel), nextIndex)
+    .filter(l => expansionIds.has(l.id)).map(l => l.id);
+  return {
+    lessons: [...new Set([...(saved?.lessons || []), ...prior.slice(0, index + 1).map(l => l.id)])],
+    fraction: Math.max(saved?.fraction || 0, step / prior.length),
+    games: Math.max(saved?.games || 0, 2 + Math.floor(step / 2)),
+    deferred,
+  };
 }
 function journey(p) {
   const first = Math.max(0, sectionIndex(p.entryLevel));
   const mastered = new Set(p.completed);
   let index = first;
-  while (index < syllabus.length && mastered.has(syllabus[index].id)) index++;
+  const deferred = new Set(p.previousAccess?.deferred);
+  while (index < syllabus.length && (mastered.has(syllabus[index].id) || deferred.has(syllabus[index].id))) index++;
+  const frontier = index;
+  if (index === syllabus.length) {
+    const pending = syllabus.findIndex((l, i) => i >= first && deferred.has(l.id) && !mastered.has(l.id));
+    if (pending >= 0) index = pending;
+  }
   const practice =
     p.gameRuns + p.spoken + p.deckRuns + p.readLessons.length + p.cultureRead.length + (p.cultureSolved?.length || 0) + p.passedMix;
-  const step = Math.min(syllabus.length, index + Math.floor(practice / 3));
+  const step = Math.min(syllabus.length, frontier + Math.floor(practice / 3));
   return {
     index,
     next: syllabus[index],
     step,
     practice,
-    open: new Set([...syllabus.slice(0, index + 1).map((l) => l.id), ...mastered, ...(p.previousAccess?.lessons || [])]),
+    open: new Set([...syllabus.slice(0, frontier + 1).map((l) => l.id), ...mastered, ...(p.previousAccess?.lessons || [])]),
   };
 }
 function followingLesson(id, p) {
+  if (p.previousAccess?.deferred?.includes(id) && p.completed.includes(id)) return journey(p).next;
   const index = syllabus.findIndex(l => l.id === id);
   const next = index >= 0 ? syllabus[index + 1] : undefined;
   return next && journey(p).open.has(next.id) ? next : undefined;

@@ -1,6 +1,7 @@
 import { workshop } from "./culture-workshop.js";
-import { exercise } from "./collection.js";
-import { esc, shuffled, speakButton, studyText } from "./ui.js";
+import { choiceGap, exercise } from "./culture-gaps.js";
+import { contrastFor } from "./data/culture-contrasts.js";
+import { esc, shuffled, studyText } from "./ui.js";
 
 function pick(candidates, used, mastered) {
   const available = candidates.filter(q => !used.has(q.id));
@@ -14,19 +15,19 @@ function pick(candidates, used, mastered) {
 export function buildRound(pool, solved) {
   const used = new Set(), mastered = new Set(solved);
   const meaning = pick(pool.filter(q => workshop(q).key), used, mastered);
-  const translated = pool.filter(q => q.ru && q.line.length < 190);
+  const translated = pool.filter(q => q.ru && contrastFor(q));
   const translation = pick(translated, used, mastered);
-  const missing = pick(pool.filter(q => q.line.length < 240 && /[a-z]{3}/i.test(q.line)), used, mastered);
+  const missing = pick(pool.filter(q => q.line.length < 240 && choiceGap(q)), used, mastered);
   const guide = workshop(meaning), gap = exercise(missing);
-  const alternatives = shuffled([...new Set(translated.filter(q => q.ru !== translation.ru && q.line !== translation.line).map(q => q.line))]);
+  const [first, second, nuance] = contrastFor(translation);
   return [
     { item: meaning, title: "Уловите смысл", prompt: guide.question, stimulus: meaning.line, target: guide.key,
       options: shuffled([guide.key, ...guide.alternatives]), explanation: guide.explanation },
-    { item: missing, title: "Верните слово", prompt: "Какое слово звучит в оригинале? Если нужно, послушайте фрагмент.",
-      stimulus: gap.line, target: gap.target, options: gap.options, explanation: missing.line, audio: true },
+    { item: missing, title: "Верните слово", prompt: gap.hint,
+      stimulus: gap.line, target: gap.target, options: gap.options, explanation: missing.line },
     { item: translation, title: "Найдите оригинал", prompt: "Какая английская реплика передаёт этот смысл?",
       stimulus: translation.ru, russian: true, target: translation.line,
-      options: shuffled([translation.line, ...alternatives.slice(0, 2)]), explanation: translation.line },
+      options: shuffled([translation.line, first, second]), explanation: nuance },
   ];
 }
 
@@ -45,7 +46,6 @@ export function mountRound(root, getPool, getSolved, finish) {
     const t = tasks[position];
     root.innerHTML = `<section class="panel reader culture-reader"><div class="split"><span>Культурный эфир</span><strong>Задание ${position + 1} / ${tasks.length}</strong></div>
       <h2 tabindex="-1">${t.title}</h2><p>${studyText(t.prompt)}</p><blockquote lang="${t.russian ? "ru" : "en"}">${esc(t.stimulus)}</blockquote>
-      ${t.audio ? speakButton(t.item.line, "Послушать фразу") : ""}
       <div class="answers">${t.options.map((o,i) => `<button class="answer" data-round-option="${i}"><span>${studyText(o)}</span></button>`).join("")}</div><div data-feedback aria-live="polite"></div></section>`;
     root.querySelector("h2").focus();
   }

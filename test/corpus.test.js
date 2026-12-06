@@ -85,3 +85,27 @@ test("A cultural round uses three different unlocked extracts with unambiguous o
     }
   }
 });
+
+test("Every translated original has two dedicated contrasts; cloze items mask the entire key", async () => {
+  const {collection} = await import('../collection.js');
+  const {choiceGap, exercise} = await import('../culture-gaps.js');
+  const {contrastFor} = await import('../data/culture-contrasts.js');
+  const pool = await collection();
+  for (const q of pool) {
+    if (q.ru) {
+      const [a,b,note] = contrastFor(q);
+      assert.equal(new Set([a,b,q.line]).size,3,q.id);
+      assert.ok(note,q.id);
+    }
+    const gap = exercise(q);
+    assert.ok(gap.line.includes('_____'),q.id);
+    assert.ok(!gap.line.toLowerCase().match(/[a-z]+(?:[’'-][a-z]+)*/g)?.includes(gap.target),q.id);
+    if (gap.options.length) {
+      assert.equal(new Set(gap.options).size,3,q.id);
+      assert.ok(gap.options.includes(gap.target) && gap.hint,q.id);
+    }
+    if (/give me a home/i.test(q.line) && q.line.length < 240) {
+      assert.deepEqual(choiceGap(q).distractors,["find","build"]);
+    }
+  }
+});

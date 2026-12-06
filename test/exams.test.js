@@ -2,10 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { exams, gradeExamAnswer } from "../exams.js";
 import { rawBand, estimateWriting, estimateSpeaking, estimateOverall } from "../exam-data/bands.js";
-test("IELTS uses the 40-question objective components and four skills", () => {
+test("Exam practice offers reading, writing and speaking with text prompts", () => {
   const [ielts, first] = exams;
-  assert.equal(ielts.sections.length, 4);
-  assert.equal(first.sections.length, 4);
+  for (const exam of exams) assert.deepEqual(exam.sections.map(s => s.id), ["reading","writing","speaking"]);
   for (const s of ielts.sections.filter((s) => s.kind === "objective")) {
     const qs = s.groups.flatMap((g) => g.qs);
     assert.equal(qs.length, 40);
@@ -31,4 +30,20 @@ test("Training bands respect section-specific thresholds, task weights and round
   assert.equal(estimateSpeaking([7, 7, 8, 8]), 7.5);
   assert.equal(estimateOverall([6, 6, 6.5, 6.5]), 6.5);
   assert.equal(estimateOverall([6, 6, 6.5, null]), null);
+});
+
+test("V1 drafts keep text, selected tasks, rubric entries and running timers in the matching sections", async () => {
+  const {migrateExamDraft} = await import("../exams.js");
+  const [ielts, b2] = exams;
+  const old = {page:"work",section:2,group:1,deadline:456,answers:{"0.0.0":"audio","1.0.0":"read","2.1.response":"essay"},
+    ratings:{"2.1.1":"yes"},choices:{"2.1.response":2},spoken:{"3.0.response":true},bands:{"writing.0.1":8}};
+  const draft=migrateExamDraft(ielts,old);
+  assert.deepEqual([draft.section,draft.group,draft.deadline],[1,1,456]);
+  assert.deepEqual(draft.answers,{"0.0.0":"read","1.1.response":"essay"});
+  assert.equal(draft.spoken["2.0.response"],true);
+  assert.equal(draft.ratings["1.1.1"],"yes");
+  assert.equal(draft.bands["writing.0.1"],8);
+  assert.equal(draft.choices["1.1.response"],2);
+  assert.deepEqual([migrateExamDraft(b2,old).section,migrateExamDraft(b2,old).page],[2,"ready"]);
+  assert.equal(migrateExamDraft(ielts,{...old,page:"finished",notified:true}),null);
 });

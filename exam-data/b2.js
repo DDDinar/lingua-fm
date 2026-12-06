@@ -51,50 +51,9 @@ I had expected the repaired lamp to be the day's reward. The following week, tho
       c('Who showed the results of an activity to an audience unexpectedly?',['Nia','Leo','Pia'],2,'Pia put a sketch on public display at a friend’s suggestion.')
     ] }
 ];
-const listening = [
-  {title:'1 · Short extracts',lead:'Listen to the two speakers. For each extract, choose the best answer.',
-   script:[
-    ['Speaker 1','I expected the little ferry to save me time. In fact, the road is quicker. But on the boat I can shut my laptop and look out across the harbour. That quiet interval is the reason I still take it, even on days when the fare goes up.'],
-    ['Speaker 2','My first cooking class was hard to follow, and I blamed the recipes. Then I noticed that I kept setting my ingredients out after the demonstration had started. As soon as I laid everything out beforehand, I could give the teacher my full attention.']
-   ], qs:[
-    c('Why does the first speaker continue to use the ferry?',['It costs less than the road journey.','It gives the speaker a peaceful break.','It is the fastest route.'],1,'The peaceful interval outweighs speed and price.'),
-    c('What helped the second speaker most?',['Preparing the ingredients in advance','Asking for easier recipes','Moving closer to the teacher'],0,'Setting ingredients out before the demonstration freed the speaker to listen.')
-   ]},
-  {title:'2 · Sentence completion',lead:'Complete the notes with a word or short phrase from the recording.',
-   script:[['Rosa','Our youth theatre used a school hall last year. Now we rehearse in a former bakery. There is more space, although the floor is uneven. My job is to organise costumes. We used to record the size of each jacket on paper. This season we attach a coloured ribbon to its sleeve, so actors can find the right size quickly. Finally, the item people most often forget to bring is a pencil. I keep spare ones on the costume table.']],
-   qs:[
-    g('The theatre now rehearses in a building that was a ___.','bakery','The school hall was last year’s venue.'),
-    g('A jacket’s size is indicated by a ___ attached to its sleeve.','coloured ribbon|colored ribbon|ribbon','The team changed from paper records to ribbons.'),
-    g('Rosa keeps a spare ___ for actors who forget theirs.','pencil','Pencils are the items most often forgotten.')
-   ]},
-  {title:'3 · Multiple matching',lead:'Match each speaker to the main benefit they describe. One option is extra.',
-   script:[
-    ['Speaker 1','I posted a question about my bicycle on a neighbourhood forum. I expected instructions. Instead, a woman who lived two streets away offered to come over with her tools, and we repaired the brakes together.'],
-    ['Speaker 2','My neighbour showed me how to photograph my energy meter each week. I could finally see the effect of small changes. For the first time I had numbers instead of a vague feeling that the bills were improving.'],
-    ['Speaker 3','When the lift in my building broke, my neighbour offered to collect groceries. I had a delivery booked already, but knowing I could call someone made the whole week feel less worrying.']
-   ],qs:[
-    c('Speaker 1',['Reassurance','Practical help in person','A paid job','Measurable evidence'],1,'The neighbour visited and helped repair the brakes.'),
-    c('Speaker 2',['Reassurance','Practical help in person','A paid job','Measurable evidence'],3,'The meter photographs produced comparable numbers.'),
-    c('Speaker 3',['Reassurance','Practical help in person','A paid job','Measurable evidence'],0,'The offer reduced worry even though it was not needed.')
-   ]},
-  {title:'4 · Interview',lead:'Listen to the interview with a map designer. Choose one answer per question.',
-   script:[
-    ['Host','Jules, was your first map of the theatre district designed for visitors?'],
-    ['Jules','That was my later audience. I made the first sketch for delivery drivers because several buildings have entrances in different streets from their official addresses. The drivers needed the entrances rather than the names on the posters.'],
-    ['Host','What did those drivers ask you to change?'],
-    ['Jules','I expected complaints about tiny print. Instead they wanted the loading times marked. Being at the right door is no use if it stays locked for another hour.'],
-    ['Host','And has the project affected how you work now?'],
-    ['Jules','I still like a neat design. But before I polish anything, I watch somebody try to use a rough copy. How they hesitate can be more informative than their compliments afterwards.']
-   ],qs:[
-    c('Who needed the original sketch?',['Theatre audiences','Poster designers','Delivery drivers'],2,'Visitors were a later audience.'),
-    c('What did users want added?',['Larger building names','Times when deliveries were possible','Pictures of theatre posters'],1,'Drivers asked for loading times.'),
-    c('What lesson does Jules apply to later projects?',['Test a rough version early.','Collect praise before changing a map.','Avoid using building names.'],0,'Jules watches people use an unfinished copy.')
-   ]}
-];
-
 export const b2 = {
-  id:'b2-first', title:'Cambridge B2 First', summary:'Сокращённый вариант всех четырёх компонентов. Семь типов Reading & Use of English, четыре типа Listening, два текста и парная устная практика.',
-  duration:'до 144 мин', detail:'Здесь 19 заданий Reading & Use of English за 30 минут и 11 Listening за 20 минут. В официальных работах — 52 за 75 минут и 30 примерно за 40 минут соответственно. Writing — 80 минут, Speaking — 14 минут на пару. Письменные темы и фото для тренировки авторские или атрибутированы.',
+  id:'b2-first', title:'Cambridge B2 First', summary:'Reading & Use of English, Writing и Speaking. Короткая работа с текстом, два письменных задания и устная практика.',
+  duration:'до 124 мин', detail:'На 19 вопросов по чтению и лексико-грамматическим моделям отведено 30 минут. На две письменные работы — 80 минут, на четыре части устной практики — 14 минут. Вопросы и инструкции доступны в тексте.',
   sources:[
     ['Структура B2 First','https://www.cambridgeenglish.org/exams-and-tests/first/exam-format/'],
     ['Критерии в B2 First Handbook','https://www.cambridgeenglish.org/Images/167791-b2-first-handbook.pdf']
@@ -117,7 +76,6 @@ export const b2 = {
       ['Organisation','Абзацы и связки помогают читателю следить за мыслью.'],
       ['Language','Словарь и грамматика достаточно разнообразны и точны для задания.']
     ]},
-    {id:'listening',title:'Listening',kind:'objective',minutes:20,detail:'11 вопросов по четырём типам заданий, максимум 11 баллов. На экзамене каждую запись слушают дважды. Здесь повторы доступны для разбора.',groups:listening},
     {id:'speaking',title:'Speaking',kind:'speaking',minutes:14,detail:'Четыре части. Пригласите партнёра для ролей A и B. В одиночку можно отрепетировать свою реплику; взаимодействие оценивайте после живого обмена.',groups:[
       {title:'1 · Interview',lead:'About 2 minutes for the pair. Take turns answering.',passage:'What do you enjoy doing after work or study?\nDo you prefer to plan a day in advance? Why?\nTell us about a skill you would like to develop in the next year.',guidance:'Ответьте на вопрос напрямую и добавьте относящуюся к нему деталь.'},
       {title:'2 · Compare photographs',lead:'Candidate A: speak for one minute. Candidate B: respond for about 30 seconds. Swap roles for a second comparison.',

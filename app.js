@@ -271,7 +271,7 @@ async function render() {
           activityRoot(
             intro(
               "Архив цитат",
-              `Открыто ${pool.length.toLocaleString("ru")} из ${all.length.toLocaleString("ru")} фрагментов. Прочитайте или послушайте оригинал, разберите его и сохраните собственную реплику на английском.`,
+              `Открыто ${pool.length.toLocaleString("ru")} из ${all.length.toLocaleString("ru")} фрагментов. Прочитайте оригинал, разберите его и сохраните собственную реплику на английском.`,
             ),
           ),
           pool,
@@ -286,7 +286,6 @@ async function render() {
       if (!exam) root.innerHTML = examList(exams, progress);
       else
         cleanup = mountExam(activityRoot(crumbs("exams", exam.title)), exam.id, {
-          speak,
           onFinish: (result) =>
             update((p) => {
               if (examHistory(p, result) && result.sections?.some((s) => s.answered > 0)) activity(p);

@@ -110,3 +110,25 @@ test("Platinum is attainable without retired pronunciation trophies", () => {
   for (const t of trophies.filter(t => t.test && !t.retired)) p.awards[t.id] = 123;
   assert.deepEqual(awardTrophies(p, 456).map(t => t.id), ["platinum"]);
 });
+
+test("Expansion preserves an 80-lesson learner's next topic, access and prior awards", async () => {
+  const { previousAccess } = await import("../route.js");
+  const { expansionIds } = await import("../curriculum.js");
+  const old = syllabus.filter(l => !expansionIds.has(l.id));
+  const p = fresh();
+  const next = old.findIndex(l => l.level === "B1");
+  p.completed = old.slice(0, next).map(l => l.id);
+  p.previousAccess = previousAccess(p, 80);
+  const route = journey(p);
+  assert.equal(route.next.id, old[next].id);
+  assert.ok(route.open.has("can-requests") && route.open.has("too-enough"));
+  assert.equal(p.previousAccess.fraction, next / old.length);
+  p.completed = syllabus.filter(l => !p.previousAccess.deferred.includes(l.id)).map(l => l.id);
+  assert.equal(journey(p).next.id, "can-requests");
+  assert.equal(journey(p).open.size, syllabus.length);
+  p.completed.push("can-requests");
+  const { followingLesson } = await import("../route.js");
+  assert.equal(followingLesson("can-requests", p).id, "too-enough");
+  p.completed.push("too-enough");
+  assert.equal(journey(p).next, undefined);
+});

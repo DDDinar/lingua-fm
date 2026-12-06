@@ -1,3 +1,4 @@
+import expansion from './course/expansion.js';
 import { reasons } from './course/reasons.js';
 import a1 from './course/a1.js';
 import a2 from './course/a2.js';
@@ -315,7 +316,8 @@ const originalQuestions = Object.entries(itemBank).flatMap(([lesson, items]) =>
   }))
 );
 
-const newUnits = [...a1, ...a2, ...b1, ...b2, ...c1, ...c2, ...communication];
+const newUnits = [...a1, ...a2, ...b1, ...b2, ...c1, ...c2, ...communication, ...expansion];
+export const expansionIds = new Set(expansion.map(u => u.lesson.id));
 export const lessons = [
   ...originalLessons.map(lesson => ({
     ...lesson, table: {headers: ['Конструкция', 'Когда использовать', 'Пример'], rows: originalTables[lesson.id]},

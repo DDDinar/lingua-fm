@@ -39,14 +39,22 @@ function defaults(data) {
     ...data,
   };
 }
+function restore(data) {
+  const p = defaults(data);
+  if (!Object.keys(data).length) {
+    p.previousAccess = null;
+  } else if (data.courseEdition !== 86) {
+    if (!Object.hasOwn(data, "previousAccess")) p.previousAccess = previousAccess(p);
+    p.previousAccess = previousAccess(p, 80);
+    awardTrophies(p);
+  }
+  p.courseEdition = 86;
+  return p;
+}
 const stored = loadProgress();
-let progress = defaults(stored);
-if (Object.keys(stored).length && !Object.hasOwn(stored, "previousAccess")) {
-  progress.previousAccess = previousAccess(progress);
-  awardTrophies(progress);
+let progress = restore(stored);
+if (Object.keys(stored).length && stored.courseEdition !== progress.courseEdition) {
   try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch { /* Keep in memory. */ }
-} else {
-  progress.previousAccess ??= null;
 }
 let volatileProgress = false;
 function update(fn) {
@@ -91,7 +99,7 @@ function markLesson(id) {
 }
 window.addEventListener("storage", (e) => {
   if (e.key === KEY) {
-    progress = defaults(loadProgress());
+    progress = restore(loadProgress());
     window.dispatchEvent(new Event("progress-change"));
   }
 });

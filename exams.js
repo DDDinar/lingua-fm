@@ -1,7 +1,7 @@
 import { studyText } from "./ui.js";
 import { ielts } from "./exam-data/ielts.js";
 import { b2 } from "./exam-data/b2.js";
-import { rawBand, estimateWriting, estimateSpeaking, estimateOverall } from "./exam-data/bands.js";
+import { rawBand, estimateWriting, estimateSpeaking } from "./exam-data/bands.js";
 
 export const exams = [ielts, b2];
 const escape = (value) =>
@@ -66,31 +66,53 @@ const blank = () => ({
   ratings: {},
   bands: {},
   spoken: {},
-  aids: {},
-  listens: {},
   expired: {},
   notified: false,
 });
 const maximum = (section) =>
   section.groups.reduce((n, g) => n + (g.qs || []).reduce((n, q) => n + q.marks, 0), 0);
 
-export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
+// V1 stored answer and rubric-checklist keys by section number. Keep the
+// original draft intact and translate only the three retained components.
+export function migrateExamDraft(exam, old) {
+  if (!old || (old.page === "finished" && old.notified)) return null;
+  const previous = exam.id === "ielts-academic" ? ["listening","reading","writing","speaking"]
+    : ["reading","writing","listening","speaking"];
+  if (!Number.isInteger(old.section) || !previous[old.section]) return null;
+  const newIndex = i => exam.sections.findIndex(s => s.id === previous[i]);
+  const saved = { ...old, section: newIndex(old.section) };
+  for (const field of ["answers", "choices", "ratings", "spoken"]) {
+    saved[field] = {};
+    for (const [key, value] of Object.entries(old[field] || {})) {
+      const match = /^(\d+)(\..+)$/.exec(key);
+      if (match && newIndex(match[1]) >= 0) saved[field][newIndex(match[1]) + match[2]] = value;
+    }
+  }
+  if (saved.section < 0) {
+    saved.section = newIndex(old.section + 1);
+    saved.group = 0;
+    saved.deadline = 0;
+    saved.page = old.page === "intro" ? "intro" : "ready";
+  }
+  delete saved.aids;
+  delete saved.listens;
+  return saved;
+}
+export function mountExam(root, id, { onFinish, onExit } = {}) {
   const exam = exams.find((e) => e.id === id);
   if (!exam) throw new RangeError("Неизвестный экзамен");
-  const storageKey = "lingua-fm.exam.v1." + id;
+  const storageKey = "lingua-fm.exam.v2." + id;
   let state = blank(),
     closed = false,
     didWarn = false,
     clock = null;
-  let playToken = 0,
-    playing = false,
-    utterance = null,
-    recording = null,
+  let recording = null,
     micRequest = 0;
   const recordings = new Map();
 
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "null") ??
+      migrateExamDraft(exam, JSON.parse(localStorage.getItem("lingua-fm.exam.v1." + id) || "null"));
     if (
       saved &&
       ["intro", "ready", "work", "confirm", "review", "finished"].includes(saved.page) &&
@@ -106,8 +128,6 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
         "ratings",
         "bands",
         "spoken",
-        "aids",
-        "listens",
         "expired",
       ]) {
         if (!state[field] || typeof state[field] !== "object" || Array.isArray(state[field]))
@@ -136,17 +156,6 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
     const el = root.querySelector("[data-exam-notice]");
     if (el) el.textContent = message;
   }
-  function audioLabel() {
-    const b = root.querySelector('[data-exam-act="audio"]');
-    if (b) b.textContent = playing ? "Остановить запись" : "Слушать запись";
-  }
-  function stopVoice() {
-    playToken++;
-    if (playing) window.speechSynthesis?.cancel();
-    playing = false;
-    utterance = null;
-    audioLabel();
-  }
   function stopRecord() {
     micRequest++;
     const active = recording;
@@ -160,69 +169,12 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
     for (const track of active.stream.getTracks()) track.stop();
   }
   function stopMedia() {
-    stopVoice();
     stopRecord();
     root.querySelectorAll("audio").forEach((audio) => audio.pause());
   }
   function releaseRecordings() {
     for (const url of recordings.values()) URL.revokeObjectURL(url);
     recordings.clear();
-  }
-
-  function beginAudio() {
-    if (playing) {
-      stopVoice();
-      return;
-    }
-    const syn = window.speechSynthesis,
-      script = group().script;
-    if (!syn || !window.SpeechSynthesisUtterance) {
-      notice("В браузере нет синтезатора речи. Откройте расшифровку под кнопкой для текстовой тренировки.");
-      return;
-    }
-    const token = ++playToken,
-      k = groupKey(),
-      voices = syn.getVoices().filter((v) => /^en\b/i.test(v.lang.replace("_", "-")));
-    const speakers = [...new Set(script.map((line) => line[0]))];
-    const lines = script.flatMap(([person, text]) =>
-      text.split(/(?<=[.!?])\s+/).map((sentence) => ({ sentence, person })),
-    );
-    playing = true;
-    audioLabel();
-    state.listens[k] = (state.listens[k] || 0) + 1;
-    save();
-    function sayLine(index) {
-      if (token !== playToken || closed) return;
-      if (index === lines.length) {
-        playing = false;
-        utterance = null;
-        audioLabel();
-        notice("Запись завершена.");
-        return;
-      }
-      const { sentence, person } = lines[index];
-      try {
-        utterance = new SpeechSynthesisUtterance(sentence);
-        const voice = voices[speakers.indexOf(person) % Math.max(1, voices.length)];
-        if (voice) utterance.voice = voice;
-        utterance.lang = voice?.lang || "en-GB";
-        utterance.rate = 0.96;
-        utterance.onend = () => sayLine(index + 1);
-        utterance.onerror = () => {
-          if (token !== playToken || closed) return;
-          stopVoice();
-          notice(
-            "Не удалось воспроизвести речь. Проверьте английские голоса браузера или откройте расшифровку.",
-          );
-        };
-        syn.speak(utterance);
-      } catch {
-        stopVoice();
-        notice("Воспроизведение недоступно. Можно продолжить по расшифровке.");
-      }
-    }
-    syn.cancel();
-    sayLine(0);
   }
 
   function showRecorder() {
@@ -247,7 +199,6 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
       showRecorder();
       return;
     }
-    stopVoice();
     const k = groupKey(),
       token = ++micRequest;
     let stream;
@@ -337,9 +288,7 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
     const sections = exam.sections.map((_, si) => analyse(si));
     const earned = sections.reduce((n, s) => n + s.earned, 0),
       max = sections.reduce((n, s) => n + s.max, 0);
-    const aided = Object.values(state.aids).some(Boolean);
-    const isIelts = id === "ielts-academic",
-      overall = isIelts ? estimateOverall(sections.map(bandFor)) : null;
+    const isIelts = id === "ielts-academic";
     const sectionScores = sections.map((s, si) => {
       if (s.max)
         return {
@@ -364,23 +313,17 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
       };
     });
     let scoreLabel = "Задания с ключом · " + earned + "/" + max;
-    if (isIelts)
-      scoreLabel =
-        overall !== null
-          ? "Ориентировочный Overall Band ≈ " + overall.toFixed(1)
-          : "Band ≈ L " + bandText(sections[0]) + " · R " + bandText(sections[1]);
+    if (isIelts) scoreLabel = "Academic Reading · " + earned + "/" + max + " · Band ≈ " + bandText(sections.find(s => s.id === "reading"));
     return {
       id,
       attemptId: state.attemptId,
-      title: exam.title,
-      overallBand: overall,
+      title: exam.title + " · три модуля",
       sectionScores,
       scoreLabel,
       percent: Math.round((100 * earned) / max),
       earned,
       max,
       sections,
-      aided,
     };
   }
   function clockLabel() {
@@ -422,7 +365,7 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
         .join("") +
       "</ol><p>Задания с ключом дают сырые баллы. Письмо и речь разбираются по отдельным рубрикам самооценки. " +
       (id === "ielts-academic"
-        ? "Для IELTS показан ориентир Band по шкале 0–9. Заполненные преподавателем рубрики нужны для общего расчёта."
+        ? "Для чтения вы получите ориентировочный Band. Для письма и речи можно внести оценки преподавателя по критериям."
         : "Тренировочные сырые баллы не пересчитываются в Cambridge English Scale.") +
       "</p>" +
       '<label class="exam-check"><input type="checkbox" data-exam-untimed ' +
@@ -449,18 +392,6 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
       (state.untimed ? "Без таймера" : s.minutes + " минут") +
       "</li></ul>" +
       btn("start", "Начать секцию", "exam-primary")
-    );
-  }
-  function audioPanel(g) {
-    if (!g.script) return "";
-    return (
-      '<div class="exam-audio">' +
-      btn("audio", "Слушать запись", "exam-soft") +
-      '<details data-exam-transcript><summary>Расшифровка для разбора и режима без звука</summary><div class="exam-transcript">' +
-      g.script
-        .map(([person, text]) => '<p lang="en"><b>' + escape(person) + "</b> · " + escape(text) + "</p>")
-        .join("") +
-      "</div></details></div>"
     );
   }
   function objective(g) {
@@ -579,11 +510,8 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
         "</select></label>"
       : "";
     const task = selectedTask(g, state.section, state.group);
-    const readPrompt =
-      speaking && typeof speak === "function" ? btn("prompt", "Прослушать вопрос", "exam-soft") : "";
     return (
       chooser +
-      readPrompt +
       '<div class="exam-passage">' +
       paragraphs(task.passage) +
       "</div>" +
@@ -634,8 +562,7 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
       escape(g.lead) +
       "</p>" +
       (s.kind === "objective"
-        ? audioPanel(g) +
-          (g.passage ? '<div class="exam-passage">' + paragraphs(g.passage) + "</div>" : "") +
+        ? (g.passage ? '<div class="exam-passage">' + paragraphs(g.passage) + "</div>" : "") +
           objective(g)
         : productive(g)) +
       '<div class="exam-actions">' +
@@ -830,7 +757,7 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
       (n.max ? marksFeedback(state.section) : rubric(state.section) + teacherRubric(state.section, true)) +
       (id === "ielts-academic" && s.kind === "speaking"
         ? '<p class="exam-note">Перед завершением можно внести или уточнить преподавательскую оценку письменных работ.</p>' +
-          teacherRubric(2, true)
+          teacherRubric(exam.sections.findIndex(s => s.id === "writing"), true)
         : "") +
       '<div class="exam-actions">' +
       btn(
@@ -849,16 +776,8 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
       " <small>/ " +
       r.max +
       "</small></p><p>Баллы по заданиям с ключом. Письмо и речь вынесены в отдельные рубрики. Процент в истории относится только к объективным заданиям.</p>" +
-      (r.aided ? '<p class="exam-note">В этой попытке открывалась расшифровка аудио.</p>' : "") +
-      (id === "ielts-academic"
-        ? '<p class="exam-scoreline">' +
-          escape(r.scoreLabel) +
-          '</p><p class="exam-note">' +
-          (r.overallBand === null
-            ? "Общий Band появится при числовых оценках всех четырёх компонентов. Пустые рубрики и результат ниже опубликованного порога показываются отдельно."
-            : "Общий учебный ориентир — среднее четырёх компонентов, округлённое до ближайшего полубалла. Авторский вариант не калибровался на официальном экзамене.") +
-          "</p>"
-        : "") +
+      (id === "ielts-academic" ? '<p class="exam-scoreline">' + escape(r.scoreLabel) +
+        '</p><p class="exam-note">Для полного IELTS Overall Band требуется также оценка Listening. Здесь показаны результаты трёх пройденных модулей.</p>' : "") +
       r.sections
         .map(
           (s, si) =>
@@ -962,13 +881,6 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
       case "next-group":
         moveGroup(state.group + 1);
         break;
-      case "audio":
-        beginAudio();
-        break;
-      case "prompt":
-        stopMedia();
-        speak?.(group().passage);
-        break;
       case "record":
         toggleRecord();
         break;
@@ -1035,16 +947,9 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
     else return;
     save();
   }
-  function toggle(event) {
-    if (event.target.matches("[data-exam-transcript]") && event.target.open) {
-      state.aids[groupKey()] = true;
-      save();
-    }
-  }
   root.addEventListener("click", click);
   root.addEventListener("input", input);
   root.addEventListener("change", change);
-  root.addEventListener("toggle", toggle, true);
   render();
   deliverResult();
   tick();
@@ -1057,6 +962,5 @@ export function mountExam(root, id, { speak, onFinish, onExit } = {}) {
     root.removeEventListener("click", click);
     root.removeEventListener("input", input);
     root.removeEventListener("change", change);
-    root.removeEventListener("toggle", toggle, true);
   };
 }

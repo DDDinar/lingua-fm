@@ -1,115 +1,5 @@
 import { choice as c, gap as g, fact as f } from './items.js';
 
-const listening = [
-  {
-    title: '1 · Booking a workshop',
-    lead: 'Complete the booking notes. Use ONE WORD AND/OR A NUMBER for each answer.',
-    script: [
-      ['Maya','Harbour Arts, Maya speaking. What can I do for you?'],
-      ['Ben','I saw your poster for the weekend classes. I had thought of doing photography, but my sister gave me a camera lesson for my birthday. Your pottery workshop sounds more interesting now. Is there still a place?'],
-      ['Maya','There is. I can put your name down for pottery. We used to run it on the twelfth of May. The tutor is away then, so the booking is now for the nineteenth of May.'],
-      ['Ben','That suits me. I can get there at nine. Does the class start then?'],
-      ['Maya','The building opens at nine, but the tutor needs time to set out the clay. Your session starts at half past nine. Please arrive a few minutes before that.'],
-      ['Ben','Certainly. The poster mentions a place in Harbour Street. Is that where I should go?'],
-      ['Maya','That is our office. The class itself is in the studio on King Street. Use the door beside the florist. Inside, turn left. There are several studios, and yours is room eight. It has a blue number on the door.'],
-      ['Ben','Thank you. What should I bring? Old clothes, perhaps?'],
-      ['Maya','Old clothes are sensible. We supply the tools and the clay. The one thing you need to bring yourself is a towel for your hands. There are aprons on the back of the door.'],
-      ['Ben','Good. And what will the workshop cost? My old leaflet says forty pounds.'],
-      ['Maya','That included lunch. We no longer provide a meal, so the fee for the whole workshop is thirty-two pounds. You can pay on arrival, but the tutor only takes cash. Our office has a card machine, the studio does not.'],
-      ['Ben','Right. If I cannot come, how late can I cancel without losing my place fee?'],
-      ['Maya','We need to know by Thursday. On Friday the tutor buys the materials. And one more thing: we leave a message if arrangements change. Would you prefer a phone call?'],
-      ['Ben','I rarely pick up while I am working. Please contact me by email. I check it several times a day.']
-    ],
-    qs: [
-      g('Workshop subject: ___','pottery','Ben originally considered photography but books pottery.'),
-      g('New date: ___ May','19|19th|nineteenth','The 12th was the previous date.'),
-      g('Class starts at ___ a.m.','9:30|09:30|9.30|09.30','The building opens at 9. The session begins half an hour later.'),
-      g('Studio address: ___ Street','King','Harbour Street is the office address.'),
-      g('Room number: ___','8|eight','The blue number on the studio door is eight.'),
-      g('Item the participant must bring: a ___','towel','The studio provides tools, clay and aprons.'),
-      g('Workshop fee: £___','32|thirty-two','The current price excludes lunch.'),
-      g('Payment at the studio must be in ___','cash','The card machine is at the office.'),
-      g('Last day for cancellation without charge: ___','Thursday','Materials are bought on Friday.'),
-      g('Preferred method for updates: ___','email|e-mail','Ben does not normally answer calls at work.')
-    ]
-  },
-  {
-    title: '2 · A community garden',
-    lead: 'Choose one answer or complete each gap with ONE WORD from the talk.',
-    script: [
-      ['Guide','Welcome to North Gate Garden. Some local people think we took over a playing field. In fact, this ground was once occupied by a garage. It had been empty for years when the council offered it to our group. The first beds were paid for by a local hospital. The council offered land, not money, and a supermarket gave us tools later.'],
-      ['Guide','You will see that our front gate is narrow. If you have brought a bicycle, leave it by the library across the road. The fence beside the gate must stay clear for deliveries. Inside the gate, the first structure is a small wooden hut. You can collect gloves there; tools are kept further on in the old brick shed.'],
-      ['Guide','Our newest activity is a quiet planting session. We tried holding it on Mondays, but that clashed with a class at the library. It now takes place on Wednesdays. There is no need to book unless you are coming as a school group. School groups must give us notice because they need a second supervisor.'],
-      ['Guide','This summer, our biggest difficulty is water. Neither volunteers nor seeds are in short supply. The ground dries quickly, so we cover it with straw. Straw holds moisture in the soil. Last year somebody spread gravel on one bed. That helped the path but was difficult to remove when we wanted to dig.'],
-      ['Guide','We sell some of the fruit we grow. The money has a single purpose this season: we are buying a new pump. We considered lights for the shed, but they will have to wait. Before leaving, please put a comment in our visitors’ book. We especially want your suggestions for a winter activity. We already have enough offers of summer help.']
-    ],
-    qs: [
-      c('What used to stand on this land?',['A garage','A hospital','A sports pavilion'],0,'The guide corrects the story about a playing field.'),
-      c('Who paid for the first planting beds?',['A supermarket','A hospital','The council'],1,'The hospital paid, the council supplied land, and the shop donated tools.'),
-      g('Leave bicycles by the ___.','library','The front gate must remain clear.'),
-      g('Collect ___ from the wooden hut.','gloves','Tools are in a different building.'),
-      g('The quiet session now runs on ___.','Wednesdays|Wednesday','Monday was the original trial day.'),
-      c('Who must book a visit?',['Individuals with bicycles','All visitors on Wednesdays','Groups from schools'],2,'School groups need an additional supervisor.'),
-      c('Which resource is hardest to obtain this summer?',['Water','Seeds','Volunteers'],0,'The speaker explicitly rules out volunteers and seeds.'),
-      g('The beds are covered with ___.','straw','The garden uses straw to slow moisture loss.'),
-      g('Fruit sales will pay for a new ___.','pump','Buying lights has been postponed.'),
-      g('Visitors should propose an activity for ___.','winter','They already have enough summer help.')
-    ]
-  },
-  {
-    title: '3 · A student research project',
-    lead: 'Choose one answer or complete each gap with ONE WORD from the discussion.',
-    script: [
-      ['Leah','Sam, shall we go over our proposal? At first we wanted to study how long students spend choosing lunch. After the trial, I think we should ask why they leave food on their plates instead. Do you agree?'],
-      ['Sam','Yes. The timing figures were easy to collect, but they told us very little. Our supervisor liked the idea of waste because the kitchen could actually use the findings. She did not promise us any extra funding.'],
-      ['Leah','Which place should we observe? The main cafeteria is large. The smaller café is quieter, but it shuts at noon.'],
-      ['Sam','We need a whole lunch period, so let us use the cafeteria. Monday is awkward because several courses have field trips. Shall we collect the observations on Tuesday?'],
-      ['Leah','Tuesday it is. The manager offered kitchen scales. We thought of weighing each plate, but that might disrupt the queue. I suggest we use photographs instead. We can put a ruler beside each tray to provide a scale.'],
-      ['Sam','Good. We must keep faces out of all the photographs. I checked the permission form, and that is the explicit condition for approval. The manager is less worried about showing the colour of the trays.'],
-      ['Leah','About the interview: the question about healthy eating made two volunteers defensive. We should remove it. I would keep the question about portion size, though. It led to useful answers.'],
-      ['Sam','Agreed. Who will approach the diners? You already know half the students in the cafeteria, Leah. I can do that job to reduce the chance of friends trying to please you.'],
-      ['Leah','Thanks, Sam. I will code the images. We can share the interview notes after removing names. For the report, I would begin with a table showing our categories rather than a description of the room.'],
-      ['Sam','A table would help readers interpret the results. Finally, what goes in the limitations section? The pilot was small, but the biggest problem for comparing meals is that the menu changes daily. We should mention that first.']
-    ],
-    qs: [
-      c('What do the students now plan to investigate?',['How quickly people order','Why diners leave food','What dishes students buy'],1,'The proposal changes from decision time to food left on plates.'),
-      c('Why did their supervisor support the new topic?',['It requires no permission','It guarantees a grant','The kitchen could use the results'],2,'Its practical value is mentioned. Funding was not promised.'),
-      g('Observation site: the ___.','cafeteria','The café closes too early.'),
-      g('Day chosen for observations: ___.','Tuesday','Monday conflicts with field trips.'),
-      g('Place a ___ beside each tray for scale.','ruler','A ruler provides a reference in the photographs.'),
-      g('The photographs must not show ___.','faces','Keeping faces out is a condition of approval.'),
-      c('Which question will be dropped?',['The one about portion size','The one about healthy eating','The one about the queue'],1,'Two volunteers reacted defensively to it.'),
-      c('Who will approach the diners?',['Sam','The kitchen manager','Leah'],0,'Sam volunteers because Leah knows many of the diners.'),
-      g('The report should open with a ___.','table','The proposed table sets out the categories.'),
-      g('The main limitation is daily variation in the ___.','menu','A different menu can affect comparisons between meals.')
-    ]
-  },
-  {
-    title: '4 · Listening to empty buildings',
-    lead: 'Complete the lecture notes. Write ONE WORD for each answer.',
-    script: [
-      ['Lecturer','Imagine standing in an empty town hall after everyone has gone home. A short clap can tell you something about the room, but an acoustics team needs a sound it can repeat precisely. In our survey we use a loudspeaker, which gives the same test signal at every visit. We do not rely on a human clap.'],
-      ['Lecturer','Before beginning, we record the temperature. It can affect the speed at which sound travels. The visitor count matters to a busy hall, but our measurements are made when the hall is empty. A microphone is placed on a tripod to keep it at a constant height. Holding it in the hand would make small changes difficult to detect.'],
-      ['Lecturer','The earliest return of a signal is usually a reflection from a nearby surface. In our test room, the first strong reflection comes from the ceiling rather than the back wall. A heavy curtain on the wall absorbs some high frequencies. The curtain is therefore recorded as open or closed on every visit.'],
-      ['Lecturer','Another feature of interest is the balcony. Underneath it, people sometimes find that speech sounds less clear. To examine this, we place instruments both below and above the balcony. In our notes we call each measuring position a station. The label is useful because a single room can have a dozen such positions.'],
-      ['Lecturer','One difficulty in this hall is unexpected noise. Most traffic disappears after ten at night, but the refrigerator in the neighbouring café runs all night. We can hear a low hum each time it starts. In the first survey we mistakenly blamed the ventilation system.'],
-      ['Lecturer','After processing the recordings, we display the results on a map. An average for the whole room would hide differences between seats. The map is sent to the architect before any changes are made. Our next survey will be in a theatre, where the management wants to compare the effect of replacing the wooden seats.']
-    ],
-    qs: [
-      g('Source of a repeatable test signal: a ___.','loudspeaker','The team replaces a clap with a repeatable electronic source.'),
-      g('Environmental measurement taken before testing: ___.','temperature','Temperature influences the speed of sound.'),
-      g('A ___ holds the microphone at the chosen height.','tripod','It prevents changes caused by holding the microphone.'),
-      g('First strong reflection in the test room: from the ___.','ceiling','The lecturer distinguishes it from the back wall.'),
-      g('A heavy ___ absorbs some high frequencies.','curtain','The team notes whether it is open or closed.'),
-      g('Speech can be less clear under the ___.','balcony','The instruments compare positions above and below it.'),
-      g('Name given to one measuring position: ___.','station','A hall can contain a dozen stations.'),
-      g('Actual source of the low hum: the café’s ___.','refrigerator','Ventilation was the team’s initial, incorrect explanation.'),
-      g('Spatial display sent to the architect: a ___.','map','The team wants to show differences between seats.'),
-      g('Type of building in the next survey: a ___.','theatre|theater','The last sentence describes the next site.')
-    ]
-  }
-];
-
 const reading = [
   {
     title: '1 · The library of things',
@@ -211,18 +101,15 @@ G. Finally, the project invited residents to contribute family notebooks. Such m
 ];
 
 export const ielts = {
-  id: 'ielts-academic', title: 'IELTS Academic', summary: '40 заданий на слух, 40 по трём текстам, два письменных задания и три части интервью.',
-  duration: 'до 164 мин', detail: 'Количество объективных заданий и состав компонентов соответствуют IELTS Academic. Авторские аудиосценарии короче экзаменационных и озвучиваются синтезатором. В курсе можно перечитывать расшифровку и переслушивать отдельные реплики.',
+  id: 'ielts-academic', title: 'IELTS Academic', summary: 'Три модуля: Academic Reading, Writing и Speaking. 40 вопросов по текстам, две письменные работы и интервью.',
+  duration: 'до 134 мин', detail: 'Начните с трёх текстов и вопросов к ним. Затем опишите таблицу, напишите эссе и ответьте на вопросы интервью по текстовым карточкам. Баллы рассчитываются по отдельным навыкам.',
   sources: [
     ['Структура IELTS Academic','https://ielts.org/take-a-test/test-types/ielts-academic-test/'],
     ['Официальные критерии и баллы','https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail'],
-    ['Примеры порогов Listening · IDP','https://ielts.idp.com/thailand/results/how-ielts-is-marked'],
-    ['Нижняя часть шкалы Listening · IDP','https://ielts.idp.com/vietnam/about/news-and-articles/article-toeic-and-ielts-comparison'],
     ['Примеры порогов Academic Reading · IDP','https://ielts.idp.com/egypt/results/scores/reading'],
     ['Формат Academic Writing','https://ielts.org/take-a-test/test-types/ielts-academic-test/ielts-academic-format-writing']
   ],
   sections: [
-    { id: 'listening', title: 'Listening', kind: 'objective', minutes: 30, detail: '4 записи по 10 заданий. На экзамене запись звучит один раз. В этом тренажёре доступны повтор и расшифровка.', groups: listening },
     { id: 'reading', title: 'Academic Reading', kind: 'objective', minutes: 60, detail: '3 авторских текста и 40 вопросов. При оценке TRUE / FALSE / NOT GIVEN используйте только сведения в тексте.', groups: reading },
     { id: 'writing', title: 'Academic Writing', kind: 'writing', minutes: 60, detail: 'Первое задание — около 20 минут, второе — около 40. В IELTS вес второго задания вдвое выше. Здесь ответы сохраняются для разбора по критериям.', groups: [
       { title: '1 · Describe a table', lead: 'Spend about 20 minutes. Write at least 150 words.',
