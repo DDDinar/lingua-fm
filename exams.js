@@ -405,12 +405,14 @@ export function mountExam(root, id, { onFinish, onExit } = {}) {
           const k = keyOf(state.section, state.group, qi),
             value = state.answers[k] || "",
             title = '<span class="exam-num">' + (start + qi + 1) + "</span> " + escape(q.q);
-          if (q.options)
+          if (q.options) {
+            // A resumed attempt can contain an option from an earlier edition.
+            const options = value && !q.options.includes(value) ? [...q.options, value] : q.options;
             return (
               '<fieldset class="exam-question"><legend lang="en">' +
               title +
               "</legend>" +
-              q.options
+              options
                 .map(
                   (option) =>
                     '<label class="exam-option"><input type="radio" name="' +
@@ -428,6 +430,7 @@ export function mountExam(root, id, { onFinish, onExit } = {}) {
                 .join("") +
               "</fieldset>"
             );
+          }
           return (
             '<label class="exam-question"><span lang="en">' +
             title +

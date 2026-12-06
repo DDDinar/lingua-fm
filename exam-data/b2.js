@@ -5,7 +5,7 @@ const reading = [
     qs: [
       c('Gap 1',['rise','raise','lift','grow'],1,'Raise awareness is the established combination. Rise is intransitive.'),
       c('Gap 2',['do','give','make','take'],3,'Take a closer look means examine more carefully.'),
-      c('Gap 3',['touch','reach','access','meeting'],0,'Put someone in touch with someone means introduce them or provide contact details.')
+      c('Gap 3',['touch','reach','access','range'],0,'Put someone in touch with someone means introduce them or provide contact details.')
     ] },
   { title: '2 · Open cloze', lead: 'Write exactly ONE word in each gap.',
     passage: 'The museum is much smaller (1) ___ it looks from the street. Despite its size, it is well known (2) ___ its collection of wooden toys. Visitors are asked to leave their bags at the desk so (3) ___ the narrow aisles stay clear.',
@@ -33,15 +33,15 @@ My partner for the morning, Ellis, could clearly have repaired the lamp in minut
 
 I had expected the repaired lamp to be the day's reward. The following week, though, I opened a faulty kitchen timer without waiting for somebody to rescue it. I did not manage to fix the timer, but I could describe the problem clearly to a technician. That small change in my behaviour was worth more to me than the price of a new lamp.`,
     qs: [
-      c('What assumption did the writer make before arriving?',['Visitors would need technical qualifications.','Visitors would leave objects for others to fix.','Volunteers would refuse electrical items.','Visitors would bring spare parts.'],1,'The writer planned to drop off the lamp and collect it later.',2),
-      c('Why did Ellis pause?',['He wanted the writer to suggest an explanation.','He was unfamiliar with the tool.','He worried the repair would take too long.','He needed a new part.'],0,'His questions and pauses gave the writer room to form a theory.',2),
-      c('What does the timer incident illustrate?',['The writer could now repair any device.','The café had failed to teach practical skills.','The writer valued a new willingness to investigate.','The lamp had been unusually costly.'],2,'Even without fixing the timer, the writer investigated and described its fault.',2)
+      c('What assumption did the writer make before arriving?',['Visitors would help staff repair another visitor’s object.','Visitors would leave objects for others to fix.','Visitors would demonstrate the fault before leaving their object.','Visitors would arrange repairs with an outside technician.'],1,'The writer planned to drop off the lamp and collect it later.',2),
+      c('Why did Ellis pause?',['He wanted the writer to suggest an explanation.','He wanted time to identify the right tool.','He wanted the writer to copy his technique.','He wanted to check the writer’s technical vocabulary.'],0,'His questions and pauses gave the writer room to form a theory.',2),
+      c('What does the timer incident illustrate?',['The writer valued being able to finish repairs independently.','The writer valued knowing which faults to leave alone.','The writer valued a new willingness to investigate.','The writer valued avoiding the expense of professional advice.'],2,'Even without fixing the timer, the writer investigated and described its fault.',2)
     ] },
   { title: '6 · Gapped text', lead: 'Which sentence fits each gap? One sentence is extra.',
     passage: 'Rina wanted to sketch birds without disturbing them. She first tried sitting beside the pond in a red coat. (1) ___ After that experience, she chose a dull jacket and waited behind a screen. A small bird eventually landed beside her. She began with the outline rather than the feathers. (2) ___ By the time the bird flew off, she had already captured its shape.',
     qs: [
-      c('Gap 1',['This choice left time to add details later.','A spare pencil lay unopened in her bag.','The birds took flight as soon as the bright colour appeared.'],2,'The coat explains the flight, and after that experience links it to the new jacket.',2),
-      c('Gap 2',['This choice left time to add details later.','A spare pencil lay unopened in her bag.','The birds took flight as soon as the bright colour appeared.'],0,'This choice refers to drawing the outline before the feathers.',2)
+      c('Gap 1',['This choice left time to add details later.','She finished the feathers before starting on the outline.','The birds took flight as soon as the bright colour appeared.'],2,'The coat explains the flight, and after that experience links it to the new jacket.',2),
+      c('Gap 2',['This choice left time to add details later.','She finished the feathers before starting on the outline.','The birds took flight as soon as the bright colour appeared.'],0,'This choice refers to drawing the outline before the feathers.',2)
     ] },
   { title: '7 · Multiple matching', lead: 'Which contributor mentions each experience? A contributor may be chosen more than once.',
     passage: 'A · Nia: I joined a community choir because it met close to home. I thought everyone would already read music. In fact, the leader taught every line by ear, which made it much easier for me to join in.\n\nB · Leo: I took up running with a neighbour. We train even when I would rather stay indoors because I know somebody will be waiting at the gate.\n\nC · Pia: I planned to improve my drawing in a weekend class. A friend persuaded me to display one of my sketches at the library, something I had never intended when I signed up.',

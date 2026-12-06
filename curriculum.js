@@ -237,10 +237,10 @@ const originalLessons = [
 // Each item targets one distinction. The context makes its intended meaning explicit.
 const itemBank = {
   'articles': [
-    ['Lea is ___ engineer. Она называет свою профессию.', ['a', 'an', 'без артикля'], 1, 'Engineer начинается с гласного звука. Перед профессией одного человека ставим an.'],
+    ['Lea is ___. Она называет свою профессию.', ['a engineer', 'an engineer', 'engineer'], 1, 'Engineer начинается с гласного звука. Перед профессией одного человека ставим an.'],
     ['I bought a postcard. ___ postcard shows an old bridge. Речь о той же открытке.', ['A', 'An', 'The'], 2, 'Собеседник уже знает, какую открытку вы описываете. Повторное упоминание оформляется с the.'],
-    ['We need ___ USB cable. Подойдёт любой кабель.', ['a', 'an', 'без артикля'], 0, 'Начало USB произносится /juː/. Первый звук согласный /j/, поэтому нужен a.'],
-    ['Как сказать «Я люблю книги вообще»?', ['I love the books on my desk.', 'I love books.', 'I love a book on my desk.'], 1, 'Books без артикля обозначает книги как целую категорию. Фразы с on my desk сужают круг до конкретных книг.'],
+    ['We need ___. Подойдёт любой USB-кабель.', ['a USB cable', 'an USB cable', 'USB cable'], 0, 'Начало USB произносится /juː/. Первый звук согласный /j/, поэтому нужен a.'],
+    ['Как сказать «Я люблю книги вообще»?', ['I love these books.', 'I love reading books.', 'I love that book.'], 1, 'Books без артикля обозначает книги вообще. These books и that book указывают на конкретные книги.'],
   ],
   'present-simple': [
     ['Rita ___ the door at nine every morning.', ['open', 'opening', 'opens'], 2, 'Rita заменяется на she. В утвердительном предложении к open добавляется -s.'],
@@ -252,19 +252,19 @@ const itemBank = {
     ['The last train leaves ___ 23:10.', ['at', 'in', 'on'], 0, '23:10 — точное время на часах. Его вводит at.'],
     ['The festival takes place ___ July.', ['on', 'in', 'at'], 1, 'Название месяца без конкретного дня требует in.'],
     ['The workshop is ___ Sunday afternoon.', ['at', 'in', 'on'], 2, 'В сочетании Sunday afternoon назван конкретный день недели. Подойдёт on, хотя для afternoon без названия дня обычно нужно in the afternoon.'],
-    ['See you ___ next Tuesday. Выберите предлог или его отсутствие.', ['без предлога', 'in', 'on'], 0, 'Next Tuesday само отвечает на вопрос «когда?». Здесь достаточно See you next Tuesday.'],
+    ['See you ___. Вы встретитесь в следующий вторник.', ['next Tuesday', 'on next Tuesday', 'in next Tuesday'], 0, 'Next Tuesday само отвечает на вопрос «когда?». Здесь достаточно See you next Tuesday.'],
   ],
   'countability': [
-    ['How ___ furniture can we fit in the van?', ['many', 'much', 'a few'], 1, 'Furniture относится к неисчисляемым словам. Количество спрашивают с how much.'],
-    ['Попросите дать один совет. Could you give me ___?', ['an advice', 'one advices', 'a piece of advice'], 2, 'Advice неисчисляемо. Одну отдельную рекомендацию обозначает a piece of advice.'],
+    ['How ___ furniture can we fit in the van?', ['many', 'much', 'few'], 1, 'Furniture относится к неисчисляемым словам. Количество спрашивают с how much.'],
+    ['Попросите дать один совет. Could you give me ___?', ['a piece of an advice', 'a piece of advices', 'a piece of advice'], 2, 'Advice неисчисляемо. Одну отдельную рекомендацию обозначает a piece of advice.'],
     ['All the equipment ___ in the next room.', ['is', 'are', 'have been'], 0, 'Equipment обозначает оборудование как целое и согласуется с формой единственного числа is.'],
-    ['How ___ microphones are working?', ['much', 'many', 'a little'], 1, 'Микрофоны можно пересчитать по одному. Перед их формой множественного числа используем how many.'],
+    ['How ___ microphones are working?', ['much', 'many', 'little'], 1, 'Микрофоны можно пересчитать по одному. Перед их формой множественного числа используем how many.'],
   ],
   'questions': [
     ['Спросите, где они нашли ключ. Where ___ the key?', ['did they found', 'they did find', 'did they find'], 2, 'В прямом вопросе did стоит перед they. После подлежащего нужен find в начальной форме.'],
     ['Редактор кому-то позвонил. Как узнать, кому?', ['Who did the editor call?', 'Who called the editor?', 'Who the editor called?'], 0, 'Редактор выполняет действие, поэтому он остаётся подлежащим после did. Who обозначает того, кому он позвонил.'],
-    ['Пропуск лежит на столе. Задайте прямой вопрос о месте. Where ___?', ['the pass is', 'is the pass', 'does the pass be'], 1, 'У be уже есть форма is. В прямом вопросе она выходит перед the pass.'],
-    ['Кто-то открыл окно. Как узнать, кто это сделал?', ['Who did the window open?', 'Who the window opened?', 'Who opened the window?'], 2, 'Who заменяет исполнителя действия. После who сразу идёт opened, как в утверждении Alex opened the window.'],
+    ['Пропуск лежит на столе. Задайте прямой вопрос о месте. Where ___?', ['the pass is', 'is the pass', 'the pass be'], 1, 'У be уже есть форма is. В прямом вопросе она выходит перед the pass.'],
+    ['Кто-то открыл окно. Спросите именно об исполнителе действия.', ['Who did the window open for?', 'Who left the window open?', 'Who opened the window?'], 2, 'Who заменяет исполнителя действия. После who сразу идёт opened, как в утверждении Alex opened the window.'],
   ],
   'verb-patterns': [
     ['My brother enjoys ___ short interviews.', ['recording', 'to record', 'record'], 0, 'Enjoy присоединяет действие в форме на -ing. Целиком сочетание звучит как enjoys recording.'],
@@ -273,7 +273,7 @@ const itemBank = {
     ['Please avoid ___ the red switch.', ['touching', 'to touch', 'touch'], 0, 'Avoid требует форму на -ing. Запомните сочетание avoid touching, «старайтесь не прикасаться».'],
   ],
   'present-perfect': [
-    ['The poet ___ this letter in 1986.', ['has written', 'wrote', 'has been writing'], 1, 'In 1986 задаёт законченный период для события. Прошедшая форма write — wrote.'],
+    ['The poet ___ this letter in 1986.', ['writes', 'wrote', 'has written'], 1, 'In 1986 задаёт законченный период для события. Прошедшая форма write — wrote.'],
     ['I have known Ada ___ my first day at work.', ['for', 'during', 'since'], 2, 'My first day at work задаёт точку отсчёта. Since связывает её с настоящим.'],
     ['I have lived on this street ___ twelve years.', ['for', 'since', 'from'], 0, 'Twelve years — длина периода. For показывает, сколько времени длится ситуация.'],
     ['Have you ever ___ a violin?', ['broke', 'broken', 'break'], 1, 'После have нужна третья форма. Формы глагола — break, broke, broken.'],
@@ -281,11 +281,11 @@ const itemBank = {
   'modals': [
     ['The sign says “Recording prohibited”. Visitors ___ record here.', ["don't have to", 'can', "mustn't"], 2, 'Знак прямо запрещает запись. Mustn’t выражает запрет, тогда как don’t have to оставило бы посетителю выбор.'],
     ['A ticket is optional. You ___ buy one, but you can if you like.', ["don't have to", "mustn't", 'have to'], 0, 'Optional означает, что решение за вами. Don’t have to снимает обязанность и сохраняет возможность купить билет.'],
-    ['The lift was broken last night. We ___ use the stairs.', ['must to', 'had to', 'have to'], 1, 'Речь о необходимости вчера вечером. Для обязанности в прошлом употребляется had to.'],
+    ['The lift was broken last night. We ___ use the stairs.', ['have to', 'had to', 'will have to'], 1, 'Речь о необходимости вчера вечером. Для обязанности в прошлом употребляется had to.'],
     ['May I ___ your charger for a minute?', ['to borrow', 'borrowing', 'borrow'], 2, 'В вопросе о разрешении после модального may и подлежащего ставим начальную форму borrow.'],
   ],
   'conditionals': [
-    ['If the printer ___ tomorrow, I’ll send paper copies.', ['works', 'will work', 'would work'], 0, 'В обычном условии о будущем после if берём Present Simple. Будущий результат уже выражен через I’ll.'],
+    ['If the printer ___ tomorrow, I’ll send paper copies.', ['works', 'worked', 'will work'], 0, 'В обычном условии о будущем после if берём Present Simple. Будущий результат уже выражен через I’ll.'],
     ['I don’t have a balcony. If I ___ one, I would grow herbs there.', ['have', 'had', 'will have'], 1, 'Говорящий представляет другую ситуацию сейчас. В условии ставим Past Simple — had.'],
     ['If we had a second microphone, we ___ both guests. Но микрофон сейчас один.', ['will record', 'recorded', 'could record'], 2, 'Could record выражает возможность в воображаемой ситуации. If we had здесь относится к настоящему.'],
     ['Вы описываете постоянное правило. If a studio key goes missing, the manager ___ the lock every time.', ['changes', 'change', 'changing'], 0, 'Обе части говорят о привычном порядке действий. The manager соответствует he или she, поэтому в Present Simple требуется changes.'],
@@ -300,12 +300,12 @@ const itemBank = {
     ['We missed the ferry yesterday. If we ___ five minutes earlier, we would have caught it.', ['would have left', 'have left', 'had left'], 2, 'Вчерашний отъезд уже нельзя изменить. Воображаемое условие о прошлом выражает had left.'],
     ['If she had saved the file before the crash, she ___ her work. Работа пропала при вчерашнем сбое.', ["wouldn't have lost", "won't lose", "doesn't lose"], 0, 'Воображаемый результат относится к завершённому событию в прошлом. Нужна форма would not have lost.'],
     ['If I had learned Italian as a child, I could understand this interview now. Когда проявился бы результат?', ['Только в детстве, за годы учёбы.', 'Сейчас, во время интервью.', 'Только после окончания интервью.'], 1, 'Had learned относит условие к детству, а could understand и now показывают, что речь о возможности понимать прямо сейчас.'],
-    ["Раскройте оба сокращения в If she’d listened, she’d have noticed.", ['If she would listen, she had noticed.', 'If she had listened, she had have noticed.', 'If she had listened, she would have noticed.'], 2, 'В условии перед listened сокращение означает had. В результате перед have noticed оно означает would.'],
+    ["Раскройте оба сокращения в If she’d listened, she’d have noticed.", ['If she would have listened, she had noticed.', 'If she had listened, she had already noticed.', 'If she had listened, she would have noticed.'], 2, 'В условии перед listened сокращение означает had. В результате перед have noticed оно означает would.'],
   ],
   'contrast': [
     ['___ it was snowing, the audience stayed outside.', ['Although', 'Despite', 'In spite of'], 0, 'После пропуска стоит целое предложение it was snowing. Его может ввести союз although.'],
     ['We heard the solo ___ the noise from the street.', ['although', 'despite', 'even though'], 1, 'The noise from the street — именная группа. После despite она может стоять сразу.'],
-    ['___ feeling nervous, Sal gave a clear answer.', ['Despite of', 'In spite', 'In spite of'], 2, 'Устойчивое выражение in spite of присоединяет feeling nervous. Ещё один возможный вариант этой конструкции — despite feeling nervous.'],
+    ['Сал ответила ясно, хотя нервничала. ___ feeling nervous, Sal gave a clear answer.', ['As opposed to', 'On account of', 'In spite of'], 2, 'Устойчивое выражение in spite of присоединяет feeling nervous. Ещё один возможный вариант этой конструкции — despite feeling nervous.'],
     ['Сохраните смысл «Хотя поезд опоздал, мы успели на концерт».', ['Despite the train delay, we made it to the concert.', 'Because of the train delay, we made it to the concert.', 'We made it to the concert before the train was delayed.'], 0, 'Опоздание поезда могло помешать, но результат оказался благоприятным. Именно эту связь передаёт despite the train delay.'],
   ],
 };

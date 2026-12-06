@@ -92,7 +92,7 @@ cancel the subscription|отменить подписку
 
 // The bracket marks the only word changed in the editing challenge.
 const frames = [
-  ["Can we", "Можем ли мы", "?", "[Cans] we", "У модального can одна форма для всех лиц."],
+  ["Can we", "Можем ли мы", "?", "Can [us]", "После can в вопросе нужно подлежащее we. Форма us обозначает объект действия."],
   ["Could you", "Не могли бы вы", "?", "Could [your]", "После could в вопросе нужно подлежащее you."],
   ["She needs to", "Ей нужно", ".", "She [need] to", "С she в Present Simple употребляем needs."],
   ["They want to", "Они хотят", ".", "They [wants] to", "С they в Present Simple используем want."],
@@ -123,37 +123,36 @@ export function grammarScenes() {
   return result;
 }
 
-const families = {
-  "музыкальные инструменты": "cello flute violin trumpet clarinet trombone banjo oboe",
-  "предметы одежды": "sweater jacket shirt blazer skirt coat scarf cardigan",
-  "месяцы": "January February March April June August October December",
-  "фрукты": "apricot plum peach lemon pear mango banana pineapple",
-  "предметы мебели": "sofa wardrobe bed desk armchair stool sideboard bookcase",
-  "виды транспорта": "tram ferry lorry helicopter scooter train canoe bus",
-  "кухонная утварь": "ladle whisk spatula saucepan colander grater teapot skillet",
-  "птицы": "sparrow robin stork heron penguin swan pigeon magpie",
-  "профессии": "plumber dentist baker pilot carpenter tailor architect mechanic",
-  "виды спорта": "tennis rugby cycling rowing volleyball fencing boxing hockey",
-  "геометрические фигуры": "triangle square circle rectangle pentagon hexagon oval octagon",
-  "деревья": "birch oak pine maple willow elm spruce ash",
-  "металлы": "copper iron silver gold nickel zinc platinum aluminium",
-  "части тела": "ankle wrist elbow shoulder knee thumb cheek chin",
-  "языки": "Spanish Arabic Swedish French Portuguese Polish Italian Greek",
-  "цвета": "purple orange blue beige turquoise pink yellow maroon",
-};
+// Within each contrast all options have the same grammatical role and register.
+const contrasts = [
+  ["струнные инструменты", "cello violin viola guitar banjo harp lute mandolin", "духовые инструменты", "flute trumpet clarinet trombone oboe horn bassoon cornet"],
+  ["птицы", "sparrow robin stork heron penguin swan pigeon magpie", "млекопитающие", "badger fox rabbit otter beaver wolf leopard donkey"],
+  ["дни недели", "Monday Tuesday Wednesday Thursday Friday Saturday Sunday", "месяцы", "January February March April June August October December"],
+  ["кухонная утварь", "ladle whisk spatula saucepan colander grater teapot skillet", "ручные столярные инструменты", "hammer chisel mallet plane saw rasp file gimlet"],
+  ["деревья", "birch oak pine maple willow elm spruce ash", "цветковые травянистые растения", "tulip daisy poppy lily orchid iris daffodil violet"],
+  ["фрукты", "apricot plum peach lemon pear mango banana pineapple", "корнеплоды", "carrot radish turnip beet parsnip swede celeriac beetroot"],
+  ["металлы", "copper iron silver gold nickel zinc platinum aluminium", "ткани", "linen satin denim velvet tweed muslin chiffon corduroy"],
+  ["предметы мебели", "sofa wardrobe bed desk armchair stool sideboard bookcase", "бытовая техника", "toaster blender dishwasher oven fridge dryer freezer microwave"],
+  ["движение пешком", "stroll stride trudge march wander tiptoe limp hike", "действия голосом", "mutter shout whisper yell hum sing chant murmur"],
+];
 export function oddQuestions() {
-  const groups = Object.entries(families).map(([label, words]) => [label, words.split(" ")]);
   const rounds = [];
-  for (const [label, members] of groups) {
-    for (const [other, outsiders] of groups) {
-      if (label === other) continue;
-      outsiders.forEach((word, i) => {
-        const sample = [0, 3, 5].map(offset => members[(i + offset) % members.length]);
-        // 'orange' is also a fruit; 'silver' and 'gold' can also name colours.
-        if (label === "фрукты" && word === "orange" || label === "цвета" && ["silver","gold","peach","lemon","plum","copper"].includes(word)) return;
-        rounds.push(["Какие три слова входят в группу «" + label + "»? Выберите лишнее.",
-          [word, ...sample], sample.join(", ") + " входят в группу «" + label + "». Слово " + word + " здесь относится к группе «" + other + "»."]);
-      });
+  for (const [labelA, listA, labelB, listB] of contrasts) {
+    for (const [label, list, other, outside] of [[labelA, listA, labelB, listB], [labelB, listB, labelA, listA]]) {
+      const members = list.split(" ");
+      for (const word of outside.split(" ")) {
+        for (let i = 0; i < members.length - 2; i++) {
+          for (let j = i + 1; j < members.length - 1; j++) {
+            for (let k = j + 1; k < members.length; k++) {
+              const sample = [members[i], members[j], members[k]];
+              const lengths = [word, ...sample].map(w => w.length);
+              if (Math.max(...lengths) - Math.min(...lengths) > 4) continue;
+              rounds.push(["Какие три слова входят в группу «" + label + "»? Выберите лишнее.",
+                [word, ...sample], sample.join(", ") + " входят в группу «" + label + "». Слово " + word + " относится к группе «" + other + "»."]);
+            }
+          }
+        }
+      }
     }
   }
   return rounds;

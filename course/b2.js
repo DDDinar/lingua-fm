@@ -7,7 +7,7 @@ export default [
     ['had been + -ing','Дать предысторию процесса','Покажите, сколько длилось действие до прошлого момента или чем объяснялось состояние человека тогда.','He was tired because he had been cycling.','Он устал, потому что перед этим ехал на велосипеде.'],
   ],[
     ['By the time I called, Nina ___ already left.','had','has','was','Звонок служит прошлой точкой отсчёта, а уход случился раньше.'],
-    ['Кто пришёл первым? When I got home, my sister had arrived.','Сестра','Рассказчик','Оба одновременно','Had arrived помещает её прибытие до моего возвращения.'],
+    ['Кто пришёл первым? When I got home, my sister had arrived.','Сестра уже была дома.','Рассказчик уже был дома.','Оба пришли домой одновременно.','Had arrived помещает её прибытие до моего возвращения.'],
     ['He had ___ the address before the battery died.','written down','wrote down','writing down','После had нужна третья форма written.'],
     ['The floor was wet because we ___ been mopping it.','had','are','did','Процесс объясняет состояние пола в прошлом. Had been mopping показывает предысторию.'],
   ]),
@@ -16,10 +16,10 @@ export default [
     ['friends who …','Отобрать часть группы','Без запятых придаточное определяет, о каких именно людях идёт речь. Прочитайте вслух с паузой и без неё, наблюдая за изменением смысла.','My friends who drive stayed late.','Те из моих друзей, кто водит машину, остались допоздна.'],
     [', which …','Прокомментировать всю ситуацию','После запятой which может относиться к событию целиком. В таком случае по-русски часто подходит перевод «что».','The doors opened early, which surprised us.','Двери открылись рано, что нас удивило.'],
   ],[
-    ['My grandfather, ___ lives in Bath, turns ninety today.','who','that','без слова','В добавочном придаточном о человеке после запятой используется who.'],
+    ['My grandfather, ___ in Bath, turns ninety today.','who lives','that lives','lives','В добавочном придаточном о человеке после запятой используется who.'],
     ['The alarm failed, ___ nobody expected.','which','that','what','Which после запятой отсылает ко всему предыдущему сообщению.'],
     ['Как сказать, что только те соседи, у которых есть собаки, получили письмо?', 'The neighbours who have dogs received a letter.','The neighbours, who have dogs, received a letter.','All the neighbours received a letter about dogs.','Без запятых who have dogs ограничивает группу получателей.'],
-    ['The studio, ___ we rent each spring, is closing.','which','that','без слова','В добавочной конструкции относительное слово сохраняется даже в роли дополнения.'],
+    ['The studio, ___ each spring, is closing.','which we rent','that we rent','we rent','В добавочной конструкции относительное слово сохраняется даже в роли дополнения.'],
   ]),
   unit(level,'future-perfect','К пятнице и в пятницу','Разведите результат к сроку и процесс в определённый момент будущего.','unit 24',[
     ['will be + -ing','Действие в будущий момент','Мысленно переместитесь в указанное время. Future Continuous показывает сцену, которая тогда будет в процессе.','At noon tomorrow we’ll be interviewing guests.','Завтра в полдень мы будем брать интервью у гостей.'],
@@ -39,7 +39,7 @@ export default [
     ['I can’t read music. I wish I ___ read it.','could','can','have','Could после wish относится к отсутствующей сейчас способности.'],
     ['I missed the match yesterday. I wish I ___ bought a ticket.','had','have','will','Сожаление направлено на прошлое решение, поэтому had bought.'],
     ['Кто-то снова хлопает дверью. Как выразить раздражение и желание перемены?', 'I wish he would close it quietly.','I wish he had closed it quietly last year.','I hope he closed it yesterday.','Would говорит о желаемом изменении поведения другого человека.'],
-    ['I wish I hadn’t sent that email. Что произошло?', 'Письмо отправили, и говорящий об этом жалеет.','Письмо осталось в черновиках.','Письмо обязательно отправят завтра.','Wish с отрицательным Past Perfect описывает воображаемую альтернативу реальному действию.'],
+    ['I wish I hadn’t sent that email. Что произошло?', 'Письмо отправили, и говорящий об этом жалеет.','Письмо забыли отправить, и говорящий об этом жалеет.','Письмо хотят отправить, но говорящий пока сомневается.','Wish с отрицательным Past Perfect описывает воображаемую альтернативу реальному действию.'],
   ]),
   unit(level,'past-deductions','Догадки о прошлом','Обозначьте силу вывода и отличите догадку от упрёка.','units 27–30, 33',[
     ['must have + V3','Сильная уверенность по уликам','Говорящий делает вывод о прошлом по тому, что знает сейчас. Must have в этом значении передаёт высокую уверенность.','The hall is empty. The guests must have left.','Зал пуст. Гости, должно быть, ушли.'],
@@ -47,7 +47,7 @@ export default [
     ['should have + V3','Оценить поступок задним числом','В контексте упрёка should have описывает разумное действие, которое человек упустил. Для ожидания эта конструкция также возможна, поэтому учитывайте контекст.','You knew the code had changed. You should have told me.','Ты знал, что код изменился. Тебе следовало мне сказать.'],
   ],[
     ['He was with me in Rome all day. He ___ have attended the class in Lima in person that day.','can’t','must','ought to','Данные о нахождении человека исключают личное присутствие в другом городе.'],
-    ['We’re uncertain. The parcel ___ have gone to the old address.','might','must certainly','cannot possibly','Говорящий допускает версию, сохраняя неопределённость.'],
+    ['We’re uncertain. The parcel ___ have gone to the old address.','might','must','can’t','Говорящий допускает версию, сохраняя неопределённость.'],
     ['Вы критикуете друга за то, что он не позвонил.','You should have called.','You can’t have called.','You might be calling.','В контексте упрёка should have called указывает на упущенное действие.'],
     ['The guest must have ___ the wrong turn.','taken','took','taking','После modal + have требуется причастие taken.'],
   ]),
@@ -77,8 +77,8 @@ export default [
     ['tomorrow → the next day','Сменить временную точку отсчёта','Изменяйте указатели времени по реальной ситуации. Если пересказываете месяц спустя, исходное tomorrow обычно уже не является завтрашним днём.','On Monday she said she would call the next day.','В понедельник она сказала, что позвонит на следующий день.'],
   ],[
     ['He ___ me that the café was closed.','told','said','spoke','Tell допускает прямое дополнение me перед that-придаточным.'],
-    ['She said ___ me, “Wait here.”','to','без предлога','from','При названном адресате say требует to.'],
-    ['В понедельник Джо сказал “I’ll leave tomorrow”. К какому дню относилось tomorrow?', 'Ко вторнику','К воскресенью','К дню после пересказа независимо от даты','Указатель tomorrow отсчитывается от момента исходной реплики.'],
-    ['Выбери пересказ со сдвигом времени. “We will return,” they said.','They said they would return.','They told they had return.','They said us would return.','Will при сдвиге превращается в would, we — в they.'],
+    ['She said ___, “Wait here.” Она обратилась ко мне.','to me','from me','me','При названном адресате say требует to.'],
+    ['В понедельник Джо сказал “I’ll leave tomorrow”. К какому дню относилось tomorrow?', 'Ко вторнику','К понедельнику','К воскресенью','Указатель tomorrow отсчитывается от момента исходной реплики.'],
+    ['Выбери пересказ со сдвигом времени. “We will return,” they said.','They said they would return.','They said they had returned.','They said we would return.','Will при сдвиге превращается в would, we — в they.'],
   ]),
 ];

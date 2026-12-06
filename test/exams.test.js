@@ -19,6 +19,9 @@ test("Exam practice offers reading, writing and speaking with text prompts", () 
         for (const q of group.qs || []) {
           assert.ok(q.why && q.keys.length);
           assert.equal(gradeExamAnswer(q, q.keys[0]), q.marks);
+          if (q.options) {
+            assert.deepEqual(q.options.filter(option => gradeExamAnswer(q, option) > 0), q.keys);
+          }
           assert.equal(gradeExamAnswer(q, ""), 0);
         }
   assert.equal(first.sections.find((s) => s.id === "reading").groups.length, 7);

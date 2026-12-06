@@ -48,7 +48,7 @@ export default [
   ],[
     ['___ keys right here in my hand are yours.','These','That','This','Keys во множественном числе, а in my hand указывает на близость.'],
     ['___ tower over there is old.','That','Those','These','Tower в единственном числе, over there указывает вдаль.'],
-    ['Вы представляете Майю рядом с собой.','This is Maya.','These is Maya.','Those are Maya.','При знакомстве естественна формула This is плюс имя.'],
+    ['Вы представляете Майю рядом с собой.','This is Maya.','That was Maya.','Those are Maya’s.','При знакомстве естественна формула This is плюс имя.'],
     ['Those bags ___ heavy.','are','is','am','Those bags — группа во множественном числе.'],
   ]),
   unit(level,'there-is','Что есть в комнате','Опишите новое место и спросите, есть ли поблизости нужный предмет.','unit 37',[
@@ -59,7 +59,7 @@ export default [
     ['There ___ a spare ticket on the table.','is','are','am','A spare ticket обозначает один предмет.'],
     ['___ there any empty seats?','Are','Is','Do','Empty seats во множественном числе. В вопросе are стоит перед there.'],
     ['There is a kettle on the shelf. ___ is blue.','It','There','They','Kettle уже назван. Для его описания используйте it.'],
-    ['На столе три письма. Выберите стандартную письменную форму.','There are three letters on the table.','There is three letters on the table.','It are three letters on the table.','Три отдельных предмета требуют there are.'],
+    ['Опишите, что на столе сейчас лежат три письма.','There are three letters on the table.','There is one letter on the table.','There were three letters on the table.','Три отдельных предмета требуют there are.'],
   ]),
   unit(level,'imperatives','Инструкции и приглашения','Дайте короткую инструкцию и предложите совместное действие.','Imperatives',[
     ['глагол без to','Попросить о действии','Начальную форму можно поставить в начало инструкции. Адресат понятен из ситуации. Please помогает сделать просьбу мягче.','Please close the gate.','Пожалуйста, закройте калитку.'],
@@ -68,7 +68,7 @@ export default [
   ],[
     ['___ the blue button, please.','Press','Presses','Pressing','Инструкция начинается с начальной формы press.'],
     ['Don’t ___ the wet paint.','touch','to touch','touching','После don’t берите начальную форму.'],
-    ['Вы хотите тоже участвовать. Как предложить обсудить план вместе?','Let’s discuss the plan.','Discusses the plan.','Let’s to discuss the plan.','Let’s плюс начальная форма приглашает собеседника к совместному действию.'],
-    ['Как сказать «Давайте не будем опаздывать»?','Let’s not be late.','Let’s don’t late.','Let’s not late.','Отрицательное совместное предложение строится с let’s not и глаголом be.'],
+    ['Вы хотите тоже участвовать. Как предложить обсудить план вместе?','Let’s discuss the plan.','Please discuss the plan.','Let them discuss the plan.','Let’s плюс начальная форма приглашает собеседника к совместному действию.'],
+    ['Договоритесь прийти на встречу вовремя. Как попросить «Давайте не будем опаздывать»?','Let’s not be late.','Let’s not leave late.','Let’s not start late.','Отрицательное совместное предложение строится с let’s not и глаголом be.'],
   ]),
 ];

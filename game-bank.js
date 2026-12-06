@@ -1,15 +1,10 @@
 import { cards } from "./library.js";
 import { lessons } from "./curriculum.js";
+import { dialogueAlternatives } from "./data/dialogue-alternatives.js";
 import { dialogueCues } from "./data/game-dialogues.js";
 import { stressPatterns } from "./data/game-stress.js";
 import { grammarScenes, oddQuestions, nounContexts, storyRounds } from "./data/game-scenes.js";
 import { drawIndices } from "./game-rotation.js";
-
-const pairSets = [
-  [['take a break', 'сделать перерыв'], ['keep in touch', 'поддерживать связь'], ['make a choice', 'сделать выбор'], ['miss a train', 'опоздать на поезд']],
-  [['borrow a book', 'взять книгу на время'], ['lend a hand', 'протянуть руку помощи'], ['pay attention', 'обратить внимание'], ['catch a cold', 'простудиться']],
-  [['change trains', 'пересесть на другой поезд'], ['pack a bag', 'собрать сумку'], ['book a seat', 'забронировать место'], ['show a ticket', 'показать билет']]
-];
 
 const sentences = [
   ['Где ты оставил ключи?', 'Where did you leave your keys?', 'В вопросе с did подлежащее стоит перед смысловым глаголом в начальной форме.'],
@@ -38,14 +33,6 @@ const letterWords = [
   ['bridge', 'По нему переходят реку.', 'мост', 'Сочетание dge в конце bridge обозначает звук /dʒ/.']
 ];
 
-const oddSets = [
-  ['Транспорт. Какое слово обозначает место?', ['platform', 'tram', 'ferry', 'coach'], 'Platform — платформа. Остальные три слова обозначают транспорт.'],
-  ['Кухня. Какое слово обозначает действие?', ['boil', 'kettle', 'pan', 'ladle'], 'Boil — кипятить. Kettle, pan и ladle называют кухонные предметы.'],
-  ['Календарь. Какое слово обозначает сезон?', ['winter', 'Tuesday', 'Friday', 'Monday'], 'Winter — зима. Остальные три слова называют дни недели.'],
-  ['В магазине. Что нельзя надеть?', ['receipt', 'scarf', 'glove', 'coat'], 'Receipt — чек. Остальные предметы можно носить.'],
-  ['Описание человека. Какое слово говорит о внешности?', ['tall', 'patient', 'polite', 'honest'], 'Tall означает «высокий». Остальные слова описывают качества человека.']
-];
-
 const edits = [
   ['She go to work by train.', 1, 'She goes to work by train.', 'В Present Simple при she глаголу нужен суффикс -s или -es.'],
   ['I have two childs.', 3, 'I have two children.', 'У child особая форма множественного числа — children.'],
@@ -67,11 +54,11 @@ const nouns = [
 ];
 
 const dialogues = [
-  ['В кафе', 'Вы хотите заказать воду без газа.', 'Would you like still or sparkling water?', ['Still, please.', 'The bill, please.', 'Keep the change.'], 'Still water — вода без газа, sparkling water — газированная.'],
-  ['На вокзале', 'Вы вернётесь на этом же поезде завтра и хотите билет туда и обратно.', 'Single or return?', ['A return, please.', 'Single, please.', 'Just the platform number.'], 'В британском английском a return ticket означает билет туда и обратно.'],
-  ['В магазине', 'Рубашка велика. Попросите размер поменьше.', 'How does the shirt fit?', ['Do you have a smaller size?', 'Can I pay by card?', 'I will take two of these.'], 'Для сравнения размеров добавьте -er к small.'],
-  ['В гостинице', 'У вас уже есть бронь на имя Ли.', 'Good evening. How can I help?', ['I have a reservation under Lee.', 'I would like to cancel my flight.', 'Can I book a table for two?'], 'A reservation under Lee — бронь, оформленная на имя Ли.'],
-  ['На улице', 'Вы не расслышали последние слова. Попросите повторить.', 'Turn left after the second crossing.', ['Could you say that again?', 'Could you lend me one?', 'Could I have the bill?'], 'Could you say that again? — вежливая просьба повторить.']
+  ['В кафе', 'Вы хотите заказать воду без газа.', 'Would you like still or sparkling water?', ['Still, please.', 'Sparkling, please.', 'Either, please.'], 'Still water — вода без газа, sparkling water — газированная.'],
+  ['На вокзале', 'Вы вернётесь на этом же поезде завтра и хотите билет туда и обратно.', 'Single or return?', ['A return, please.', 'A single, please.', 'Two singles, please.'], 'В британском английском a return ticket означает билет туда и обратно.'],
+  ['В магазине', 'Рубашка велика. Попросите размер поменьше.', 'How does the shirt fit?', ['Do you have a smaller size?', 'Do you have a larger size?', 'Do you have a longer cut?'], 'Для сравнения размеров добавьте -er к small.'],
+  ['В гостинице', 'У вас уже есть бронь на имя Ли.', 'Good evening. How can I help?', ['I have a reservation under Lee.', 'I have a reservation under Green.', 'I need a reservation for Lee.'], 'A reservation under Lee — бронь, оформленная на имя Ли.'],
+  ['На улице', 'Вы не расслышали последние слова. Попросите повторить.', 'Turn left after the second crossing.', ['Could you say that again?', 'Could you spell that name?', 'Could you show the turning?'], 'Could you say that again? — вежливая просьба повторить.']
 ];
 
 const stresses = [
@@ -118,35 +105,41 @@ function sentencePool() {
     c.en.split(" ").length <= 14 && c.en.split(" ").every(w => /[a-z]/i.test(w))), c => c.en);
   return lines;
 }
-function pairVocabulary() {
-  const pairs = [...pairSets.flat(), ...cards.filter(c => !c.id.startsWith("wd-") && c.en.length <= 46)
-    .map(c => [c.en, c.ru]), ...words().map(c => [c.en, c.ru])];
-  // Two buttons with the same Russian gloss would both be valid matches.
-  const meanings = new Set();
-  return unique(pairs, pair => pair[0]).filter(([, ru]) => {
-    const parts = ru.toLowerCase().normalize("NFD").replace(/\u0301/g, "").split(/[,;]/).map(x => x.trim());
-    if (parts.some(x => meanings.has(x))) return false;
-    parts.forEach(x => meanings.add(x));
-    return true;
-  });
+// The four translations on a board must all look like possible matches.
+let boards;
+function pairBoards() {
+  if (boards) return boards;
+  const groups = new Map(), english = new Set(), russian = new Set();
+  for (const card of [...words(), ...cards.filter(c => c.id.startsWith("phrase-"))]) {
+    const isPhrase = card.id.startsWith("phrase-");
+    const meanings = isPhrase ? [card.ru] : card.ru.split(/[,;]/).map(part => part.trim());
+    const ru = meanings[0];
+    const enKey = keyOf(card.en);
+    const ruKeys = meanings.map(part => keyOf(part).replace(/ё/g, "е").replace(/\u0301/g, ""));
+    if (english.has(enKey) || ruKeys.some(key => russian.has(key))) continue;
+    english.add(enKey);
+    for (const key of ruKeys) russian.add(key);
+    const group = isPhrase ? card.theme + (card.en.endsWith("?") ? "?" : ".") : card.theme;
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push([card.en, ru]);
+  }
+  boards = [];
+  for (const group of groups.values()) {
+    // Neighbouring Russian lengths prevent matching a lone long gloss by sight.
+    group.sort((a, b) => a[1].length - b[1].length || a[0].length - b[0].length);
+    for (let start = 0; start < group.length; start += 24) {
+      const band = group.slice(start, start + 24).sort((a, b) => a[0].length - b[0].length);
+      for (let i = 0; i + 4 <= band.length; i += 4) boards.push(band.slice(i, i + 4));
+    }
+  }
+  return boards;
 }
 function dialogueRounds() {
-  const phrases = cards.filter(c => c.id.startsWith("phrase-"));
-  const groups = new Map();
-  for (const card of phrases) {
-    if (!groups.has(card.theme)) groups.set(card.theme, []);
-    groups.get(card.theme).push(card);
-  }
-  const result = [...dialogues];
-  for (const [theme, items] of groups) {
-    items.forEach((card, i) => {
-      const distractors = [17, 43].map(offset => items[(i + offset) % items.length].en);
-      const cue = dialogueCues.get(card.en);
-      result.push([theme, cue ? "Передайте собеседнику мысль «" + card.ru + "»" : "Выберите английскую реплику, которая передаёт эту мысль.", cue || card.ru,
-        [card.en, ...distractors], card.en + " — " + card.ru, cue ? "en" : "ru"]);
-    });
-  }
-  return result;
+  return [...dialogues, ...cards.filter(c => c.id.startsWith("phrase-")).map(card => {
+    const cue = dialogueCues.get(card.en);
+    return [card.theme, cue ? "Передайте собеседнику мысль «" + card.ru + "»" : "Выберите английскую реплику, которая передаёт эту мысль.",
+      cue || card.ru, [card.en, ...dialogueAlternatives.get(card.en)], card.en + " — " + card.ru, cue ? "en" : "ru"];
+  })];
 }
 function stressRounds() {
   const dictionary = new Map(words().map(c => [c.en, c.ru]));
@@ -161,12 +154,12 @@ function stressRounds() {
   return unique(rounds, r => r[0]);
 }
 const banks = {
-  pairs: pairVocabulary,
+  pairs: () => pairBoards().flat(),
   builder: () => unique([...sentences, ...sentencePool().map(c => [c.ru, c.en, c.rule || c.ru])], r => r[1]),
   dictation: () => unique([...messages, ...sentencePool().map(c => [c.en, c.ru, c.rule || c.ru])], r => r[0]),
   letters: () => unique([...letterWords, ...words().filter(c => c.en.length >= 4).map(c =>
     [c.en, c.ru, c.ru, c.gloss])], r => r[0]),
-  odd: () => [...oddSets, ...oddQuestions()],
+  odd: oddQuestions,
   editor: () => [...edits, ...grammar().map(c => [c.edit, c.index, c.en, c.rule])],
   sort: () => [...nouns, ...nounContexts()],
   dialogue: dialogueRounds,
@@ -179,9 +172,10 @@ export function gameBank(id) {
   return cached.get(id);
 }
 export function roundsFor(id) {
+  if (id === "pairs") {
+    const pool = pairBoards();
+    return drawIndices("pair-boards", pool.length, 4).map(i => pool[i]);
+  }
   const bank = gameBank(id);
-  const count = id === "pairs" ? 16 : id === "sort" ? 8 : 4;
-  const items = drawIndices(id, bank.length, count).map(i => bank[i]);
-  if (id !== "pairs") return items;
-  return [0, 4, 8, 12].map(i => items.slice(i, i + 4));
+  return drawIndices(id, bank.length, id === "sort" ? 8 : 4).map(i => bank[i]);
 }

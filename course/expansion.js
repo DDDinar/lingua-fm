@@ -19,7 +19,7 @@ export default [
       ['enough + существительное', 'Проверить запас', 'С существительным enough ставится перед названием того, что вы считаете или измеряете. Отрицание показывает, что количества не хватает.', 'We haven’t got enough paint for a second coat.', 'У нас не хватит краски на второй слой.'],
     ], [
       ['The box won’t fit in the cupboard. It is ___ wide to go inside.', 'too', 'very', 'enough', 'Too wide to go inside выражает превышение предельно допустимой ширины.'],
-      ['Рюкзак выдержит все книги. This backpack is ___.', 'strong enough', 'enough strong', 'too strong to carry them', 'Strong enough указывает, что нужная прочность достигнута. Enough следует за прилагательным.'],
+      ['Рюкзак выдержит все книги. This backpack is ___.', 'strong enough', 'almost strong enough', 'much too weak', 'Strong enough указывает, что нужная прочность достигнута. Enough следует за прилагательным.'],
       ['У нас ровно шесть билетов на шестерых. We have ___.', 'enough tickets for everyone', 'too many tickets for everyone', 'too few tickets for everyone', 'Число билетов совпадает с числом людей. Enough выражает достаточное количество.'],
       ['We can’t finish today. There is ___ time left.', 'too little', 'too few', 'too many', 'Time в значении запаса времени сочетается с little. Too little указывает на нехватку.'],
     ]),
@@ -29,8 +29,8 @@ export default [
       ['until + Present Simple', 'Обозначить конец ожидания', 'Until задаёт границу действия. Если поезд ещё не пришёл, форма arrives всё равно уместна после until.', 'We’ll wait here until the rain stops.', 'Мы подождём здесь, пока дождь не прекратится.'],
       ['I wonder when … will …', 'Спросить о неизвестном времени', 'В косвенном вопросе when означает «в какой момент». Здесь можно выбрать will, если нужно предсказать будущее событие. Внутри вопроса сохраняется прямой порядок слов.', 'I wonder when the next update will appear.', 'Интересно, когда появится следующее обновление.'],
     ], [
-      ['I’ll call as soon as the clinic ___ tomorrow.', 'opens', 'will open', 'would open', 'As soon as вводит событие, к которому привязан звонок. Для будущего открытия здесь подходит opens.'],
-      ['Don’t press the button until the light ___ green.', 'turns', 'will turn', 'would turn', 'Until задаёт границу ожидания. Present Simple описывает будущую смену цвета в придаточном времени.'],
+      ['I’ll call as soon as the clinic ___ tomorrow.', 'opens', 'opened', 'will open', 'As soon as вводит событие, к которому привязан звонок. Для будущего открытия здесь подходит opens.'],
+      ['Don’t press the button until the light ___ green.', 'turns', 'turned', 'will turn', 'Until задаёт границу ожидания. Present Simple описывает будущую смену цвета в придаточном времени.'],
       ['Вы обещаете сообщить новость в момент прибытия Норы. Выберите обещание.', 'I’ll tell you when Nora arrives.', 'I’ll ask you when Nora will arrive.', 'I wonder when Nora will arrive.', 'В первом предложении прибытие задаёт время сообщения. В остальных речь идёт о выяснении времени прибытия.'],
       ['Вы спрашиваете о предполагаемом времени доставки. Do you know when ___?', 'the parcel will arrive', 'will the parcel arrive', 'does the parcel arrive tomorrow', 'Внутри косвенного вопроса подлежащее the parcel стоит перед will.'],
     ]),
@@ -42,8 +42,8 @@ export default [
     ], [
       ['Как подчеркнуть, что после двух неудач вчерашняя попытка всё-таки удалась?', 'On my third attempt I managed to open the safe.', 'Before my third attempt I hoped to open the safe.', 'On my third attempt I was allowed to open the safe.', 'Managed to сообщает об успехе. Разрешение или надежда оставляют результат открытым.'],
       ['Nora could skate when she was six. Какой вывод следует именно из этой фразы?', 'В шесть лет Нора умела кататься.', 'В шестой день рождения Нора выиграла заезд.', 'В шесть лет Норе впервые разрешили выйти на этот каток.', 'Возраст и could skate описывают навык. Для конкретного старта или решения о допуске нужны дополнительные сведения.'],
-      ['Мы пытались вызвать спасателей, но соединения не было. Выберите отчёт об этой попытке.', 'We couldn’t get through.', 'We didn’t have to get through.', 'We weren’t supposed to get through.', 'Couldn’t сообщает, что связаться не удалось. Остальные варианты описывают необходимость или ожидания.'],
-      ['Когда погас свет, я всё ещё слышал пианино. Выберите описание непосредственного восприятия.', 'I could still hear the piano.', 'I still intended to listen to the piano.', 'I was still allowed to play the piano.', 'Could hear передаёт реальное слышимое в тот момент. Намерение слушать и разрешение играть выражают другие события.'],
+      ['Мы пытались вызвать спасателей, но соединения не было. Выберите отчёт об этой попытке.', 'We couldn’t get through.', 'We needn’t get through.', 'We shouldn’t get through.', 'Couldn’t сообщает, что связаться не удалось. Остальные варианты описывают необходимость или ожидания.'],
+      ['Когда погас свет, я всё ещё слышал пианино. Выберите описание непосредственного восприятия.', 'I could still hear the piano.', 'I could still play the piano.', 'I could still see the piano.', 'Could hear передаёт реальное слышимое в тот момент. Намерение слушать и разрешение играть выражают другие события.'],
     ]),
   unit('C1', 'nominalisation', 'Как связать абзацы через существительное',
     'Сверните событие в именную группу, сохранив участников и характер связи.', null, [
@@ -62,9 +62,9 @@ export default [
       ['stop + -ing', 'Проверить встроенное допущение', 'Вопрос о прекращении привычки обычно подаёт её существование в прошлом как данность. Если собеседник отвергает эту посылку, простой ответ yes или no может исказить его позицию.', 'When did the team stop publishing the minutes?', 'Когда команда перестала публиковать протоколы?'],
       ['whether …; if so, …', 'Сформулировать вопрос без навязанной посылки', 'В интервью с неизвестными исходными фактами сначала выясните, имело ли место событие. Последующий условный вопрос оставляет место и для отрицательного ответа.', 'Did you publish the figures? If so, when?', 'Вы публиковали данные? Если да, то когда?'],
     ], [
-      ['Did the ferry break down again on Friday? Что говорящий обычно принимает за данность?', 'До пятницы уже был случай поломки этого парома.', 'Поломка в пятницу точно произошла.', 'Пятничная поломка длилась дольше прежней.', 'Again отсылает к прежней поломке. Именно факт новой поломки остаётся предметом вопроса.'],
-      ['Вы не знаете, взимал ли клуб комиссию когда-либо. Как начать нейтральное интервью?', 'Has the club ever charged a fee for this? If so, when?', 'When did the club stop charging a fee for this?', 'Why is the club still charging a fee for this?', 'Первый вопрос допускает ответ «никогда». Stop и still в остальных вопросах заранее предполагают прежнюю комиссию.'],
+      ['Did the ferry break down again on Friday? Что говорящий обычно принимает за данность?', 'До пятницы этот паром уже ломался.', 'Именно в пятницу этот паром точно сломался.', 'До пятницы этот паром уже дважды ломался.', 'Again отсылает к прежней поломке. Именно факт новой поломки остаётся предметом вопроса.'],
+      ['Вы не знаете, взимал ли клуб комиссию когда-либо. Как начать нейтральное интервью?', 'Has the club ever charged a fee for this?', 'When did the club stop charging a fee for this?', 'Why is the club still charging a fee for this?', 'Первый вопрос допускает ответ «никогда». Stop и still в остальных вопросах заранее предполагают прежнюю комиссию.'],
       ['The mayor did not regret closing the pool. Что эта фраза обычно подаёт как состоявшееся событие?', 'Мэр закрыл бассейн.', 'Мэр выразил сожаление.', 'Мэр собирался вновь открыть бассейн.', 'Отрицание относится к сожалению. Оборот closing the pool сохраняет закрытие как фон для оценки.'],
-      ['Редактор спрашивает Why did you publish the same report again? Отчёт вышел только один раз. Как ответить точнее всего?', 'The question assumes a second publication. We issued the report only once.', 'We published it again for a different reason.', 'We can explain why we published it a second time.', 'Первая реплика оспаривает исходную посылку. Остальные оставляют в силе представление о повторной публикации.'],
+      ['Редактор спрашивает Why did you publish the same report again? Отчёт вышел только один раз. Как ответить точнее всего?', 'We issued the report once. There was no second publication.', 'We issued the report twice. The second version corrected an error.', 'We issued it again. The second publication reached more readers.', 'Первая реплика оспаривает исходную посылку. Остальные оставляют в силе представление о повторной публикации.'],
     ]),
 ];

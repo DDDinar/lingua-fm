@@ -18,6 +18,10 @@ test("Every lesson has bilingual examples and four distinct, keyed exercises", (
     assert.equal(bank.length, 4);
     for (const q of bank) {
       assert.ok(q.options[q.answer] && q.explanation);
+      const lengths = q.options.map(option => option.split(/\s+/).length);
+      const others = lengths.filter((_, i) => i !== q.answer);
+      assert.ok(lengths[q.answer] >= Math.min(...others) - 1 &&
+        lengths[q.answer] <= Math.max(...others) + 1, q.id + " singles out the key by length");
       assert.equal(new Set(q.options).size, q.options.length);
     }
   }

@@ -47,3 +47,31 @@ test("A game deals every item before reuse, including after reload and across a 
     }
   }
 });
+
+test("Every dialogue has two similarly sized replies with matching sentence punctuation", () => {
+  for (const [, , , options] of gameBank("dialogue")) {
+    const counts = options.map(text => text.split(/\s+/).length);
+    assert.ok(Math.max(...counts) - Math.min(...counts) <= 3, options.join(" / "));
+    assert.ok(options.every(text => text.at(-1) === options[0].at(-1)), options.join(" / "));
+  }
+});
+
+test("Matching boards use a common part of speech or conversation situation", async () => {
+  const { cards } = await import("../library.js");
+  const groups = new Map(cards.filter(c => c.id.startsWith("wd-") || c.id.startsWith("phrase-"))
+    .map(c => [c.en, c.id.startsWith("phrase-") ? c.theme + c.en.endsWith("?") : c.theme]));
+  const pool = gameBank("pairs");
+  assert.equal(pool.length % 4, 0);
+  for (let i = 0; i < pool.length; i += 4) {
+    const board = pool.slice(i, i + 4);
+    assert.equal(new Set(board.map(([en]) => groups.get(en))).size, 1, JSON.stringify(board));
+  }
+});
+
+test("Category questions keep spelling length and capitalisation comparable", () => {
+  for (const [, options] of gameBank("odd")) {
+    const lengths = options.map(word => word.length);
+    assert.ok(Math.max(...lengths) - Math.min(...lengths) <= 4);
+    assert.equal(new Set(options.map(word => /^[A-Z]/.test(word))).size, 1);
+  }
+});

@@ -9,7 +9,7 @@ export default [
     ['At nine last night I ___ home. Я был в пути в этот момент.','was driving','have driven','drive','Момент находится внутри процесса, поэтому was driving.'],
     ['We were dancing when the music suddenly ___.','stopped','is stopping','stops','Однократная остановка прервала танец в прошлом.'],
     ['They ___ waiting for the bus when I arrived.','were','was','did','Для they форма вспомогательного глагола — were.'],
-    ['Какую сцену описывает «While Bea was drawing, I was reading»?', 'Мы занимались этим одновременно.','Я начал читать только после её рисунка.','Мы ещё не приступили к этим делам.','While связывает перекрывающиеся по времени процессы.'],
+    ['Какую сцену описывает «While Bea was drawing, I was reading»?', 'Оба занятия шли одновременно.','Чтение началось после рисования.','Рисование началось после чтения.','While связывает перекрывающиеся по времени процессы.'],
   ]),
   unit(level,'passive','В центре внимания — результат','Опишите, как делают продукт, и укажите автора только там, где он важен.','units 42–44',[
     ['is/are + V3','Описать процесс производства','Начните с предмета, с которым что-то делают. Согласуйте be с этим предметом, затем поставьте причастие прошедшего времени.','These mugs are made by hand.','Эти кружки изготавливают вручную.'],
@@ -27,9 +27,9 @@ export default [
     ['нулевая форма','Опустить дополнение','Если внутри придаточного уже есть подлежащее, относительное слово может обозначать дополнение. Его тогда часто опускают.','The file you sent is empty.','Файл, который ты отправил, пуст.'],
   ],[
     ['The woman ___ repairs our bikes is here.','who','whose','when','Пропуск сам является исполнителем repairs. Для человека подходит who.'],
-    ['The file ___ you attached is empty. Какой вариант возможен?', 'без слова','whose','where','You — подлежащее, file — объект attached. Относительное дополнение можно опустить.'],
+    ['The file ___ is empty. Впишите «который вы прикрепили».', 'you attached','whose you attached','where you attached','You — подлежащее, file — объект attached. Относительное дополнение можно опустить.'],
     ['Выберите фразу о ключе, который открывает сейф.','the key that opens the safe','the key opens the safe that','the key who opens the safe','Для предмета используйте that или which перед opens.'],
-    ['Кто отправил письмо в «The letter Sam sent arrived»?', 'Sam','Получатель письма','Почтальон по имени Letter','Внутри определяющего придаточного Sam является подлежащим sent.'],
+    ['Lee opened the letter Sam sent to Kim. Кто отправил письмо?', 'Sam','Lee','Kim','Внутри the letter Sam sent to Kim подлежащее sent — Sam. Ким получила письмо, а Ли его открыл.'],
   ]),
   unit(level,'used-to','Прежние привычки','Сравните, что вы делали раньше и к чему привыкли сейчас.','units 18, 61',[
     ['used to + глагол','Привычное или длительное в прошлом','Used to позволяет описать повторявшееся действие или состояние, которое теперь изменилось. Форма одинакова с любым подлежащим.','I used to live above a cinema.','Раньше я жил над кинотеатром.'],
@@ -47,7 +47,7 @@ export default [
     ['look after + объект','Неразделяемое сочетание','В значении «присматривать» after должно предшествовать объекту. Такой же порядок сохранится с местоимением.','Can you look after him today?','Можешь сегодня за ним присмотреть?'],
   ],[
     ['The radio is loud. Please ___.','turn it down','turn down it','it turn down','У turn down местоимение it занимает место между глаголом и частицей.'],
-    ['I’ll ___ my neighbour’s cat. Я присмотрю за кошкой.','look after','look it after','after look','В сочетании look after объект следует за after.'],
+    ['I’ll ___ my neighbour’s cat. Я присмотрю за кошкой.','look after','look for','look at','В сочетании look after объект следует за after.'],
     ['Your coats are on the floor. Pick ___.','them up','up them','they up','Pick up разделяется объектным местоимением them.'],
     ['Как сказать «Она присматривает за ними»?', 'She looks after them.','She looks them after.','She after looks them.','Look after остаётся рядом перед объектом them.'],
   ]),
@@ -57,7 +57,7 @@ export default [
     ['have been + -ing','Объяснить видимый след','Недавняя работа может уже закончиться. По краске на руках или мокрой одежде слушатель понимает, чем человек недавно занимался.','My hands are blue because I’ve been painting.','Мои руки синие, потому что я красил.'],
   ],[
     ['She has ___ practising since lunch.','been','being','be','Present Perfect Continuous строится с has been и формой на -ing.'],
-    ['Нужно сообщить точное число завершённых набросков.','I’ve finished six sketches.','I’ve been finishing a sketch.','I’ll finish some sketches later.','Have finished подчёркивает шесть готовых результатов.'],
+    ['Нужно сообщить точное число завершённых набросков.','I’ve finished six sketches.','I’m finishing my sixth sketch.','I’ll finish the sixth sketch.','Have finished подчёркивает шесть готовых результатов.'],
     ['Почему в «Your shoes are muddy. Have you been hiking?» выбрана длительная форма?', 'По следам предполагают недавнее занятие.','Нужно узнать точное число походов.','Поход только планируется.','Грязная обувь служит наблюдаемым следом процесса.'],
     ['We’ve been waiting ___ forty minutes.','for','since','ago','Forty minutes — длительность, поэтому for.'],
   ]),

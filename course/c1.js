@@ -8,7 +8,7 @@ export default [
   ],[
     ['Never before ___ such a quiet crowd.','had we seen','we had seen','had seen we','Начальное never before требует перестановки had и we.'],
     ['Only after the meeting ended ___ the mistake.','did she notice','she did noticed','noticed did she','Инверсия находится в главной части, после did глагол стоит в начальной форме.'],
-    ['Только один свидетель узнал голос. Выберите нейтральное утверждение.','Only one witness recognised the voice.','Only did one witness recognise the voice.','Only one witness did recognised the voice.','Only относится к подлежащему, поэтому инверсия не нужна.'],
+    ['Только один свидетель узнал голос. Выберите нейтральное утверждение.','Only one witness recognised the voice.','One witness recognised only the voice.','One witness only recognised the voice later.','Only относится к подлежащему, поэтому инверсия не нужна.'],
     ['No sooner had we sat down ___ the bell rang.','than','when','as','Парная конструкция для двух последовательных событий — no sooner … than.'],
   ]),
   unit(level,'conditional-inversion','Условие без if','Сделайте условие уместным для официального письма или аналитического ответа.','units 83–85, 99–100',[
@@ -19,7 +19,7 @@ export default [
     ['___ you require assistance, ring extension eight.','Should','Had','Were to','Should you require — формальная версия If you should require.'],
     ['Were the supplier ___ withdraw, we would postpone.','to','had','that','Were + subject + to-infinitive выражает гипотезу.'],
     ['Had Lea ___ the note, she would have called.','seen','saw','see','Had уже является частью Past Perfect, после него нужна третья форма.'],
-    ['Выберите полную отрицательную инверсию If I had not intervened.','Had I not intervened','Had not intervened I','I had intervened not','В инверсии без сокращения not следует за подлежащим.'],
+    ['Выберите полную отрицательную инверсию If I had not intervened.','Had I not intervened','Had I intervened earlier','Should I not intervene','В инверсии без сокращения not следует за подлежащим.'],
   ]),
   unit(level,'clefts','Как выделить главное в ответе','Исправьте неверную догадку, выделив время, человека или нужное действие.','unit 98',[
     ['It was … that …','Выделить одну деталь','Поставьте исправляемую деталь между it was и that. В остальной части сохраните знакомую собеседнику информацию.','It was Tuesday that we booked, not Thursday.','Мы забронировали именно вторник, а не четверг.'],
@@ -29,7 +29,7 @@ export default [
     ['Собеседник ошибся только днём. Как выделить именно пятницу?', 'It was Friday that we chose.','It was we who chose Friday.','What we chose was a venue.','Положение Friday сразу после it was выделяет день.'],
     ['What worries me most ___ the missing signature.','is','does','has','What worries me most работает как единое подлежащее.'],
     ['I did ___ the invitation. Please check your spam folder.','send','sent','sending','После усилительного did нужна начальная форма.'],
-    ['Что подчёркивается в «It was Nina who raised the objection»?', 'Личность высказавшего возражение','Время обсуждения','Причина возражения','Между it was и who стоит Nina.'],
+    ['Что подчёркивается в «It was Nina who raised the objection»?', 'Кто высказал возражение.','Когда прозвучало возражение.','Почему возникло возражение.','Между it was и who стоит Nina.'],
   ]),
   unit(level,'participles','Компактные причастные обороты','Сократите два предложения, явно сохранив исполнителя каждого действия.','units 58–59',[
     ['-ing, + подлежащее','Действия общего исполнителя','Начальный оборот обычно относится к подлежащему главного предложения. Проверьте, может ли именно этот человек или предмет выполнить оба действия.','Crossing the square, I noticed a new mural.','Переходя площадь, я заметил новую роспись.'],
@@ -37,9 +37,9 @@ export default [
     ['having + V3','Завершить первое действие раньше','Perfect participle делает предшествование явным. Этот оборот удобен, когда порядок действий важен для вывода.','Having checked the invoice, Lu authorised payment.','Проверив счёт, Лу одобрила оплату.'],
   ],[
     ['Вы гуляли по музею и увидели портрет. Выберите вариант с верным исполнителем.','Walking through the museum, I saw a portrait.','Walking through the museum, a portrait caught my eye.','Walking through the museum, the portrait was seen.','После начального walking требуется подлежащее, которое действительно шло.'],
-    ['___ from recycled glass, the tiles reflect light.','Made','Making','Having make','Плитки изготовили из стекла, поэтому пассивное причастие Made.'],
+    ['___ from recycled glass, the tiles reflect light.','Made','Making','Having made','Плитки изготовили из стекла, поэтому пассивное причастие Made.'],
     ['Having ___ the terms, they signed the lease.','read','reading','to read','После having используется третья форма. У read она пишется так же, как начальная.'],
-    ['Что произошло раньше в «Having counted the votes, Jo announced the result»?', 'Подсчёт голосов','Объявление результата','Обе фазы начались после объявления','Having counted задаёт завершённый предыдущий этап.'],
+    ['Что произошло раньше в «Having counted the votes, Jo announced the result»?', 'Подсчёт голосов.','Объявление итога.','Оба одновременно.','Having counted задаёт завершённый предыдущий этап.'],
   ]),
   unit(level,'reported-passives','Сообщают, что…','Передайте сообщение СМИ и покажите, когда произошло описываемое действие.','unit 25',[
     ['It is reported that …','Начать с сообщения','Безличная рамка позволяет передать чужие сведения и не называть конкретного репортёра. Точное указание источника можно добавить отдельно.','It is reported that the archive is intact.','Сообщается, что архив цел.'],
@@ -48,8 +48,8 @@ export default [
   ],[
     ['It ___ thought that the letter is genuine.','is','has','does','Безличная рамка требует пассивной формы is thought.'],
     ['The vessel is believed ___ lost power before it hit the rocks.','to have','to be','that it','Потеря мощности произошла раньше, поэтому нужен перфектный инфинитив to have lost.'],
-    ['Аналитики считают, что переговоры идут прямо сейчас.','Talks are thought to be continuing.','Talks are thought to have ended.','Talks thought to continuing.','To be continuing передаёт текущий процесс.'],
-    ['Что утверждает «The diary is said to be genuine»?', 'Кто-то сообщает о подлинности дневника.','Автор фразы лично доказал подлинность.','Дневник сам сообщил о своём происхождении.','Is said to маркирует приписываемое другим утверждение.'],
+    ['Аналитики считают, что переговоры идут прямо сейчас.','Talks are thought to be continuing.','Talks are thought to have ended.','Talks are thought to begin tomorrow.','To be continuing передаёт текущий процесс.'],
+    ['Что утверждает «The diary is said to be genuine»?', 'О подлинности дневника сообщают другие.','Подлинность дневника доказал сам автор фразы.','Автор фразы лично проверил подлинность дневника.','Is said to маркирует приписываемое другим утверждение.'],
   ]),
   unit(level,'mandative','Suggest that she go','Сформулируйте официальную рекомендацию и отделите её от сообщения о факте.','unit 39',[
     ['recommend that + base form','Передать рекомендацию','В формальном стиле после recommend, demand или insist в значении требования встречается сослагательная начальная форма. У третьего лица нет окончания -s.','We recommend that the chair consult residents.','Мы рекомендуем председателю посоветоваться с жителями.'],
@@ -58,7 +58,7 @@ export default [
   ],[
     ['Выберите сослагательную форму. The panel recommends that the rule ___ revised.','be','is being','was','В mandative subjunctive используется неизменяемое be.'],
     ['Подберите вариант с should. They proposed that she should ___ the meeting.','chair','chairs','chaired','После should ставится начальная форма.'],
-    ['The witness insisted that she had seen the car. Что она делала?', 'Настаивала на истинности своих слов.','Требовала, чтобы ей показали машину в будущем.','Просила разрешить водить.','Had seen описывает событие, о котором свидетельница заявляет.'],
+    ['The witness insisted that she had seen the car. Что она делала?', 'Настаивала, что видела машину.','Требовала, чтобы показали машину.','Настаивала, чтобы машину осмотрели.','Had seen описывает событие, о котором свидетельница заявляет.'],
     ['В формальном американском варианте дополните требование. They demand that he ___ immediately.','resign','to resign','resigning','После that he форма сослагательного наклонения совпадает с resign.'],
   ]),
   unit(level,'reporting-patterns','Глаголы пересказа и их модели','Отличите признание от отрицания и предложение помощи от обвинения.','units 32–36',[
@@ -77,7 +77,7 @@ export default [
     ['be unlikely to','Низкая ожидаемость','После likely и unlikely можно использовать to-инфинитив. Малая вероятность сохраняет возможность исключения.','The venue is unlikely to reopen tonight.','Вряд ли площадка снова откроется сегодня вечером.'],
   ],[
     ['Вы считаете сбой практически неизбежным.','The system is bound to fail.','The system could conceivably fail.','Failure can be ruled out.','Bound to выражает сильнейшее ожидание среди этих вариантов.'],
-    ['The sample is unlikely ___ survive the journey.','to','that','for to','После unlikely с подлежащим the sample — to survive.'],
+    ['The sample is unlikely ___ survive the journey.','to','that','for','После unlikely с подлежащим the sample — to survive.'],
     ['Вы допускаете даже маловероятный сценарий.','It could conceivably work.','It is certain to work.','It is impossible for it to work.','Could conceivably оставляет гипотетическую возможность.'],
     ['Что сообщает «They may well decline»?', 'Отказ представляется вполне вероятным.','Они уже приняли приглашение.','У них нет права отказаться.','Вместе may и well оценивают вероятность отказа.'],
   ]),
