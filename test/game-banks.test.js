@@ -1,10 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { gameBank, roundsFor } from "../game-bank.js";
+import { games } from "../games.js";
 import { drawIndices } from "../game-rotation.js";
 
 test("Games draw real, distinct content with playable answers", () => {
-  for (const id of ["pairs","builder","dictation","letters","odd","editor","sort","dialogue","stress","timeline"]) {
+  for (const {id} of games) {
     const pool = gameBank(id);
     assert.ok(pool.length >= 100, id);
     const rounds = roundsFor(id);
@@ -17,12 +18,15 @@ test("Games draw real, distinct content with playable answers", () => {
         assert.deepEqual(wrong.flatMap((w,i) => w === corrected[i] ? [] : [i]), [row[1]]);
       }
       if (id === "stress") assert.ok(row[1].length > 1 && row[1][row[2]] && row[4]);
-      if (id === "odd" || id === "dialogue" || id === "timeline") {
+      if (id === "odd" || id === "handoff" || id === "dialogue" || id === "timeline") {
         const options = row[id === "dialogue" ? 3 : 1];
         assert.equal(new Set(options).size, options.length);
       }
       if (id === "letters") assert.match(row[0], /^[a-z]+$/);
-      if (id === "dictation") assert.ok(row[0].split(" ").every(w => /[a-z]/i.test(w)));
+      if (id === "handoff") {
+        assert.ok(row[1].every(name => row[0].includes(name)), row[0]);
+        assert.doesNotMatch(row[0] + row[2], /\b(?:A|B|C|ITEM)\b/);
+      }
     }
   }
 });
@@ -35,7 +39,7 @@ test("A game deals every item before reuse, including after reload and across a 
   assert.equal(new Set([...first,...second,...third.slice(0,7)]).size, 23);
   assert.equal(new Set(third).size, 8);
   assert.ok(!third.slice(0,7).includes(third[7]));
-  for (const id of ["pairs","builder","dictation","letters","odd","editor","sort","dialogue","stress","timeline"]) {
+  for (const {id} of games) {
     const seen = new Set();
     for (let i=0; i<10; i++) {
       const match = roundsFor(id);

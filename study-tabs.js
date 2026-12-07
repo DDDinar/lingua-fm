@@ -1,5 +1,5 @@
 import { cards } from "./library.js";
-import { lessons } from "./curriculum.js";
+import { lessonQuizSize, lessonPassCount, lessons } from "./curriculum.js";
 import { games } from "./games.js";
 import { gameBank } from "./game-bank.js";
 import { journey, gameLimit } from "./route.js";
@@ -50,7 +50,7 @@ function cardSearch(root, p) {
 function testList(p) {
   const open = journey(p).open,
     available = lessons.filter((l) => open.has(l.id));
-  return `<div class="intro"><h2>Проверка знаний</h2><p>Тематический тест открывает следующую тему при результате от 75%.</p></div><div class="two-grid"><a class="tile" href="#tests/mix"><span class="tile-icon mint">${icon("test")}</span><h3>Смешанная практика</h3><p>До 8 вопросов по открытым темам.</p></a><a class="tile" href="#tests/retry"><span class="tile-icon pink">${icon("repeat")}</span><h3>Работа над ошибками</h3><p>Ошибок на повтор: ${Object.keys(p.errors).length}</p></a></div><h2 class="subhead">Открытые тесты</h2><div class="path-list">${available.map((l) => `<a class="path-stop" href="#tests/${l.id}"><span class="tag">${l.level}</span><strong>${studyText(l.title)}</strong>${icon("chevron", 16)}</a>`).join("")}</div>`;
+  return `<div class="intro"><h2>Проверка знаний</h2><p>В каждой теме один тест из ${lessonQuizSize} вопросов. Для открытия следующей темы нужно ${lessonPassCount(lessonQuizSize)} верных ответов.</p></div><div class="two-grid"><a class="tile" href="#tests/mix"><span class="tile-icon mint">${icon("test")}</span><h3>Смешанная практика</h3><p>До 8 вопросов по открытым темам.</p></a><a class="tile" href="#tests/retry"><span class="tile-icon pink">${icon("repeat")}</span><h3>Работа над ошибками</h3><p>Ошибок на повтор: ${Object.keys(p.errors).length}</p></a></div><h2 class="subhead">Открытые тесты</h2><div class="path-list">${available.map((l) => `<a class="path-stop" href="#tests/${l.id}"><span class="tag">${l.level}</span><strong>${studyText(l.title)}</strong>${icon("chevron", 16)}</a>`).join("")}</div>`;
 }
 function gameList(p) {
   const pool = games.slice(0, gameLimit(p));

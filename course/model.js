@@ -35,9 +35,9 @@ export function unit(level, id, title, summary, bookTopic, concepts, items) {
   return {lesson: {id, level, title, summary, sections, sources, table}, items};
 }
 
-export function practiceFor({lesson, items}) {
+export function practiceFor({lesson, items, firstNumber = 1}) {
   return items.map(([prompt, key, wrong1, wrong2, explanation], i) => {
-    const id = lesson.id + '-' + (i + 1);
+    const id = lesson.id + '-' + (firstNumber + i);
     const answer = [...id].reduce((hash, c) => (hash * 31 + c.charCodeAt(0)) >>> 0, 0) % 3;
     const options = [wrong1, wrong2];
     options.splice(answer, 0, key);

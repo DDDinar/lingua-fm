@@ -77,7 +77,10 @@ test("Placement gives access without awarding mastery or duplicating trophies", 
   p.spoken = 25;
   p.passedMix = 5;
   assert.ok(awardTrophies(p, 300).some((t) => t.id === "platinum"));
-  assert.equal(Object.keys(p.awards).length, trophies.length);
+  assert.equal(p.awards["win-dictation"], undefined);
+  assert.ok(trophies.filter(t => !t.retired).every(t => p.awards[t.id]));
+  p.wonGames.push("dictation");
+  assert.ok(awardTrophies(p, 350).some(t => t.id === "win-dictation"));
   assert.equal(p.awards.exam, 200);
   assert.deepEqual(awardTrophies(p, 400), []);
   assert.equal(contentLimit(6000, 100, p), 6000);

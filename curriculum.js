@@ -1,3 +1,6 @@
+import practiceA from "./course/practice-a.js";
+import practiceB from "./course/practice-b.js";
+import practiceC from "./course/practice-c.js";
 import expansion from './course/expansion.js';
 import { reasons } from './course/reasons.js';
 import a1 from './course/a1.js';
@@ -325,4 +328,10 @@ export const lessons = [
   ...newUnits.map(unit => unit.lesson),
 ].map(lesson => ({...lesson, reason: reasons[lesson.id]})).sort((a, b) => a.level.localeCompare(b.level));
 
-export const questions = [...originalQuestions, ...newUnits.flatMap(practiceFor)];
+export const lessonQuizSize = 20;
+export const lessonPassCount = count => Math.ceil(count * 0.75);
+const extraItems = {...practiceA, ...practiceB, ...practiceC};
+export const questions = [
+  ...originalQuestions, ...newUnits.flatMap(practiceFor),
+  ...lessons.flatMap(lesson => practiceFor({lesson, items: extraItems[lesson.id], firstNumber: 5})),
+];

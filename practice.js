@@ -1,4 +1,4 @@
-import { lessons, questions } from "./curriculum.js";
+import { lessons, questions, lessonPassCount } from "./curriculum.js";
 import { unlockedCards } from "./card-decks.js";
 import { esc, studyText, example, icon, shuffled, speakButton } from "./ui.js";
 import { activity, progress, update } from "./state.js";
@@ -50,7 +50,8 @@ function mountQuiz(root, mode, { inLesson = false } = {}) {
     root.innerHTML = `<div class="panel activity"><div class="split"><span class="tag">${studyText(title)}</span><strong class="mono">${index + 1} / ${bank.length}</strong></div><progress value="${index}" max="${bank.length}"></progress><p class="muted">${studyText(lessons.find((l) => l.id === q.lesson).title)}</p><h2 class="question">${studyText(q.prompt)}</h2><div class="answers">${options.map((o, i) => `<button class="answer" data-option="${i}"><span class="key">${String.fromCharCode(65 + i)}</span><span>${studyText(o.value)}</span></button>`).join("")}</div><div class="feedback-target" aria-live="polite"></div></div>`;
   }
   function finish(lastFeedback = "") {
-    const passed = score / bank.length >= (target ? 0.8 : 0.75);
+    const required = target ? Math.ceil(bank.length * 0.8) : lessonPassCount(bank.length);
+    const passed = score >= required;
     let previouslyPassed = false;
     update((p) => {
       const identity = quizIdentity(mode, bank);
@@ -74,7 +75,7 @@ function mountQuiz(root, mode, { inLesson = false } = {}) {
         action = resume ? `<a class="btn primary" href="#lessons/${esc(resume.id)}">Продолжить курс</a>` : '<a class="btn primary" href="#progress">Итоги маршрута</a>';
       }
     }
-    const report = topic ? (passed ? "Урок пройден" : "Для зачёта нужны 3 из 4") :
+    const report = topic ? (passed ? "Урок пройден" : `Для зачёта нужны ${required} из ${bank.length}`) :
       target ? (passed ? "Открыт уровень " + target : "Для входа нужно 80%") : "Практика завершена";
     root.innerHTML = `<div class="panel result"><h2>${esc(report)}</h2><p class="score">${score} / ${bank.length}</p>${passed && previouslyPassed ? "<p>Повторение завершено. Этот тест уже учтён в прогрессе.</p>" : ""}<div class="actions">${action}</div>${lastFeedback}
       ${[...wrong].filter(id => !(inLesson && topic?.id === id)).map(id => `<a class="topic-link" href="#lessons/${esc(id)}">${icon("book")}${studyText(lessons.find(l => l.id === id).title)}</a>`).join("")}

@@ -3,7 +3,7 @@ import { studyText, shuffled } from "./ui.js";
 export const games = [
   { id: 'pairs', title: 'Найди пару', subtitle: 'Соедините английские выражения с переводом.', icon: 'layers' },
   { id: 'builder', title: 'Монтаж фразы', subtitle: 'Соберите реплику из перемешанных слов.', icon: 'puzzle' },
-  { id: 'dictation', title: 'Радиодиктант', subtitle: 'Поймайте короткое сообщение на слух.', icon: 'radio' },
+  { id: 'handoff', title: 'У кого вещь?', subtitle: 'Проследите, кому досталась вещь в конце короткой истории.', icon: 'book' },
   { id: 'letters', title: 'По буквам', subtitle: 'Откройте слово по подсказке и буквам.', icon: 'type' },
   { id: 'odd', title: 'Лишнее слово', subtitle: 'Определите, какое слово выпадает из группы.', icon: 'circle-dot' },
   { id: 'editor', title: 'Найдите ошибку', subtitle: 'Нажмите на слово, которое подвело автора.', icon: 'pencil' },
@@ -21,10 +21,6 @@ function scrambledIndices(length) {
 
 function esc(value) {
   return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-}
-
-function normalize(text) {
-  return text.toLowerCase().replace(/\b9\b/g, 'nine').replace(/['’‘.,!?:;"“”]/g, '').trim().replace(/\s+/g, ' ');
 }
 
 function button(action, label, value = '', css = '', extra = '') {
@@ -62,8 +58,8 @@ export function mountGame(root, id, { speak, onFinish, onExit } = {}) {
       const extras = shuffled([...'abcdefghijklmnopqrstuvwxyz'].filter(c => !unique.includes(c))).slice(0, 6);
       state.letters = [...unique, ...extras].sort();
     }
-    if (id === 'odd' || id === 'dialogue') {
-      state.options = id === 'odd' ? item[1] : item[3];
+    if (id === 'odd' || id === 'handoff' || id === 'dialogue') {
+      state.options = id === 'dialogue' ? item[3] : item[1];
       state.order = shuffled(state.options.map((_, i) => i));
     }
   }
@@ -143,16 +139,6 @@ export function mountGame(root, id, { speak, onFinish, onExit } = {}) {
       '<p class="game-status" role="status">' + esc(state.notice || '') + ' Осталось ошибок до конца раунда: ' + (4 - state.missed.size) + '.</p>';
   }
 
-  function dictationBoard(item) {
-    return prompt('Что прозвучало?', 'Запишите сообщение по-английски. Регистр и знаки препинания можно пропустить.') +
-      '<div class="game-tools">' + button('listen', 'Прослушать фразу', '', 'game-audio') +
-      button('visual', 'Режим без звука', '', '', 'aria-expanded="' + !!state.visual + '"') + '</div>' +
-      '<div class="game-visual' + (state.visual ? '' : ' game-off') + '"><p>' + esc(item[1]) +
-      '</p><p class="game-pattern" lang="en">' + esc(item[0].split(' ').map(w => w[0] + '·'.repeat(w.replace(/[^A-Za-z]/g, '').length - 1)).join('  ')) +
-      '</p><small>Показаны первая буква и длина каждого слова.</small></div>' +
-      '<form class="game-form" data-game-form><label>Ваш ответ<input name="answer" type="text" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><button class="game-btn game-primary" type="submit">Проверить</button></form>';
-  }
-
   function choiceBoard(item) {
     if (id === 'editor') return prompt('Какое слово нужно заменить?', 'Выберите одно слово. После ответа появится исправленная фраза.') +
       '<div class="game-tiles">' + item[0].split(' ').map((word, i) => button('answer', word, i, 'game-tile', 'lang="en"')).join('') + '</div>';
@@ -161,7 +147,10 @@ export function mountGame(root, id, { speak, onFinish, onExit } = {}) {
       button('listen', 'Послушать слово', '', 'game-audio');
     if (id === 'sort') return prompt(item[1], 'Как обозначить количество этого предмета или вещества в обычном значении?', true) +
       '<div class="game-options">' + button('answer', 'Исчисляемое', 1) + button('answer', 'Неисчисляемое', 0) + '</div>';
-    const heading = id === 'odd' ? prompt(item[0]) : '<p class="game-context">' + esc(item[0]) + '</p>' + prompt(item[2], item[1], item[5] !== 'ru');
+    let heading;
+    if (id === 'handoff') heading = prompt(item[0], 'У кого вещь в конце истории?', true);
+    else if (id === 'odd') heading = prompt(item[0]);
+    else heading = '<p class="game-context">' + esc(item[0]) + '</p>' + prompt(item[2], item[1], item[5] !== 'ru');
     return heading + '<div class="game-options">' + state.order.map(i => button('answer', state.options[i], i, '', 'lang="en"')).join('') + '</div>';
   }
 
@@ -169,7 +158,6 @@ export function mountGame(root, id, { speak, onFinish, onExit } = {}) {
     const item = rounds[pos];
     if (id === 'pairs') return pairBoard(item);
     if (id === 'builder' || id === 'timeline') return sequenceBoard(item);
-    if (id === 'dictation') return dictationBoard(item);
     if (id === 'letters') return letterBoard(item);
     return choiceBoard(item);
   }
@@ -245,7 +233,7 @@ export function mountGame(root, id, { speak, onFinish, onExit } = {}) {
       'Главное ударение падает на слог ' + (item[2] + 1) + (item[3] ? '. В транскрипции перед ним стоит знак ˈ.' : ' (американский вариант).'));
     if (id === 'editor') return setResult(n === item[1], item[2], item[3]);
     if (id === 'sort') return setResult(Boolean(n) === item[2], item[0], item[3]);
-    return setResult(n === 0, state.options[0], id === 'odd' ? item[2] : item[4]);
+    return setResult(n === 0, state.options[0], id === 'dialogue' ? item[4] : item[2]);
   }
 
   function click(event) {
@@ -276,34 +264,15 @@ export function mountGame(root, id, { speak, onFinish, onExit } = {}) {
         setResult(ok, id === 'timeline' ? item[1].join(' → ') : item[1], item[2]);
         break;
       }
-      case 'visual': {
-        state.visual = !state.visual;
-        target.setAttribute('aria-expanded', String(state.visual));
-        root.querySelector('.game-visual').classList.toggle('game-off', !state.visual);
-        break;
-      }
       case 'listen': listen(item[0]); break;
       case 'answer': answer(n); break;
     }
   }
 
-  function submit(event) {
-    if (!event.target.matches('[data-game-form]') || ended || state.result || disposed) return;
-    event.preventDefault();
-    const input = event.target.elements.answer;
-    const text = input.value.trim();
-    if (!text) { input.focus(); return; }
-    const [expected, , note] = rounds[pos];
-    state.submitted = text;
-    setResult(normalize(text) === normalize(expected), expected, note);
-  }
-
   root.addEventListener('click', click);
-  root.addEventListener('submit', submit);
   restart();
   return () => {
     disposed = true;
     root.removeEventListener('click', click);
-    root.removeEventListener('submit', submit);
   };
 }

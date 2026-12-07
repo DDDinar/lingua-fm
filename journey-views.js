@@ -1,3 +1,4 @@
+import { lessonQuizSize, lessonPassCount } from "./curriculum.js";
 import { levels, syllabus, followingLesson, journey, gameLimit, vocabularyLimit, metals, trophies } from "./route.js";
 import { games } from "./games.js";
 import { cards } from "./library.js";
@@ -59,7 +60,7 @@ function lessonView(l, p) {
   <details><summary>Источники по теме</summary><ul>${l.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noreferrer" target="_blank">${studyText(s.title)}</a></li>`).join("")}</ul></details>
   <section class="lesson-check">${continuation ? `<div class="actions">${continuation}</div>` : ""}
     <details class="topic-check" ${continuation ? "" : "open"}><summary>${passed ? "Повторить проверку" : "Проверка по теме"}</summary>
-    <p class="unlock-note">Для зачёта нужны три верных ответа из четырёх.</p><div data-lesson-quiz></div></details></section></div></article>`;
+    <p class="unlock-note">В тесте ${lessonQuizSize} вопросов. Для зачёта нужно верно ответить хотя бы на ${lessonPassCount(lessonQuizSize)}.</p><div data-lesson-quiz></div></details></section></div></article>`;
 }
 function assignmentView(l, p) {
   const saved = p.lessonAnswers?.[l.id] || "";

@@ -1,21 +1,25 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { lessons, questions } from "../curriculum.js";
+import { lessons, questions, lessonQuizSize, lessonPassCount } from "../curriculum.js";
 import { quotes, cards } from "../library.js";
 import { games } from "../games.js";
-test("Every lesson has bilingual examples and four distinct, keyed exercises", () => {
+test("Every lesson has bilingual examples and one test with twenty distinct, keyed exercises", () => {
+  assert.equal(lessonQuizSize, 20);
+  assert.equal(lessonPassCount(lessonQuizSize), 15);
   assert.ok(lessons.length >= 60);
   for (const level of ["A1", "A2", "B1", "B2", "C1", "C2"])
     assert.ok(lessons.filter((l) => l.level === level).length >= 10);
   assert.equal(new Set(lessons.map((l) => l.id)).size, lessons.length);
-  assert.equal(new Set(questions.map((q) => q.id)).size, lessons.length * 4);
+  assert.equal(new Set(questions.map((q) => q.id)).size, lessons.length * 20);
   for (const l of lessons) {
     assert.ok(l.table.headers.length >= 2 && l.table.rows.length >= 2);
     assert.ok(l.table.rows.every((row) => row.length === l.table.headers.length && row.every(Boolean)));
     assert.ok(l.sections.every((s) => s.examples.length && s.examples.every((e) => e.en && e.ru)));
     assert.ok(l.sources.every((s) => new URL(s.url).protocol === "https:"));
     const bank = questions.filter((q) => q.lesson === l.id);
-    assert.equal(bank.length, 4);
+    assert.equal(bank.length, 20);
+    assert.equal(new Set(bank.map(q => q.prompt)).size, 20, l.id);
+    assert.deepEqual(bank.map(q => q.id), Array.from({length: 20}, (_, i) => l.id + "-" + (i + 1)));
     for (const q of bank) {
       assert.ok(q.options[q.answer] && q.explanation);
       const lengths = q.options.map(option => option.split(/\s+/).length);
@@ -28,6 +32,7 @@ test("Every lesson has bilingual examples and four distinct, keyed exercises", (
 });
 test("Ten games and three sourced cultural collections are available", () => {
   assert.equal(new Set(games.map((g) => g.id)).size, 10);
+  assert.ok(!games.some(g => g.id === "dictation"));
   for (const kind of ["film", "music", "speech"]) {
     const items = quotes.filter((q) => q.kind === kind);
     assert.equal(items.length, 4);

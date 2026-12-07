@@ -148,7 +148,7 @@ function milestone(id, tier, title, hint, target, count) {
   return { id, tier, title, hint, target, count, test: p => count(p) >= target };
 }
 const gameTitles = {
-  pairs: "Парный эфир", builder: "Монтажёр", dictation: "На слух", letters: "Буква в букву",
+  pairs: "Парный эфир", builder: "Монтажёр", handoff: "Из рук в руки", letters: "Буква в букву",
   odd: "Острый взгляд", editor: "Корректор", sort: "Архивариус", dialogue: "Собеседник",
   stress: "Верный акцент", timeline: "Хранитель времени",
 };
@@ -167,6 +167,7 @@ const milestones = [
   milestone("anthology", "silver", "Авторская подборка", "Сохранить ответы по 12 разным фрагментам.", 12, ownLines),
   milestone("reader", "silver", "Читательский клуб", "Закрепить 25 разных культурных фрагментов.", 25, p => p.cultureRead.length),
   milestone("culture-editor", "gold", "Культурный обозреватель", "Закрепить 100 разных фрагментов.", 100, p => p.cultureRead.length),
+  { retired: true, ...milestone("win-dictation", "bronze", "На слух", "Архивный трофей за игру на слух.", 1, p => Number(p.wonGames.includes("dictation"))) },
   { retired: true, ...milestone("warmup", "bronze", "Разминка голоса", "Завершить 5 речевых практик.", 5, p => p.spoken) },
   { retired: true, ...milestone("announcer", "silver", "Диктор", "Завершить 25 речевых практик.", 25, p => p.spoken) },
   milestone("lexicon", "gold", "Тысяча слов", "Успешно повторить 1 000 разных карточек.", 1000, memories),

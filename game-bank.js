@@ -1,3 +1,4 @@
+import { handoffRounds } from "./data/game-handoffs.js";
 import { cards } from "./library.js";
 import { lessons } from "./curriculum.js";
 import { dialogueAlternatives } from "./data/dialogue-alternatives.js";
@@ -13,15 +14,6 @@ const sentences = [
   ['Сколько стоит этот билет?', 'How much does this ticket cost?', 'В вопросе с does глагол cost остаётся в начальной форме.'],
   ['Я ни разу не видел кита.', 'I have never seen a whale.', 'Never ставится между have и третьей формой смыслового глагола.'],
   ['Чей это зонтик?', 'Whose umbrella is this?', 'Whose и существительное образуют одну вопросительную группу.']
-];
-
-const messages = [
-  ['The shop opens at nine.', 'Магазин открывается в девять.', 'Для часов используем at. Число можно написать словом или цифрой.'],
-  ['Please take a seat.', 'Пожалуйста, присаживайтесь.', 'Устойчивое выражение take a seat употребляется с артиклем a.'],
-  ['We need more time.', 'Нам нужно больше времени.', 'Time в значении продолжительности употребляется без артикля.'],
-  ['Could you call me back?', 'Не могли бы вы мне перезвонить?', 'Call me back — «перезвонить мне». Местоимение стоит перед back.'],
-  ['Your bag is on the chair.', 'Ваша сумка на стуле.', 'Используйте on, когда предмет лежит на поверхности.'],
-  ['The next stop is here.', 'Следующая остановка здесь.', 'Next перед существительным описывает его. В этой фразе нужен the.']
 ];
 
 const letterWords = [
@@ -156,7 +148,7 @@ function stressRounds() {
 const banks = {
   pairs: () => pairBoards().flat(),
   builder: () => unique([...sentences, ...sentencePool().map(c => [c.ru, c.en, c.rule || c.ru])], r => r[1]),
-  dictation: () => unique([...messages, ...sentencePool().map(c => [c.en, c.ru, c.rule || c.ru])], r => r[0]),
+  handoff: handoffRounds,
   letters: () => unique([...letterWords, ...words().filter(c => c.en.length >= 4).map(c =>
     [c.en, c.ru, c.ru, c.gloss])], r => r[0]),
   odd: oddQuestions,
