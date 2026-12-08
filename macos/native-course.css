@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f5f7, #202023);
+  --surface: light-dark(#ffffff, #2b2b30);
+  --subtle: light-dark(#efeff2, #35353b);
+  --ink: light-dark(#202024, #f3f3f5);
+  --muted: light-dark(#606067, #b9b9c1);
+  --line: light-dark(#dcdce1, #48484f);
+  --action: light-dark(#b34b00, #ffab58);
+  --orange: var(--action);
+  --english-ink: light-dark(#24617d, #a9d8ec);
+  --correct-ink: light-dark(#176436, #a3edb2);
+  --correct-fill: light-dark(#e2f2e7, #203e2b);
+  --correct-border: light-dark(#7da58a, #779c7d);
+  --display: -apple-system, BlinkMacSystemFont, sans-serif;
+  --gutter: 28px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.masthead, .sidebar, .scrim, .topbar, footer { display: none !important; }
+.workspace { margin: 0 !important; padding: 28px !important; max-width: none !important; }
+body { background: var(--paper); }
+h1, h2, h3 { letter-spacing: -.025em; }
+.panel, .tile, .reader, .transcript { border-radius: 18px; }
+.pathway-reader, .folio-heading {
+  background: var(--paper); color: var(--ink); color-scheme: light dark;
+  --surface: light-dark(#fff, #2b2b30);
+  --subtle: light-dark(#efeff2, #35353b);
+  --ink: light-dark(#202024, #f3f3f5);
+  --muted: light-dark(#606067, #b9b9c1);
+  --line: light-dark(#dcdce1, #48484f);
+}
+.folio-heading h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.15; }
+.folio-heading .folio-level { font-size: 40px; }
+.pathway-reader .audio-line { background: var(--subtle); color: var(--ink); border-color: var(--line); }
+.pathway-reader .lesson-part summary > span:first-child { color: var(--muted); }
+.btn, .answer, .game-btn { border-radius: 12px; }
+.btn.primary, .pathway-reader .btn.primary { color: light-dark(white, #211408); background: var(--action); }
+.answer.right, .feedback.good { background: var(--correct-fill); color: var(--correct-ink); }
+.answer.right .english-phrase, .feedback.good .english-phrase { color: var(--correct-ink); }
+.game-shell { --game-lilac: var(--subtle); --game-ink: var(--ink); --game-paper: var(--surface); }
+.transcript-credit { background: var(--subtle); color: var(--ink); }
+.quote-translation { color: var(--muted); }
+button:focus-visible, a:focus-visible, textarea:focus-visible { outline-color: var(--action); }
+
+.pathway-reader .english-phrase, .pathway-reader .source { color: var(--english-ink); }
