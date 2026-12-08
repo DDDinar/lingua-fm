@@ -20,8 +20,18 @@ struct VoiceView: View {
                             ForEach(["A1", "A2", "B1", "B2", "C1", "C2"], id: \.self) { Text($0) }
                         }
                         .labelsHidden().pickerStyle(.menu).frame(width: 85).disabled(model.busy)
-                        .onChange(of: model.level) { model.next() }
                     }
+                }
+
+                HStack {
+                    Picker("Тема", selection: $model.category) {
+                        Text("Все темы").tag("Все темы")
+                        ForEach(model.categories, id: \.self) { Text($0).tag($0) }
+                    }
+                    .pickerStyle(.menu).frame(maxWidth: 380).disabled(model.busy)
+                    Spacer()
+                    Text("В подборке: \(model.available.count)")
+                        .font(.callout).foregroundStyle(.secondary)
                 }
 
                 if let task = model.current {
@@ -100,6 +110,7 @@ struct VoiceView: View {
             }
             .padding(36).frame(maxWidth: 960).frame(maxWidth: .infinity)
         }
+        .onChange(of: [model.level, model.category]) { model.changeFilter() }
         .background(Color(nsColor: .windowBackgroundColor))
     }
 

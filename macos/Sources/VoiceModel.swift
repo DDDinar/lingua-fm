@@ -5,6 +5,7 @@ import AVFoundation
 final class VoiceModel: NSObject, ObservableObject, AVAudioRecorderDelegate {
     @Published var tasks: [VoiceTask] = []
     @Published var level = "A1"
+    @Published var category = "Все темы"
     @Published var current: VoiceTask?
     @Published var transcript = ""
     @Published var review: TranslationReview?
@@ -19,7 +20,7 @@ final class VoiceModel: NSObject, ObservableObject, AVAudioRecorderDelegate {
     private var timer: Timer?
     private var task: Task<Void, Never>?
     private var heardSignal = false
-    private var seen: Set<String> = []
+    private var seen: Set<String> = Set(UserDefaults.standard.stringArray(forKey: "voiceSeen") ?? [])
     private let service: LocalService
 
     init(service: LocalService) {
@@ -31,6 +32,8 @@ final class VoiceModel: NSObject, ObservableObject, AVAudioRecorderDelegate {
             if let draft = UserDefaults.standard.dictionary(forKey: "voiceDraft") as? [String: String],
                let task = tasks.first(where: { $0.id == draft["taskID"] }) {
                 level = task.level; current = task; seen.insert(task.id)
+                category = draft["category"] ?? "Все темы"
+                if category != "Все темы" && !categories.contains(category) { category = "Все темы" }
                 transcript = draft["transcript"] ?? ""
                 if draft["reviewed"] == "true", !transcript.isEmpty {
                     review = TranslationReview.assess(transcript, task: task)
@@ -42,7 +45,17 @@ final class VoiceModel: NSObject, ObservableObject, AVAudioRecorderDelegate {
     }
 
     var busy: Bool { recording || processing || requestingPermission }
-    var available: [VoiceTask] { tasks.filter { $0.level == level } }
+    var categories: [String] {
+        Array(Set(tasks.filter { $0.level == level }.map { $0.category ?? "Грамматика" }))
+            .sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+    }
+    var available: [VoiceTask] {
+        tasks.filter { $0.level == level && (category == "Все темы" || ($0.category ?? "Грамматика") == category) }
+    }
+    func changeFilter() {
+        if category != "Все темы" && !categories.contains(category) { category = "Все темы"; return }
+        next()
+    }
 
     func next() {
         guard !busy else { return }
@@ -50,6 +63,7 @@ final class VoiceModel: NSObject, ObservableObject, AVAudioRecorderDelegate {
         if options.isEmpty { seen.subtract(available.map(\.id)) }
         current = (options.isEmpty ? available : options).randomElement()
         if let current { seen.insert(current.id) }
+        UserDefaults.standard.set(Array(seen), forKey: "voiceSeen")
         transcript = ""; review = nil; error = nil
     }
 
@@ -153,7 +167,7 @@ final class VoiceModel: NSObject, ObservableObject, AVAudioRecorderDelegate {
     func shutdown() {
         if let current {
             UserDefaults.standard.set(["taskID": current.id, "transcript": transcript,
-                                       "reviewed": review == nil ? "false" : "true"], forKey: "voiceDraft")
+                                       "category": category, "reviewed": review == nil ? "false" : "true"], forKey: "voiceDraft")
         }
         timer?.invalidate(); timer = nil
         recording = false; requestingPermission = false

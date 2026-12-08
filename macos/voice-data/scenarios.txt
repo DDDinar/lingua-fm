@@ -1,0 +1,540 @@
+#home|Дом и быт|A1
+открыть окно|open the window
+убрать комнату|tidy the room|clean up the room
+заменить лампочку|replace the light bulb
+найти запасной ключ|find the spare key
+починить дверную ручку|fix the door handle
+повесить пальто|hang up the coat
+выключить свет в коридоре|turn off the hall light
+проверить почтовый ящик|check the mailbox
+#kitchen|Кухня и готовка|A1
+вскипятить воду|boil some water
+нарезать овощи|chop the vegetables
+разогреть суп|heat up the soup
+испечь хлеб|bake some bread
+помыть посуду|wash the dishes
+накрыть на стол|set the table
+убрать остатки еды в холодильник|put the leftovers in the fridge
+проверить, готов ли рис|check whether the rice is ready
+#groceries|Продукты и покупки|A1
+купить свежие фрукты|buy some fresh fruit
+сравнить цены|compare the prices
+проверить срок годности|check the expiry date
+взять многоразовую сумку|take a reusable bag
+вернуть повреждённую упаковку|return the damaged package
+найти отдел с молочными продуктами|find the dairy section
+взвесить картофель|weigh the potatoes
+сохранить чек|keep the receipt
+#cafe|Кафе и рестораны|A1
+заказать чай без сахара|order tea without sugar
+попросить меню|ask for the menu
+забронировать столик на двоих|book a table for two|reserve a table for two
+оплатить счёт картой|pay the bill by card
+уточнить состав блюда|check the ingredients of the dish
+выбрать блюдо без мяса|choose a meat-free dish
+разделить счёт поровну|split the bill equally
+взять десерт с собой|get the dessert to take away
+#clinic|Запись к врачу|A2
+записаться на приём|make a medical appointment
+перенести время приёма|reschedule the appointment
+описать свои симптомы|describe my symptoms
+найти кабинет врача|find the doctor's office
+получить копию результатов анализов|get a copy of my test results
+уточнить часы работы клиники|check the clinic's opening hours
+обновить контактные данные в регистратуре|update my contact details at reception
+попросить переводчика на приём|request an interpreter for the appointment
+#pharmacy|Аптека и здоровье|A2
+показать рецепт фармацевту|show the prescription to the pharmacist
+прочитать инструкцию на упаковке|read the instructions on the package
+уточнить условия хранения|check the storage instructions
+узнать, есть ли лекарство в наличии|ask whether the medicine is in stock
+обсудить побочные эффекты с врачом|discuss the side effects with a doctor
+проверить часы работы аптеки|check the pharmacy's opening hours
+узнать, когда поступит заказ|ask when the order will arrive
+купить пластыри|buy some plasters|buy some adhesive bandages
+#transport|Городской транспорт|A1
+купить билет на автобус|buy a bus ticket
+найти нужную остановку|find the right bus stop
+проверить расписание трамваев|check the tram timetable
+пополнить транспортную карту|top up the travel card
+уступить место пассажиру|offer my seat to another passenger
+пересесть на другую линию|change to another line
+уточнить стоимость проезда|check the fare
+сообщить о потерянной сумке|report a lost bag
+#airport|Аэропорт и перелёты|A2
+зарегистрироваться на рейс|check in for the flight
+сдать чемодан в багаж|check in the suitcase
+найти выход на посадку|find the boarding gate
+проверить ограничения на ручную кладь|check the hand luggage restrictions
+уточнить причину задержки|ask about the reason for the delay
+попросить место у прохода|ask for an aisle seat
+заполнить багажную бирку|fill in the luggage tag
+получить посадочный талон|get the boarding pass
+#hotel|Гостиницы и жильё|A1
+забронировать номер|book a room|reserve a room
+уточнить время выезда|check the checkout time
+попросить дополнительное одеяло|ask for an extra blanket
+оставить багаж на хранение|leave the luggage in storage
+заказать завтрак в номер|order breakfast in the room
+получить второй ключ от номера|get a second room key
+попросить более тихий номер|ask for a quieter room
+проверить адрес гостиницы|check the hotel address
+#city|Город и ориентиры|A1
+найти ближайшую станцию метро|find the nearest metro station
+перейти улицу у светофора|cross the street at the lights
+спросить дорогу к музею|ask for directions to the museum
+пройти через парк|walk through the park
+найти вход со стороны реки|find the entrance on the river side
+уточнить название улицы|check the street name
+встретиться у фонтана|meet by the fountain
+найти открытый общественный туалет|find an open public toilet
+#weather|Погода и времена года|A1
+проверить прогноз погоды|check the weather forecast
+взять зонт|take an umbrella
+выбрать тёплую куртку|choose a warm jacket
+закрыть окна перед грозой|close the windows before the storm
+найти тень в жаркий день|find some shade on a hot day
+измерить температуру воздуха|measure the air temperature
+подготовить сад к зиме|prepare the garden for winter
+сфотографировать первый снег|photograph the first snow
+#clothes|Одежда и обувь|A1
+примерить это пальто|try on this coat
+найти рубашку другого размера|find a shirt in a different size
+обменять туфли|exchange the shoes
+пришить пуговицу|sew on a button
+прочитать указания по стирке|read the washing instructions
+подобрать одежду для дождя|choose clothes for rainy weather
+проверить длину рукавов|check the sleeve length
+забрать вещи из химчистки|collect the clothes from the dry cleaner's
+#leisure|Свободное время|A1
+прогуляться у озера|go for a walk by the lake
+собрать пазл|do a jigsaw puzzle
+поиграть в настольную игру|play a board game
+устроить пикник|have a picnic
+записаться в клуб по интересам|join a hobby club
+попробовать новое хобби|try a new hobby
+провести вечер без телефона|spend an evening without a phone
+посмотреть на звёзды|look at the stars
+#family|Семья и отношения|A1
+позвонить родителям|call my parents
+помочь брату с домашним заданием|help my brother with his homework
+запланировать семейный ужин|plan a family dinner
+навестить бабушку|visit my grandmother
+обсудить домашние обязанности|discuss the household chores
+выбрать подарок сестре|choose a gift for my sister
+сохранить старые семейные фотографии|keep the old family photos
+познакомить родственников друг с другом|introduce the relatives to each other
+#school|Школа и обучение|A1
+подготовиться к уроку|prepare for the lesson
+проверить домашнее задание|check the homework
+повторить новые слова|revise the new words|review the new words
+задать вопрос учителю|ask the teacher a question
+найти ошибку в ответе|find the mistake in the answer
+записать расписание занятий|write down the class timetable
+взять книгу в библиотеке|borrow a book from the library
+объяснить решение задачи|explain the solution to the problem
+#university|Университет и исследования|B1
+выбрать тему курсовой работы|choose a term paper topic
+составить список источников|compile a list of sources
+обсудить план с научным руководителем|discuss the plan with my supervisor
+подать заявку на стипендию|apply for a scholarship
+проверить требования к оформлению|check the formatting requirements
+подготовить тезисы выступления|prepare an outline of the talk
+зарегистрироваться на семинар|register for the seminar
+сдать работу до конца семестра|submit the paper before the end of term
+#work|Рабочий день|A2
+составить список задач|make a task list
+ответить на важное письмо|reply to the important email
+согласовать срок выполнения|agree on the deadline
+сохранить резервную копию файла|save a backup copy of the file
+передать смену коллеге|hand over the shift to a colleague
+проверить статус проекта|check the project status
+сделать перерыв|take a break
+запросить доступ к общей папке|request access to the shared folder
+#meetings|Совещания и командная работа|B1
+подготовить повестку встречи|prepare the meeting agenda
+представить нового участника команды|introduce the new team member
+уточнить, кто отвечает за задачу|clarify who is responsible for the task
+согласовать следующие шаги|agree on the next steps
+разослать протокол|circulate the minutes
+попросить коллегу закончить мысль|ask a colleague to finish their point
+вернуться к вопросу бюджета|return to the budget question
+перенести обсуждение на пятницу|postpone the discussion until Friday
+#jobsearch|Поиск работы|A2
+обновить резюме|update my CV|update my resume
+написать сопроводительное письмо|write a cover letter
+подготовиться к собеседованию|prepare for the interview
+уточнить обязанности по вакансии|ask about the job responsibilities
+попросить рекомендации|ask for references
+обсудить график работы|discuss the working hours
+отправить портфолио|send my portfolio
+сравнить два предложения о работе|compare two job offers
+#banking|Банк и платежи|A2
+открыть банковский счёт|open a bank account
+проверить комиссию за перевод|check the transfer fee
+сообщить о потерянной карте|report a lost card
+скачать выписку по счёту|download a bank statement
+уточнить курс обмена валюты|check the exchange rate
+изменить лимит расходов|change the spending limit
+проверить получателя платежа|check the payment recipient
+отменить регулярный платёж|cancel a recurring payment
+#budget|Личный бюджет|A2
+записать расходы за неделю|record the week's expenses
+сравнить стоимость двух подписок|compare the costs of two subscriptions
+отложить деньги на поездку|set aside money for the trip
+проверить сумму в счёте|check the amount on the bill
+составить бюджет на месяц|draw up a monthly budget
+найти более дешёвый тариф|find a cheaper plan
+оценить непредвиденные расходы|estimate the unexpected expenses
+обсудить общие расходы с соседом|discuss shared expenses with my flatmate
+#online|Интернет и связь|A1
+подключиться к сети|connect to the network
+проверить электронную почту|check my email
+зарядить телефон|charge my phone
+отправить ссылку|send the link
+обновить приложение|update the app
+найти нужный документ|find the right document
+изменить пароль|change the password
+отключить ненужные уведомления|turn off unnecessary notifications
+#pets|Домашние животные|A1
+покормить кошку|feed the cat
+выгулять собаку|walk the dog
+купить корм|buy some pet food
+записать питомца к ветеринару|book a vet appointment for my pet
+почистить аквариум|clean the aquarium
+найти передержку для собаки|find someone to look after the dog
+проверить адрес на ошейнике|check the address on the collar
+наполнить миску водой|fill the bowl with water
+#sports|Спорт и движение|A1
+размяться перед тренировкой|warm up before training
+проверить расписание бассейна|check the swimming pool timetable
+записаться на пробное занятие|book a trial session
+подобрать удобную обувь|choose comfortable shoes
+потренироваться с мячом|practise with a ball
+найти площадку для волейбола|find a volleyball court
+следить за счётом матча|keep track of the match score
+встретить команду после игры|meet the team after the game
+#art|Искусство и музеи|A2
+посетить новую выставку|visit the new exhibition
+прочитать подпись к картине|read the painting's caption
+купить билет в галерею|buy a gallery ticket
+найти зал со скульптурами|find the sculpture gallery
+сравнить две интерпретации картины|compare two interpretations of the painting
+записаться на экскурсию|book a guided tour
+нарисовать эскиз|draw a sketch
+узнать больше об авторе|learn more about the artist
+#music|Музыка и концерты|A1
+настроить гитару|tune the guitar
+найти текст песни|find the song lyrics
+купить билеты на концерт|buy concert tickets
+повторить сложный переход|practise the difficult transition
+записать мелодию|record the melody
+выбрать музыку для вечера|choose music for the evening
+узнать название композиции|find out the name of the piece
+подключить наушники|connect the headphones
+#film|Кино и сериалы|A1
+включить субтитры|turn on the subtitles
+выбрать фильм на вечер|choose a film for the evening
+забронировать места в кино|book cinema seats
+обсудить концовку фильма|discuss the film's ending
+найти оригинальную версию|find the original version
+остановить просмотр на минуту|pause the film for a minute
+проверить возрастное ограничение|check the age rating
+сравнить фильм с книгой|compare the film with the book
+#books|Книги и чтение|A1
+прочитать первую главу|read the first chapter
+вернуть книгу в библиотеку|return the book to the library
+найти цитату в тексте|find the quotation in the text
+выбрать книгу для друга|choose a book for a friend
+записать имя рассказчика|write down the narrator's name
+обсудить поступок героя|discuss the character's decision
+заказать электронную книгу|order an ebook
+проверить год публикации|check the publication year
+#holidays|Праздники и традиции|A1
+украсить комнату к празднику|decorate the room for the celebration
+подписать открытку|write a greeting card
+пригласить соседей|invite the neighbours
+приготовить праздничный ужин|prepare a festive dinner
+объяснить семейную традицию|explain a family tradition
+выбрать дату празднования|choose a date for the celebration
+завернуть подарки|wrap the presents
+поблагодарить гостей|thank the guests
+#friendship|Дружба и общение|A1
+поддержать друга|support a friend
+попросить собеседника повторить вопрос|ask the other person to repeat the question
+договориться о встрече|arrange to meet
+извиниться за опоздание|apologise for being late
+выслушать другую точку зрения|listen to another point of view
+предложить помощь|offer to help
+передать привет общему знакомому|say hello to a mutual friend
+пригласить нового соседа на чай|invite the new neighbour for tea
+#technology|Технологии и программирование|B1
+исправить ошибку в программе|fix a bug in the program
+проверить совместимость устройств|check device compatibility
+обновить документацию|update the documentation
+восстановить удалённый файл|recover a deleted file
+настроить автоматическое резервное копирование|set up automatic backups
+сравнить время загрузки двух версий|compare the loading times of two versions
+воспроизвести проблему на другом устройстве|reproduce the issue on another device
+проверить работу приложения без интернета|test the app offline
+#safety|Безопасность и чрезвычайные ситуации|A2
+найти аварийный выход|find the emergency exit
+проверить заряд фонаря|check the torch battery
+сообщить об опасном участке|report a dangerous area
+записать номер экстренной службы|write down the emergency number
+подготовить запас питьевой воды|prepare a supply of drinking water
+проверить датчик дыма|check the smoke detector
+найти место сбора|find the assembly point
+прочитать план эвакуации|read the evacuation plan
+#privacy|Приватность и цифровые права|B1
+проверить разрешения приложения|check the app permissions
+удалить устаревшие контактные данные|delete outdated contact details
+выяснить, кто видит профиль|find out who can see the profile
+запросить копию своих данных|request a copy of my data
+ограничить доступ к документу|restrict access to the document
+обсудить срок хранения записей|discuss how long the recordings are kept
+скрыть личный адрес в публикации|hide my home address in the post
+отключить передачу геолокации|turn off location sharing
+#ai|Искусственный интеллект|B2
+проверить ответ модели по источникам|check the model's answer against the sources
+сравнить два варианта запроса|compare two versions of the prompt
+найти пример ошибочного вывода|find an example of a mistaken inference
+оценить качество перевода|assess the quality of the translation
+описать ограничения системы|describe the system's limitations
+измерить задержку ответа|measure the response latency
+подготовить набор контрольных примеров|prepare a set of test examples
+отделить наблюдение от предположения|distinguish an observation from an assumption
+#space|Космос и астрономия|B2
+найти созвездие на карте неба|find the constellation on the star chart
+сравнить размеры двух планет|compare the sizes of two planets
+проверить время начала затмения|check when the eclipse begins
+изучить снимки поверхности Луны|study images of the lunar surface
+объяснить отличие звезды от планеты|explain the difference between a star and a planet
+рассчитать время прохождения сигнала|calculate the signal travel time
+проверить данные о траектории спутника|check the satellite trajectory data
+подготовить рассказ о космической миссии|prepare a talk about the space mission
+#energy|Энергия и ресурсы|B1
+сравнить расход электричества|compare electricity consumption
+проверить показания счётчика|check the meter reading
+оценить потери тепла в здании|estimate heat loss from the building
+изучить условия подключения солнечных панелей|study the requirements for connecting solar panels
+объяснить принцип работы аккумулятора|explain how a battery works
+составить график потребления энергии|plot energy consumption
+выяснить причину отключения света|find out why the power went off
+обсудить способы экономии воды|discuss ways to save water
+#environment|Экология и природа|B1
+рассортировать отходы|sort the waste
+найти пункт приёма батареек|find a battery recycling point
+оценить состояние берега|assess the condition of the riverbank
+собрать данные о местных птицах|collect data on local birds
+проверить качество воды|check the water quality
+подготовить план уборки парка|prepare a park cleanup plan
+объяснить значение биоразнообразия|explain the importance of biodiversity
+сравнить два вида упаковки|compare two types of packaging
+#climate|Климат и наблюдения|B2
+сравнить средние температуры за десятилетие|compare average temperatures over a decade
+проверить единицы измерения на графике|check the units on the graph
+отделить кратковременное колебание от тенденции|distinguish a short-term fluctuation from a trend
+собрать данные об осадках|collect rainfall data
+объяснить границы прогноза|explain the limits of the forecast
+изучить изменения снежного покрова|study changes in snow cover
+сопоставить результаты двух станций|compare the results from two stations
+указать неопределённость оценки|state the uncertainty of the estimate
+#science|Наука и эксперименты|B2
+сформулировать проверяемую гипотезу|formulate a testable hypothesis
+выбрать контрольную группу|select a control group
+проверить точность прибора|check the instrument's accuracy
+повторить измерение|repeat the measurement
+описать процедуру эксперимента|describe the experimental procedure
+записать неожиданный результат|record an unexpected result
+отличить корреляцию от причинности|distinguish correlation from causation
+проверить воспроизводимость результата|check whether the result is reproducible
+#medicine|Медицинские исследования|B2
+обсудить критерии включения в исследование|discuss the study's inclusion criteria
+уточнить порядок получения согласия|clarify the consent procedure
+проверить, как описаны риски|check how the risks are described
+сравнить результаты двух исследований|compare the results of two studies
+указать ограничения выборки|state the limitations of the sample
+подготовить понятное описание процедуры|prepare a clear description of the procedure
+проверить дату публикации рекомендаций|check when the guidelines were published
+отделить предварительные выводы от окончательных|distinguish preliminary findings from final conclusions
+#psychology|Психология и эмоции|B1
+назвать причину своего беспокойства|identify the cause of my anxiety
+описать ситуацию без обвинений|describe the situation without blaming anyone
+попросить время на размышление|ask for time to think
+обсудить личные границы|discuss personal boundaries
+выслушать чувства собеседника|listen to the other person's feelings
+проверить, правильно ли понята эмоция|check whether the emotion has been understood correctly
+записать наблюдения о привычке|write down observations about the habit
+различить намерение и результат|distinguish intention from outcome
+#law|Право и договоры|B2
+прочитать условие расторжения договора|read the contract termination clause
+уточнить срок подачи обращения|check the deadline for submitting the request
+сравнить формулировки двух пунктов|compare the wording of two clauses
+запросить письменное подтверждение|request written confirmation
+выяснить, кто уполномочен подписать документ|find out who is authorised to sign the document
+отделить обязанность от рекомендации|distinguish an obligation from a recommendation
+проверить дату вступления правила в силу|check when the rule takes effect
+подготовить вопросы для юридической консультации|prepare questions for a legal consultation
+#civics|Общество и городская жизнь|B1
+изучить проект благоустройства|study the neighbourhood improvement proposal
+написать обращение в городской совет|write to the city council
+проверить повестку общественных слушаний|check the agenda for the public hearing
+сравнить предложения по транспорту|compare transport proposals
+обсудить доступность общественных пространств|discuss the accessibility of public spaces
+найти данные о расходах города|find data on city spending
+уточнить правила участия в обсуждении|check the rules for taking part in the discussion
+передать мнение жителей без искажений|convey the residents' views accurately
+#media|СМИ и проверка информации|B1
+проверить первоисточник новости|check the original source of the news
+сравнить заголовок с содержанием|compare the headline with the content
+найти дату съёмки|find the recording date
+уточнить автора цитаты|identify the author of the quotation
+отделить факт от комментария|distinguish a fact from a comment
+проверить контекст фотографии|check the context of the photograph
+найти подтверждение в независимом источнике|find confirmation in an independent source
+исправить неточную подпись|correct an inaccurate caption
+#history|История и архивы|B1
+сравнить два описания события|compare two accounts of the event
+проверить дату письма|check the date of the letter
+найти запись в архиве|find a record in the archive
+объяснить последовательность событий|explain the sequence of events
+отделить позднее воспоминание от свидетельства очевидца|distinguish a later recollection from an eyewitness account
+уточнить происхождение предмета|establish the provenance of the object
+изучить старую карту|study an old map
+отметить пробелы в источниках|note the gaps in the sources
+#geography|География и путешествия|A2
+найти страну на карте|find the country on the map
+сравнить два маршрута|compare two routes
+определить направление по компасу|find the direction with a compass
+проверить высоту перевала|check the altitude of the mountain pass
+описать расположение островов|describe the location of the islands
+найти исток реки|find the source of the river
+сравнить местное время в двух городах|compare the local time in two cities
+изучить карту течений|study a map of ocean currents
+#architecture|Архитектура и городская среда|B1
+сравнить планы двух зданий|compare the plans of two buildings
+описать устройство внутреннего двора|describe the layout of the courtyard
+проверить, откуда поступает дневной свет|check where the daylight comes from
+изучить историю фасада|study the history of the facade
+оценить удобство входной зоны|assess how convenient the entrance area is
+найти оригинальные чертежи|find the original drawings
+обсудить сохранение исторических деталей|discuss preserving the historic details
+сопоставить новое здание с окружением|compare the new building with its surroundings
+#construction|Строительство и ремонт|B1
+составить список материалов|make a list of materials
+проверить размеры дверного проёма|check the dimensions of the doorway
+согласовать порядок ремонтных работ|agree on the order of the repairs
+проверить наличие защитного ограждения|check that the safety barrier is in place
+сравнить сметы подрядчиков|compare the contractors' estimates
+уточнить дату поставки материалов|check the material delivery date
+зафиксировать состояние стены на фото|photograph the condition of the wall
+проверить соответствие результата плану|check that the result matches the plan
+#manufacturing|Производство и качество|B2
+проверить маркировку партии|check the batch label
+измерить толщину образца|measure the sample's thickness
+сопоставить изделие со спецификацией|compare the product with the specification
+описать обнаруженный дефект|describe the defect that was found
+уточнить допустимое отклонение|check the permitted tolerance
+проверить журнал обслуживания оборудования|check the equipment maintenance log
+проследить происхождение материала|trace the origin of the material
+подготовить отчёт о проверке качества|prepare a quality inspection report
+#agriculture|Сельское хозяйство и сад|B1
+проверить влажность почвы|check the soil moisture
+запланировать полив|plan the watering schedule
+подготовить грядку к посадке|prepare the garden bed for planting
+сравнить урожайность двух участков|compare the yields of two plots
+проверить состояние саженцев|check the condition of the seedlings
+записать дату сбора урожая|record the harvest date
+найти признаки повреждения листьев|look for signs of leaf damage
+обсудить условия хранения урожая|discuss the storage conditions for the harvest
+#logistics|Доставка и логистика|B1
+отследить посылку|track the parcel
+согласовать время доставки|agree on a delivery time
+проверить количество коробок|check the number of boxes
+уточнить адрес получателя|check the recipient's address
+сообщить о повреждении груза|report damage to the shipment
+найти номер накладной|find the consignment note number
+сравнить сроки двух способов доставки|compare the delivery times of two shipping methods
+подтвердить получение заказа|confirm receipt of the order
+#business|Бизнес и предпринимательство|B1
+описать потребности клиента|describe the customer's needs
+проверить условия сотрудничества|check the terms of cooperation
+сравнить две бизнес-модели|compare two business models
+оценить затраты на запуск|estimate the startup costs
+подготовить коммерческое предложение|prepare a business proposal
+собрать отзывы первых клиентов|collect feedback from the first customers
+уточнить условия возврата|check the return policy
+согласовать границы проекта|agree on the project scope
+#marketing|Маркетинг и аудитория|B2
+описать целевую аудиторию|describe the target audience
+сравнить результаты двух рекламных кампаний|compare the results of two advertising campaigns
+проверить достоверность рекламного обещания|check the accuracy of the advertising claim
+подготовить вопросы для опроса|prepare survey questions
+проанализировать обратную связь|analyse the feedback
+отличить узнаваемость от лояльности|distinguish brand awareness from loyalty
+уточнить, как измеряется результат|clarify how the outcome is measured
+адаптировать сообщение для другой аудитории|adapt the message for a different audience
+#negotiation|Переговоры и компромиссы|B1
+уточнить приоритеты другой стороны|clarify the other side's priorities
+предложить ограниченный пробный период|propose a limited trial period
+записать условия согласия|write down the conditions for agreement
+обсудить альтернативное решение|discuss an alternative solution
+выяснить причину возражения|find out the reason for the objection
+проверить, одинаково ли понят срок|check whether the deadline is understood in the same way
+сохранить возможность пересмотра|keep the option of a review open
+подвести итог достигнутым договорённостям|summarise the agreements reached
+#accessibility|Доступная среда|B1
+найти вход без ступенек|find a step-free entrance
+проверить наличие субтитров|check whether subtitles are available
+запросить документ крупным шрифтом|request a large-print document
+описать изображение словами|describe the image in words
+уточнить доступность лифта|check whether the lift is accessible
+проверить контраст текста|check the text contrast
+предложить несколько способов связи|offer several ways to get in touch
+обсудить условия участия заранее|discuss the participation requirements in advance
+#volunteering|Волонтёрство и помощь|A2
+записаться на волонтёрскую смену|sign up for a volunteer shift
+собрать вещи для благотворительной акции|collect items for a charity event
+уточнить, какая помощь нужна|ask what help is needed
+встретить новых участников|welcome the new participants
+подготовить маршрут для гостей|prepare a route for the visitors
+проверить список необходимых вещей|check the list of essential items
+распределить обязанности между волонтёрами|divide the tasks among the volunteers
+поблагодарить команду за работу|thank the team for their work
+#outdoors|Походы и активный отдых|A2
+проверить маршрут похода|check the hiking route
+набрать питьевой воды|fill up with drinking water
+выбрать место для палатки|choose a place for the tent
+сообщить друзьям о времени возвращения|tell my friends when I expect to return
+проверить заряд навигатора|check the GPS battery
+найти обозначенную тропу|find the marked trail
+изучить правила посещения заповедника|read the nature reserve's visitor rules
+собрать мусор после стоянки|collect the rubbish after camping
+#photography|Фотография и визуальные истории|A2
+выбрать точку съёмки|choose a shooting location
+проверить освещение|check the lighting
+снять портрет у окна|take a portrait by the window
+сохранить оригинальные файлы|save the original files
+получить разрешение на публикацию портрета|get permission to publish the portrait
+сравнить два варианта кадрирования|compare two crops of the image
+подготовить подписи к снимкам|prepare captions for the photographs
+объяснить выбор композиции|explain the choice of composition
+#events|Организация мероприятий|B1
+согласовать программу мероприятия|agree on the event programme
+проверить вместимость зала|check the hall's capacity
+отправить приглашения участникам|send invitations to the participants
+подготовить указатели для гостей|prepare signs for the guests
+уточнить технические требования выступающего|check the speaker's technical requirements
+организовать регистрацию на входе|organise registration at the entrance
+проверить оборудование перед началом|check the equipment before the start
+собрать отзывы после мероприятия|collect feedback after the event
+#ethics|Этика и сложные решения|B2
+сравнить последствия двух решений|compare the consequences of two decisions
+выяснить, чьи интересы затронуты|identify whose interests are affected
+обсудить конфликт интересов|discuss a conflict of interest
+отделить намерение от последствий|distinguish intention from consequences
+объяснить основания своего выбора|explain the reasons for my choice
+учесть мнение меньшинства|take the minority view into account
+проверить, было ли согласие добровольным|check whether consent was freely given
+признать неопределённость вывода|acknowledge the uncertainty of the conclusion

@@ -5,13 +5,13 @@ struct Smoke {
     static func main() async throws {
         let resources = URL(fileURLWithPath: CommandLine.arguments[1])
         let tasks = try JSONDecoder().decode([VoiceTask].self, from: Data(contentsOf: resources.appendingPathComponent("voice-tasks.json")))
-        precondition(tasks.count >= 200)
+        precondition(tasks.count == 5000)
         for task in tasks {
             for answer in task.answers {
                 precondition(TranslationReview.assess(answer, task: task).matched, task.id)
             }
         }
-        let sample = VoiceTask(id: "smoke", lesson: "be", topic: "be", level: "A1",
+        let sample = VoiceTask(id: "smoke", lesson: "be", topic: "be", category: "Грамматика", level: "A1",
             russian: "Я не готов.", answers: ["I am not ready."], explanation: "I am")
         precondition(TranslationReview.assess("I'm not ready!", task: sample).matched)
         precondition(!TranslationReview.assess("I ready", task: sample).matched)

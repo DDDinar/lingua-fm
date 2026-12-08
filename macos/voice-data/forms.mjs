@@ -1,0 +1,23 @@
+// The same situation is practised as a request, a plan, an obligation and a qualified claim.
+export const forms = [
+  {id: 'need', level: 'A1', person: 'I', ru: x => `Мне нужно ${x}.`, en: x => `I need to ${x}.`,
+    why: 'Need to сообщает о необходимости. После to используется начальная форма глагола.'},
+  {id: 'permission', level: 'A1', person: 'I', ru: x => `Можно мне ${x}?`, en: x => `Can I ${x}?`,
+    why: 'Can I вводит просьбу о разрешении. После can глагол употребляется без to.'},
+  {id: 'plan', level: 'A2', person: 'I', ru: x => `Завтра я собираюсь ${x}.`, en: x => `I am going to ${x} tomorrow.`,
+    why: 'Am going to передаёт нынешний план. Tomorrow указывает на завтрашнее действие.'},
+  {id: 'past-obligation', level: 'A2', person: 'we', ru: x => `Вчера нам пришлось ${x}.`, en: x => `We had to ${x} yesterday.`,
+    why: 'Had to выражает необходимость в прошлом. После него остаётся начальная форма глагола.'},
+  {id: 'achievement', level: 'B1', person: 'I', ru: x => `Мне удалось ${x} без посторонней помощи.`, en: x => `I managed to ${x} without any help.`,
+    why: 'Managed to сообщает об успешном выполнении конкретного действия. Намерение само по себе такого результата не гарантирует.'},
+  {id: 'condition', level: 'B1', person: 'we', ru: x => `Если у нас будет достаточно времени, мы сможем ${x}.`, en: x => `If we have enough time, we will be able to ${x}.`,
+    why: 'После if будущее условие выражается через Present Simple. Will be able to описывает возможность, зависящую от этого условия.'},
+  {id: 'preference', level: 'B2', person: 'we', ru: x => `Мы предпочли бы ${x}, а не снова откладывать это.`, en: x => `We would rather ${x} than put it off again.`,
+    why: 'Would rather вводит предпочтительное действие без to. Than связывает его с отвергаемой альтернативой.'},
+  {id: 'regret', level: 'B2', person: 'we', ru: x => `Жаль, что нам не удалось ${x}.`, en: x => `I wish we had been able to ${x}.`,
+    why: 'Wish с had been able to выражает сожаление о прошлом. Говорящий жалеет, что действие выполнить не удалось.'},
+  {id: 'pending', level: 'C1', person: 'we', ru: x => `Насколько мне известно, нам ещё предстоит ${x}.`, en: x => `As far as I know, we have yet to ${x}.`,
+    why: 'As far as I know ограничивает утверждение осведомлённостью говорящего. Have yet to сообщает, что действие пока не выполнено.'},
+  {id: 'concession', level: 'C2', person: 'we', ru: x => `Как бы разумно ни звучало это предложение, оно само по себе не обязывает нас ${x}.`, en: x => `However reasonable the proposal may sound, it does not in itself oblige us to ${x}.`,
+    why: 'However reasonable ... may sound вводит уступку. Does not in itself ограничивает вывод: разумность предложения сама по себе не создаёт обязанности.'},
+];

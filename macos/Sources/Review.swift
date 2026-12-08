@@ -4,6 +4,7 @@ struct VoiceTask: Codable, Identifiable {
     let id: String
     let lesson: String
     let topic: String
+    let category: String?
     let level: String
     let russian: String
     let answers: [String]
