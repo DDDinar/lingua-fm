@@ -28,6 +28,8 @@ clang++ -O2 -arch arm64 -std=c++17 -mmacosx-version-min=26.0 -F "$frameworks" -f
 for folder in assets course data exam-data; do ditto "$project/$folder" "$app/Resources/Web/$folder"; done
 find "$project" -maxdepth 1 -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' \) -exec cp {} "$app/Resources/Web/" \;
 cp "$native/native-course.css" "$app/Resources/Web/"
+ditto "$native/Companion" "$app/Resources/Companion"
+cp "$native/course-companion.js" "$app/Resources/"
 node "$native/export-tasks.mjs" "$app/Resources/voice-tasks.json"
 swiftc -O -swift-version 5 -target arm64-apple-macosx26.0 -module-cache-path "$native/.build/module-cache" \
   -parse-as-library "$native"/Sources/*.swift -o "$app/MacOS/LinguaFM"

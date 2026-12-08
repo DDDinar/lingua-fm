@@ -119,6 +119,9 @@ struct MainView: View {
                 }
             }
             .listStyle(.sidebar)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                CompanionDock(voice: model.voice, browser: model.browser, isVoice: model.destination == .voice)
+            }
             .navigationTitle("Lingua FM")
             .navigationSplitViewColumnWidth(min: 205, ideal: 235, max: 290)
         } detail: {
@@ -154,7 +157,8 @@ struct MainView: View {
 }
 
 @MainActor
-final class CourseBrowser: NSObject, WKNavigationDelegate {
+final class CourseBrowser: NSObject, ObservableObject, WKNavigationDelegate {
+    @Published var companionMood: DogMood = .thinking
     let webView: WKWebView
     let baseURL: URL
     var lastDestination: Destination?
@@ -167,14 +171,20 @@ final class CourseBrowser: NSObject, WKNavigationDelegate {
         document.head.appendChild(style);
         """
         config.userContentController.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        if let url = Bundle.main.url(forResource: "course-companion", withExtension: "js"),
+           let companionScript = try? String(contentsOf: url, encoding: .utf8) {
+            config.userContentController.addUserScript(WKUserScript(source: companionScript, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        }
         webView = WKWebView(frame: .zero, configuration: config)
         super.init()
+        config.userContentController.add(CompanionMessageHandler(owner: self), name: "companion")
         webView.navigationDelegate = self
         webView.setValue(false, forKey: "drawsBackground")
     }
     func navigate(_ destination: Destination) {
         guard destination != lastDestination else { return }
         lastDestination = destination
+        companionMood = .thinking
         if webView.url == nil {
             webView.load(URLRequest(url: URL(string: "/#" + destination.rawValue, relativeTo: baseURL)!))
         } else {
@@ -196,4 +206,18 @@ struct CourseView: NSViewRepresentable {
     let destination: Destination
     func makeNSView(context: Context) -> WKWebView { browser.navigate(destination); return browser.webView }
     func updateNSView(_ view: WKWebView, context: Context) { browser.navigate(destination) }
+}
+
+// WKUserContentController retains its handler; the proxy must not retain the browser.
+@MainActor
+private final class CompanionMessageHandler: NSObject, WKScriptMessageHandler {
+    weak var owner: CourseBrowser?
+    init(owner: CourseBrowser) { self.owner = owner }
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.frameInfo.isMainFrame,
+              let origin = message.frameInfo.request.url,
+              origin.scheme == "http", origin.host == "127.0.0.1", origin.port == 18743,
+              let value = message.body as? String, let mood = DogMood(rawValue: value) else { return }
+        owner?.companionMood = mood
+    }
 }
