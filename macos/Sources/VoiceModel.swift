@@ -28,7 +28,16 @@ final class VoiceModel: NSObject, ObservableObject, AVAudioRecorderDelegate {
         do {
             let url = Bundle.main.resourceURL!.appendingPathComponent("voice-tasks.json")
             tasks = try JSONDecoder().decode([VoiceTask].self, from: Data(contentsOf: url))
-            next()
+            if let draft = UserDefaults.standard.dictionary(forKey: "voiceDraft") as? [String: String],
+               let task = tasks.first(where: { $0.id == draft["taskID"] }) {
+                level = task.level; current = task; seen.insert(task.id)
+                transcript = draft["transcript"] ?? ""
+                if draft["reviewed"] == "true", !transcript.isEmpty {
+                    review = TranslationReview.assess(transcript, task: task)
+                }
+            } else {
+                next()
+            }
         } catch { self.error = "Не удалось открыть задания: " + error.localizedDescription }
     }
 
@@ -142,6 +151,10 @@ final class VoiceModel: NSObject, ObservableObject, AVAudioRecorderDelegate {
         UserDefaults.standard.set(Array(solved), forKey: "voiceSolved")
     }
     func shutdown() {
+        if let current {
+            UserDefaults.standard.set(["taskID": current.id, "transcript": transcript,
+                                       "reviewed": review == nil ? "false" : "true"], forKey: "voiceDraft")
+        }
         timer?.invalidate(); timer = nil
         recording = false; requestingPermission = false
         recorder?.stop(); recorder = nil

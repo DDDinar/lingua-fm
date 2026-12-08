@@ -72,9 +72,9 @@ final class Pipeline: @unchecked Sendable {
 
     func run(file: URL, resources: URL, boostQuiet: Bool = false, progress: @escaping (Int) -> Void) throws -> Transcript {
         let fm = FileManager.default
-        let modelURL = resources.appendingPathComponent("ggml-large-v3-turbo-q8_0.bin")
+        let modelURL = resources.appendingPathComponent("ggml-small.en-q8_0.bin")
         guard fm.isReadableFile(atPath: modelURL.path) else {
-            throw TranscriptionError("В приложении отсутствует модель large-v3-turbo Q8_0.")
+            throw TranscriptionError("В приложении отсутствует модель small.en Q8_0.")
         }
         let work = fm.temporaryDirectory.appendingPathComponent("LinguaFM-" + UUID().uuidString)
         try fm.createDirectory(at: work, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])

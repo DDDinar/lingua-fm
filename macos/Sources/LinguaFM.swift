@@ -90,7 +90,7 @@ struct LinguaFMApp: App {
         Settings {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Распознавание на Mac").font(.title2.bold())
-                LabeledContent("Модель", value: "Whisper large-v3-turbo Q8_0")
+                LabeledContent("Модель", value: "Whisper small.en Q8_0")
                 LabeledContent("Язык записи", value: "Английский")
                 Text("Модель встроена в приложение. Локальный сервис запускается при открытии Lingua FM и завершается вместе с ним. Записи удаляются после распознавания.")
                     .foregroundStyle(.secondary)
